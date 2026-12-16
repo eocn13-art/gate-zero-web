@@ -1057,6 +1057,124 @@
     .synth-out{width:58px;height:58px}
     .synth-meta{font-size:8px}
   }
+
+  /* ══ v2.7 일일 보스 레이드 ═══════════════════════════════ */
+  .raid-strip{position:relative;z-index:2;display:flex;align-items:center;gap:6px;padding:5px 10px 0}
+  .raid-btn{display:flex;align-items:center;gap:5px;flex-shrink:0;border-radius:7px;padding:3px 7px;
+    border:1px solid rgba(255,120,96,.55);color:#FFD2C4;font-size:8px;font-weight:900;
+    letter-spacing:.02em;cursor:pointer;
+    background:linear-gradient(180deg,rgba(255,90,60,.24),rgba(40,8,6,.66));
+    box-shadow:inset 0 1px 0 rgba(255,210,190,.18)}
+  .raid-btn b{font-size:8.5px}
+  .raid-btn span{font-family:'JetBrains Mono',monospace;font-size:7.5px;color:#FFB39E;font-weight:800}
+  .raid-btn:active{transform:scale(.97)}
+  .raid-btn.on{border-color:rgba(255,170,80,.85);color:#FFE8CC;
+    background:linear-gradient(180deg,rgba(255,120,40,.36),rgba(64,14,4,.7));
+    box-shadow:0 0 14px rgba(255,110,40,.35),inset 0 1px 0 rgba(255,230,200,.25)}
+  .raid-btn.on span{color:#FFD9BC}
+  .raid-btn.empty{opacity:.62;filter:saturate(.55)}
+  .raid-reward{font-size:7.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .arena.raid{border-color:rgba(255,120,80,.5);
+    box-shadow:inset 0 0 70px rgba(255,70,30,.28),0 10px 28px rgba(0,0,0,.5)}
+  .arena.raid .gate-rank{background:linear-gradient(180deg,#FFC7A1,#C2391E);color:#1C0502}
+
+  /* 실시간 딜 미터기 — 전투 씬 상단 오버레이 */
+  .raid-hud{position:absolute;left:8px;right:8px;top:6px;z-index:4;pointer-events:none}
+  .raid-hud[hidden]{display:none}
+  .raid-hud-line{display:flex;align-items:center;gap:6px;padding:5px 7px;border-radius:9px;
+    background:linear-gradient(180deg,rgba(24,8,6,.9),rgba(10,4,4,.76));
+    border:1px solid rgba(255,130,90,.5);box-shadow:0 4px 16px rgba(0,0,0,.45),0 0 18px rgba(255,100,40,.18)}
+  .raid-clock{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:800;color:#FFE2C8;
+    min-width:38px;text-align:center;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .raid-clock.low{color:#FF6B5E;text-shadow:0 0 8px rgba(255,90,70,.7)}
+  .raid-live-rank{width:26px;height:26px;flex-shrink:0;border-radius:7px;display:flex;align-items:center;justify-content:center;
+    font-family:'Black Han Sans',sans-serif;font-size:13px;color:#1A0B05;
+    background:linear-gradient(180deg,#C9B8A6,#7C6B5C);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+  .raid-live-rank.r-B{background:linear-gradient(180deg,#BFE6FF,#3E8AC2);color:#04121F}
+  .raid-live-rank.r-A{background:linear-gradient(180deg,#B6FFE0,#1E9C6E);color:#03170E}
+  .raid-live-rank.r-S{background:linear-gradient(180deg,#FFE08A,#E2861F);color:#241002}
+  .raid-live-rank.r-SS{background:linear-gradient(180deg,#FFD1F0,#FF5C7A 45%,#FFC94D);color:#2A0311;
+    box-shadow:0 0 12px rgba(255,120,140,.6),inset 0 1px 0 rgba(255,255,255,.5)}
+  .raid-hud-mid{flex:1;min-width:0}
+  .raid-hud-dmg{display:flex;align-items:baseline;gap:5px;line-height:1.1}
+  .raid-hud-dmg em{font-style:normal;font-size:7px;color:#FFB39E;letter-spacing:.06em;font-weight:800}
+  .raid-hud-dmg b{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#FFE9D2;font-weight:800;
+    letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .raid-hud-dmg span{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:7.5px;color:#FFC9A2;font-weight:800}
+  .raid-hud-bar{position:relative;height:4px;border-radius:2px;background:rgba(255,255,255,.12);margin-top:3px;overflow:hidden}
+  .raid-hud-bar i{display:block;height:100%;width:0;border-radius:2px;
+    background:linear-gradient(90deg,#FF7A3C,#FFC94D,#FFF0A8);transition:width .12s linear}
+  .raid-hud-bar u{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.42)}
+
+  /* 레이드 로비 · 결과 모달 */
+  .raid-card{max-width:340px!important;position:relative;text-align:left;max-height:88vh;overflow-y:auto;
+    border-color:rgba(255,130,90,.45)!important;background:linear-gradient(180deg,#1E110D,#0B0706)!important;
+    box-shadow:0 0 40px rgba(255,100,40,.16),0 24px 60px rgba(0,0,0,.7)!important}
+  .raid-card h2{text-align:left}
+  .raid-card .modal-sub{text-align:left}
+  .raid-boss-card{display:flex;align-items:center;gap:10px;padding:8px;border-radius:11px;margin:8px 0 8px;
+    border:1px solid rgba(255,140,90,.38);background:linear-gradient(100deg,rgba(255,100,40,.16),rgba(15,7,5,.6))}
+  .raid-boss-art{width:58px;height:58px;flex-shrink:0;border-radius:10px;border:1px solid rgba(255,150,100,.35);
+    background-color:#150A08}
+  .raid-boss-tx{min-width:0}
+  .raid-boss-tx b{display:block;font-size:14px;font-weight:900;color:#FFE9D2;font-family:'Black Han Sans',sans-serif;letter-spacing:.02em}
+  .raid-boss-tx span{display:block;font-size:9.5px;color:#FFB39E;margin-top:3px;font-weight:700}
+  .raid-boss-tx em{display:inline-block;font-style:normal;font-size:8px;font-weight:800;border-radius:4px;padding:1px 5px;margin-top:4px;
+    color:#FFE0A8;border:1px solid rgba(255,201,77,.5);background:rgba(255,201,77,.12)}
+  .raid-entry{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--muted);
+    padding:6px 9px;border-radius:8px;background:rgba(255,255,255,.035);border:1px solid var(--line);margin-bottom:8px}
+  .raid-entry b{font-family:'JetBrains Mono',monospace;color:#FFE2C8;font-size:13px}
+  .raid-ranks{display:flex;flex-direction:column;gap:3px;margin-bottom:8px}
+  .raid-rank-row{display:flex;align-items:center;gap:7px;font-size:9.5px;color:#D8C7B8;padding:3px 6px;border-radius:6px;background:rgba(255,255,255,.025)}
+  .raid-rank-row .rk{width:24px;flex-shrink:0;text-align:center;font-family:'Black Han Sans',sans-serif;font-size:11px;border-radius:4px;padding:1px 0;
+    background:linear-gradient(180deg,#C9B8A6,#7C6B5C);color:#1A0B05}
+  .raid-rank-row .rk.B{background:linear-gradient(180deg,#BFE6FF,#3E8AC2);color:#04121F}
+  .raid-rank-row .rk.A{background:linear-gradient(180deg,#B6FFE0,#1E9C6E);color:#03170E}
+  .raid-rank-row .rk.S{background:linear-gradient(180deg,#FFE08A,#E2861F);color:#241002}
+  .raid-rank-row .rk.SS{background:linear-gradient(180deg,#FFD1F0,#FF5C7A 45%,#FFC94D);color:#2A0311}
+  .raid-rank-row .pc{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:#FFB39E;min-width:56px;flex-shrink:0}
+  .raid-rank-row .rw{margin-left:auto;color:#EBD9C6;font-size:8.5px;text-align:right;line-height:1.35}
+  .raid-note{font-size:8.5px;color:var(--muted);line-height:1.55;margin:8px 0 0;opacity:.85}
+  .raid-card .btn-main,.raid-card .btn-ad{width:100%;margin-top:7px}
+  .raid-card .btn-main small{font-size:9.5px;font-weight:800;opacity:.75}
+  .btn-sub{border:1px solid var(--line);background:rgba(255,255,255,.05);color:#D8C7B8;border-radius:9px;
+    padding:11px 13px;font-size:12px;font-weight:800;cursor:pointer;flex:0 0 auto}
+  .btn-sub:active{transform:scale(.98)}
+  .btn-main:disabled,.btn-ad:disabled{opacity:.45;cursor:default}
+  .raid-res-top{display:flex;align-items:center;gap:12px;margin:8px 0 10px}
+  .raid-result-rank{width:74px;height:74px;flex-shrink:0;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    font-family:'Black Han Sans',sans-serif;font-size:34px;color:#1A0B05;
+    background:linear-gradient(180deg,#C9B8A6,#7C6B5C);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 0 22px rgba(255,255,255,.12);
+    animation:rankPop .45s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes rankPop{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+  .raid-result-rank.r-B{background:linear-gradient(180deg,#BFE6FF,#3E8AC2);color:#04121F;box-shadow:0 0 22px rgba(110,190,255,.4)}
+  .raid-result-rank.r-A{background:linear-gradient(180deg,#B6FFE0,#1E9C6E);color:#03170E;box-shadow:0 0 22px rgba(80,230,170,.4)}
+  .raid-result-rank.r-S{background:linear-gradient(180deg,#FFE08A,#E2861F);color:#241002;box-shadow:0 0 24px rgba(255,180,70,.45)}
+  .raid-result-rank.r-SS{background:linear-gradient(180deg,#FFD1F0,#FF5C7A 45%,#FFC94D);color:#2A0311;box-shadow:0 0 30px rgba(255,120,140,.6)}
+  .raid-res-tx{min-width:0;flex:1}
+  .raid-res-tx b{display:block;font-family:'Black Han Sans',sans-serif;font-size:14px;color:#FFE9D2}
+  .raid-res-tx span{display:block;font-size:9px;color:#FFB39E;margin-top:2px;font-weight:700}
+  .raid-res-dmg{display:flex;align-items:baseline;gap:6px;margin-top:5px}
+  .raid-res-dmg em{font-style:normal;font-size:8px;color:var(--muted);font-weight:800}
+  .raid-res-dmg strong{font-family:'JetBrains Mono',monospace;font-size:20px;color:#FFF0DC;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .raid-res-dps{font-family:'JetBrains Mono',monospace;font-size:9px;color:#FFC9A2;margin-top:1px}
+  .raid-res-rewards{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px}
+  .raid-res-rewards div{border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:6px 3px;text-align:center}
+  .raid-res-rewards span{display:block;font-size:14px;line-height:1.1}
+  .raid-res-rewards b{display:block;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#FFE2C8;margin-top:2px;line-height:1.35}
+  .raid-res-rewards i{display:block;font-style:normal;font-size:7.5px;color:var(--muted);margin-top:1px}
+  .raid-res-records{display:flex;gap:6px;margin-bottom:4px}
+  .raid-res-records div{flex:1;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid var(--line);padding:5px 7px;min-width:0}
+  .raid-res-records span{display:block;font-size:7.5px;color:var(--muted);font-weight:800}
+  .raid-res-records b{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#FFE2C8;margin-top:1px;font-variant-numeric:tabular-nums}
+  .raid-res-records i{font-style:normal;font-size:8px;color:#FFC94D;font-weight:800;margin-left:3px}
+  .raid-res-records em{display:inline-block;font-style:normal;font-size:7.5px;color:#2A0311;background:#FFC94D;border-radius:3px;padding:0 3px;font-weight:900;margin-left:4px}
+  .raid-btns{display:flex;gap:6px;margin-top:9px}
+  .raid-btns .btn-main,.raid-btns .btn-ad,.raid-btns .btn-sub{margin-top:0;flex:1;width:auto}
+  .raid-btns .btn-sub{flex:0 0 auto}
+  .gem-cell.t4{border-color:rgba(255,201,77,.6)!important;box-shadow:0 0 10px rgba(255,201,77,.22)}
+  .gem-cell.t4 .c{color:#FFE0A8}
+
   @media (prefers-reduced-motion:reduce){
     .hero-fig img{animation:none}
   }
@@ -1120,10 +1238,24 @@
         <button type="button" class="tower-btn" id="towerBtn"><b id="towerLabel">🗼 무한의 탑</b><span id="towerInfo">BEST 0층</span></button>
         <span class="tower-reward" id="towerReward">입장 무료 · 층마다 룬석 보상</span>
       </div>
+      <div class="raid-strip">
+        <button type="button" class="raid-btn" id="raidBtn"><b id="raidLabel">👹 보스 레이드</b><span id="raidInfo">오늘 2회 남음</span></button>
+        <span class="raid-reward" id="raidReward">오늘의 보스 · KST 자정 순환</span>
+      </div>
 
       <div class="stage" id="stage">
         <div class="ult-cut" id="ultCut" hidden><b>ULTIMATE</b><span>천공 절단</span><i class="ult-slice"></i><i class="ult-slice two"></i></div>
         <canvas id="battleCanvas" role="img" aria-label="게이트 전투 화면"></canvas>
+        <div class="raid-hud" id="raidHud" hidden>
+          <div class="raid-hud-line">
+            <span class="raid-clock" id="raidTimer">30.0</span>
+            <span class="raid-live-rank" id="raidRank">C</span>
+            <div class="raid-hud-mid">
+              <div class="raid-hud-dmg"><em>누적 딜량</em><b id="raidDmg">0</b><span id="raidDps">DPS 0</span></div>
+              <div class="raid-hud-bar"><i id="raidBar"></i><u style="left:20%"></u><u style="left:40%"></u><u style="left:65%"></u></div>
+            </div>
+          </div>
+        </div>
         <div class="stage-hud">
           <div class="hud-side">
             <div class="hud-nm"><span id="heroLabel">헌터 김동겸</span><span class="pet-tag" id="petTag" hidden>🐺 루크</span></div>
@@ -1297,6 +1429,26 @@
   </div>
 </div>
 
+<!-- v2.7 일일 보스 레이드 로비 -->
+<div class="modal" id="raidModal" hidden>
+  <div class="modal-card raid-card" id="raidCard">
+    <button type="button" class="promo-x" data-raid="close" aria-label="닫기">✕</button>
+    <div class="modal-kicker">DAILY BOSS RAID</div>
+    <h2>👹 일일 보스 레이드</h2>
+    <p class="modal-sub">매일 자정(KST) 보스가 바뀝니다 · 제한 시간 30초 · 최대 누적 딜량으로 랭크 보상!</p>
+    <div id="raidModalBody"></div>
+  </div>
+</div>
+
+<!-- v2.7 일일 보스 레이드 결과 -->
+<div class="modal" id="raidResultModal" hidden>
+  <div class="modal-card raid-card" id="raidResultCard">
+    <div class="modal-kicker">RAID RESULT</div>
+    <h2>👹 레이드 결과</h2>
+    <div id="raidResultBody"></div>
+  </div>
+</div>
+
 <script>
 /* 게임 원화(배경 4종 + 스프라이트 12종) — tools/build-art.py 가 base64 로 채운다 */
 /* ART-ASSETS:BEGIN */
@@ -1336,7 +1488,7 @@
      1. 기본 상수
      ══════════════════════════════════════════════════════════ */
   var SAVE_KEY = 'rpg_save_v1';          // 기존 저장 데이터와 호환 유지 (키 변경 금지)
-  var VERSION = '2.6.0';
+  var VERSION = '2.7.0';
   var MAX_OFFLINE_H = 8;                 // 오프라인 보상 최대 누적 시간
   var OFFLINE_MIN_MS = 60 * 1000;        // 1분 이상 비웠을 때만 보상
   var ATTACK_INTERVAL = 1100;            // 자동 사냥 1회 간격(ms)
@@ -1377,8 +1529,9 @@
   ];
   var SYNTH_ESSENCE = 0.15;              // 축복의 정수 1개당 성공률 +15%
   var RUNE_DROP = 0.12;                  // 일반 몬스터 처치 시 룬석 드롭 확률
-  var RUNE_LABEL = { 1: '하급 룬석', 2: '중급 룬석', 3: '상급 룬석' };
-  var RUNE_ICO = { 1: 'ico_gem', 2: 'ico_ore', 3: 'ico_relic' };
+  var RUNE_MAX = 4;                       // v2.7 — 4 = 전설 룬석 (보스 레이드 SS 보상)
+  var RUNE_LABEL = { 1: '하급 룬석', 2: '중급 룬석', 3: '상급 룬석', 4: '전설 룬석' };
+  var RUNE_ICO = { 1: 'ico_gem', 2: 'ico_ore', 3: 'ico_relic', 4: 'ico_gem' };
 
   /* ── 👑 GM(관리자) 모드 — 사장님 전용 숨겨진 콘솔 ─────────── */
   var GM_PIN = '1208';                   // 관리자 비밀번호 (사장님 생일 12월 8일)
@@ -1552,6 +1705,30 @@
   /* ── v2.6 무한의 탑 — 층마다 강해지는 수호자 ─────────────────── */
   var TOWER = { hp: 240, hpGrow: 1.31, atk: 11, atkGrow: 1.24 };
 
+  /* ── v2.7 일일 보스 레이드 — KST 날짜별 보스 3종 순환 ─────────── */
+  var RAID_SECONDS = 30;                   // 제한 시간 30초
+  var RAID_BASE_ENTRIES = 2;               // 하루 기본 입장 2회
+  var RAID_PASS_EXTRA = 1;                 // 헌터 시즌 패스 보유 시 +1회
+  var RAID_AD_EXTRA = 1;                   // 보상형 광고 시청 시 하루 +1회
+  var RAID_HP_MULT = 120;                  // 보스 HP = 입장 시 공격력 × 120 (100% = SS 완전 격파)
+  var RAID_ATK_RATE = 0.02;                // 레이드 보스 공격력 = 최대 생명력 × 2%
+  var RAID_RANK_ORDER = ['C', 'B', 'A', 'S', 'SS'];
+  var RAID_RANK_PCT = { C: 0, B: 0.20, A: 0.40, S: 0.65, SS: 1.00 };
+  var RAID_BOSSES = [
+    { key: 'ignis',   name: '화염 군주 이그니스', short: '이그니스', shape: 'golem',  sprite: 'mon_golem',  color: '#FF7A3C', el: 'fire', weak: 'bolt', ch: 3, gateIdx: 2 },
+    { key: 'volt',    name: '뇌전 거신 볼트',     short: '볼트',     shape: 'knight', sprite: 'mon_knight', color: '#7DD3FC', el: 'bolt', weak: 'dark', ch: 2, gateIdx: 1 },
+    { key: 'bahamut', name: '심연 용 바하무트',   short: '바하무트', shape: 'demon',  sprite: 'mon_boss',   color: '#A78BFA', el: 'dark', weak: 'fire', ch: 4, gateIdx: 3 }
+  ];
+  /* 랭크별 즉시 보상 — 다이아 · 골드 · 룬석(상급/전설) · 축복의 정수 */
+  var RAID_REWARDS = {
+    C:  { gem: 5,  gold: 600,   runes: [[1, 1]],         essence: 0 },
+    B:  { gem: 10, gold: 1500,  runes: [[1, 2]],         essence: 0 },
+    A:  { gem: 20, gold: 3500,  runes: [[2, 2]],         essence: 1 },
+    S:  { gem: 35, gold: 7000,  runes: [[3, 2]],         essence: 1 },
+    SS: { gem: 60, gold: 12000, runes: [[3, 1], [4, 1]], essence: 2 }
+  };
+
+
   var ACH = [
     { id: 'k1', cat: '사냥', name: '첫 처치',        desc: '몬스터 10마리 처치',   m: 'kills', t: 10,   gem: 10 },
     { id: 'k2', cat: '사냥', name: '숙련된 사냥꾼',  desc: '몬스터 100마리 처치',  m: 'kills', t: 100,  gem: 20 },
@@ -1609,14 +1786,16 @@
     /* ── v2.4 스킬 강화 — 스킬별 레벨 (Lv.1 ~ Lv.10) ── */
     skill: { smash: 1, drain: 1, bolt: 1 },
     /* ── v2.5 장비 합성 — 룬석(등급별 재료) · 축복의 정수 · 선택 탭 ── */
-    rune: { 1: 0, 2: 0, 3: 0 },
+    rune: { 1: 0, 2: 0, 3: 0, 4: 0 },
     essence: 0,            // 축복의 정수 (합성 성공률 +15%)
     synthTab: 1,           // 합성 탭 I / II / III
     synthEss: true,        // 정수 사용 스위치 (보유 시 자동 사용)
     /* ── v2.6 도감 · 동료 진화 · 무한의 탑 ── */
     dex: { mob: {}, boss: {}, gear: {}, done: {} },   // 도감 등록 (몬스터·보스·장비)
     tower: { floor: 1, best: 0, clears: 0 },           // 무한의 탑 진행/최고 기록
-    autoUlt: true                                      // 자동 사냥 시 궁극기 자동 발동
+    autoUlt: true,                                     // 자동 사냥 시 궁극기 자동 발동
+    /* ── v2.7 일일 보스 레이드 — 오늘(KST) 입장·기록 + 역대 최고 기록 ── */
+    raid: { date: '', used: 0, adUsed: 0, todayBest: 0, todayRank: '', best: 0, bestRank: '', runs: 0 }
   };
   var NUM_FIELDS = ['lv','xp','gold','gem','stage','bestStage','atkLv','hpLv','critLv','luckLv',
                     'kills','bossKills','gachaCount','lastSeen','adUsedToday','buffUntil',
@@ -1698,8 +1877,8 @@
     if (typeof s.weekly.lastDay !== 'string') s.weekly.lastDay = '';
     if (!s.promo || typeof s.promo !== 'object') s.promo = {};
     /* v2.5 합성 재료 — 기존 저장에는 없으므로 0 으로 병합하고 범위를 보정한다 */
-    if (!s.rune || typeof s.rune !== 'object') s.rune = { 1: 0, 2: 0, 3: 0 };
-    for (var rt = 1; rt <= 3; rt++) {
+    if (!s.rune || typeof s.rune !== 'object') s.rune = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    for (var rt = 1; rt <= RUNE_MAX; rt++) {
       var rv = s.rune[rt];
       if (typeof rv !== 'number' || !isFinite(rv) || rv < 0) rv = 0;
       s.rune[rt] = Math.min(99999, Math.round(rv));
@@ -1733,6 +1912,18 @@
     s.tower.best = Math.max(0, Math.min(9999, Math.round(s.tower.best)));
     s.tower.clears = Math.max(0, Math.round(s.tower.clears));
     s.autoUlt = s.autoUlt !== false;
+    /* v2.7 일일 보스 레이드 — 기존 저장에는 없으므로 기본값으로 병합하고 범위를 보정한다 */
+    if (!s.raid || typeof s.raid !== 'object') s.raid = cloneData(defaultSave.raid);
+    if (typeof s.raid.date !== 'string') s.raid.date = '';
+    if (RAID_RANK_ORDER.indexOf(s.raid.todayRank) < 0) s.raid.todayRank = '';
+    if (RAID_RANK_ORDER.indexOf(s.raid.bestRank) < 0) s.raid.bestRank = '';
+    ['used', 'adUsed', 'todayBest', 'best', 'runs'].forEach(function (rk) {
+      var rv = s.raid[rk];
+      if (typeof rv !== 'number' || !isFinite(rv) || rv < 0) rv = 0;
+      s.raid[rk] = Math.round(rv);
+    });
+    s.raid.adUsed = Math.min(RAID_AD_EXTRA, s.raid.adUsed);
+    s.raid.used = Math.min(99, s.raid.used);
     return s;
   }
 
@@ -1868,10 +2059,10 @@
     if (typeof v !== 'number' || !isFinite(v) || v < 0) return 0;
     return Math.round(v);
   }
-  function runeTotal() { return runeOf(1) + runeOf(2) + runeOf(3); }
+  function runeTotal() { return runeOf(1) + runeOf(2) + runeOf(3) + runeOf(4); }
   function addRune(tier, n) {
-    tier = Math.max(1, Math.min(SYNTH.length, Math.round(tier || 1)));
-    if (!g.rune || typeof g.rune !== 'object') g.rune = { 1: 0, 2: 0, 3: 0 };
+    tier = Math.max(1, Math.min(RUNE_MAX, Math.round(tier || 1)));
+    if (!g.rune || typeof g.rune !== 'object') g.rune = { 1: 0, 2: 0, 3: 0, 4: 0 };
     g.rune[tier] = Math.max(0, runeOf(tier) + Math.round(n || 0));
     return g.rune[tier];
   }
@@ -2249,7 +2440,7 @@
     renderGate();
   }
   function enterTower() {
-    if (towerOn) return false;
+    if (towerOn || raidOn) return false;
     towerOn = true;
     dead = false;
     floorKills = 0;
@@ -2304,6 +2495,400 @@
     if (info) info.textContent = towerOn ? ('도전 중 · ' + towerFloor() + '층') : ('BEST ' + towerBest() + '층');
     if (rw) rw.textContent = towerOn ? ('클리어 시 💎 · 룬석 · 5층마다 정수') : ('입장 무료 · 층마다 룬석 보상');
     if (btn) btn.className = 'tower-btn' + (towerOn ? ' on' : '');
+  }
+
+
+  /* ── 5-B) v2.7 일일 보스 레이드 ────────────────────────────────
+     · KST(UTC+9) 날짜별로 보스 3종이 하루씩 순환한다.
+     · 하루 기본 2회 + 헌터 시즌 패스 +1회 + 보상형 광고 +1회 입장.
+     · 제한 시간 30초 동안 누적 딜량을 재고, 보스 HP 대비 비율로
+       C / B / A / S / SS 랭크를 매겨 다이아·룬석·축복의 정수·골드를 즉시 지급한다.
+     · 도감 보너스 · 동료 루크 · 궁극기 · 속성 약점(WEAK!)은 기존 전투 경로를 그대로 쓴다. */
+  var raidOn = false;
+  var raidRun = { dmg: 0, maxHp: 0, startAt: 0, endAt: 0, boss: '' };
+  var lastRaidResult = null;
+
+  function raidPad2(n) { return (n < 10 ? '0' : '') + n; }
+  /* KST 기준 YYYY-MM-DD — 기기 시간대와 무관하게 자정 경계가 같다 */
+  function kstDateStr(ts) {
+    var d = new Date((typeof ts === 'number' ? ts : Date.now()) + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + '-' + raidPad2(d.getUTCMonth() + 1) + '-' + raidPad2(d.getUTCDate());
+  }
+  function raidDayIndex(dateStr) {
+    var p = String(dateStr || kstDateStr()).split('-');
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10), dd = parseInt(p[2], 10);
+    if (!isFinite(y) || !isFinite(m) || !isFinite(dd)) return 0;
+    var days = Math.floor(Date.UTC(y, m - 1, dd) / 86400000);
+    return ((days % RAID_BOSSES.length) + RAID_BOSSES.length) % RAID_BOSSES.length;
+  }
+  function raidBossForDate(dateStr) { return RAID_BOSSES[raidDayIndex(dateStr)]; }
+  function raidBossToday(ts) { return raidBossForDate(kstDateStr(ts)); }
+  function raidNextBoss() { return raidBossForDate(kstDateStr(Date.now() + 24 * 3600 * 1000)); }
+  function raidMsLeftToday() {
+    var k = new Date(Date.now() + 9 * 3600 * 1000);
+    var next = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate() + 1) - 9 * 3600 * 1000;
+    return Math.max(0, next - Date.now());
+  }
+  function raidDefault() {
+    return { date: '', used: 0, adUsed: 0, todayBest: 0, todayRank: '', best: 0, bestRank: '', runs: 0 };
+  }
+  /* KST 날짜가 바뀌면 입장 횟수·오늘 최고 기록을 새로 시작 (역대 최고는 유지) */
+  function raidRollDay() {
+    if (!g.raid || typeof g.raid !== 'object') g.raid = raidDefault();
+    var t = kstDateStr();
+    if (g.raid.date !== t) {
+      g.raid.date = t;
+      g.raid.used = 0;
+      g.raid.adUsed = 0;
+      g.raid.todayBest = 0;
+      g.raid.todayRank = '';
+      return true;
+    }
+    return false;
+  }
+  function raidEntriesMax() {
+    return RAID_BASE_ENTRIES + (hasHunterPass() ? RAID_PASS_EXTRA : 0) + (g.raid.adUsed || 0);
+  }
+  function raidEntriesLeft() {
+    raidRollDay();
+    return Math.max(0, raidEntriesMax() - (g.raid.used || 0));
+  }
+  function raidAdLeft() {
+    raidRollDay();
+    return Math.max(0, RAID_AD_EXTRA - (g.raid.adUsed || 0));
+  }
+  function raidRankOf(dmg, maxHp) {
+    var ratio = maxHp > 0 ? (dmg / maxHp) : 0;
+    if (ratio >= RAID_RANK_PCT.SS) return 'SS';
+    if (ratio >= RAID_RANK_PCT.S) return 'S';
+    if (ratio >= RAID_RANK_PCT.A) return 'A';
+    if (ratio >= RAID_RANK_PCT.B) return 'B';
+    return 'C';
+  }
+  function raidRankIdx(r) { var i = RAID_RANK_ORDER.indexOf(r); return i < 0 ? 0 : i; }
+  function raidRewardText(rank) {
+    var rw = RAID_REWARDS[rank] || RAID_REWARDS.C;
+    var p = [];
+    if (rw.gem) p.push('💎' + rw.gem);
+    if (rw.gold) p.push('💰' + fmt(rw.gold));
+    for (var i = 0; i < rw.runes.length; i++) p.push(RUNE_LABEL[rw.runes[i][0]] + '×' + rw.runes[i][1]);
+    if (rw.essence) p.push('🔮 정수×' + rw.essence);
+    return p.join(' · ');
+  }
+  function raidAddDamage(n) {
+    if (!raidOn || !(n > 0)) return;
+    raidRun.dmg = Math.min(raidRun.maxHp, raidRun.dmg + n);
+  }
+  function raidBossInfoNow() {
+    var key = raidRun.boss;
+    if (key) {
+      for (var i = 0; i < RAID_BOSSES.length; i++) if (RAID_BOSSES[i].key === key) return RAID_BOSSES[i];
+    }
+    return raidBossForDate((g.raid && g.raid.date) || kstDateStr());
+  }
+  function raidBossMaxHp() { return Math.max(10, Math.round(atkPower() * RAID_HP_MULT)); }
+  function raidEnemy() {
+    var rb = raidBossForDate((g.raid && g.raid.date) || kstDateStr());
+    var hp = raidBossMaxHp();
+    return {
+      id: ++enemySeq, name: rb.name,
+      shape: rb.shape, sprite: rb.sprite, color: rb.color,
+      boss: true, raid: true, key: null, dexKey: null,
+      el: rb.el, weak: rb.weak,
+      hp: hp, maxHp: hp,
+      atk: Math.max(1, Math.round(heroMaxHp() * RAID_ATK_RATE)),
+      gold: 0, xp: 0
+    };
+  }
+  function spawnRaid() {
+    isBoss = true;
+    wave = [];
+    waveGen += 1;
+    var e = raidEnemy();
+    wave.push(e);
+    mob = e;
+    Battle.spawnWave(wave, true);
+    renderBattle();
+    renderGate();
+  }
+  function enterRaid() {
+    if (raidOn) return false;
+    raidRollDay();
+    if (raidEntriesLeft() <= 0) {
+      log('👹 <b>보스 레이드</b> · 오늘 입장 횟수를 모두 사용했습니다. (광고 시청으로 1회 추가 · 매일 자정 초기화)');
+      banner('👹 입장 횟수 소진', '남은 입장 0회 · 내일 다시 충전');
+      renderRaid();
+      return false;
+    }
+    if (towerOn) towerOn = false;              // 탑 도전 중이었다면 탑을 나가고 레이드로
+    var rb = raidBossForDate(g.raid.date);
+    g.raid.used = (g.raid.used || 0) + 1;
+    raidOn = true;
+    dead = false;
+    floorKills = 0;
+    isBoss = true;
+    cdEnd = { smash: 0, drain: 0, bolt: 0 };
+    ult.g = 0;
+    heroHp = heroMaxHp();
+    Battle.heroDown(false);
+    document.getElementById('atkBtn').disabled = false;
+    var now = Date.now();
+    raidRun = { dmg: 0, maxHp: raidBossMaxHp(), startAt: now, endAt: now + RAID_SECONDS * 1000, boss: rb.key };
+    hideRaidModal();
+    hideRaidResult();
+    spawnRaid();
+    renderHud(); renderGate(); renderBattle(); renderUlt(); renderTower(); renderRaid(); renderPanel(); renderDots();
+    log('👹 <b>일일 보스 레이드</b> · 「' + rb.name + '」 등장! ' + RAID_SECONDS + '초 동안 최대 누적 딜량을 노립니다. (약점 ' + elemText(rb.weak) + ')');
+    banner('👹 보스 레이드 · ' + rb.short, RAID_SECONDS + '초 최대 딜량 도전! 약점 ' + elemText(rb.weak));
+    if (navigator.vibrate) { try { navigator.vibrate([10, 30, 20]); } catch (e) {} }
+    save();
+    return true;
+  }
+  /* 레이드 종료 — 랭크 산정 · 보상 즉시 지급 · 오늘/역대 최고 기록 · 일반 게이트 복귀 */
+  function raidFinish(reason) {
+    if (!raidOn) return null;
+    raidOn = false;
+    var now = Date.now();
+    var run = raidRun;
+    var elapsed = Math.max(0.5, Math.min(RAID_SECONDS, (now - run.startAt) / 1000));
+    if (reason === 'timeout') elapsed = RAID_SECONDS;
+    var maxHp = Math.max(1, run.maxHp);
+    var dmg = Math.max(0, Math.round(run.dmg));
+    var rank = reason === 'kill' ? 'SS' : raidRankOf(dmg, maxHp);
+    if (reason === 'kill') dmg = maxHp;
+    var rw = RAID_REWARDS[rank];
+    var rb = raidBossInfoNow();
+
+    /* 보상 즉시 지급 */
+    g.gem += rw.gem;
+    g.gold += rw.gold;
+    for (var i = 0; i < rw.runes.length; i++) addRune(rw.runes[i][0], rw.runes[i][1]);
+    if (rw.essence) g.essence = (g.essence || 0) + rw.essence;
+
+    /* 기록 — 오늘 최고 딜량 / 역대 최고 딜량 */
+    raidRollDay();
+    var prevBest = g.raid.best || 0;
+    var prevToday = g.raid.todayBest || 0;
+    var newBest = dmg > prevBest;
+    var newToday = dmg > prevToday;
+    g.raid.runs = (g.raid.runs || 0) + 1;
+    if (newToday) { g.raid.todayBest = dmg; g.raid.todayRank = rank; }
+    if (newBest) { g.raid.best = dmg; g.raid.bestRank = rank; }
+
+    lastRaidResult = {
+      rank: rank, dmg: dmg, maxHp: maxHp, elapsed: elapsed,
+      dps: Math.round(dmg / elapsed), reason: reason, boss: rb, reward: rw,
+      newBest: newBest, newToday: newToday,
+      todayBest: g.raid.todayBest, todayRank: g.raid.todayRank,
+      best: g.raid.best, bestRank: g.raid.bestRank
+    };
+
+    /* 일반 게이트로 복귀 */
+    isBoss = false;
+    wave = [];
+    mob = null;
+    dead = false;
+    heroHp = heroMaxHp();
+    Battle.heroDown(false);
+    document.getElementById('atkBtn').disabled = false;
+    cutIn(false);
+    resetUlt();
+    spawnMob(false);
+
+    var why = reason === 'kill' ? '보스 격파!' : reason === 'dead' ? '전투 불능 · 기록 정산' : '제한 시간 종료';
+    log('👹 <b>보스 레이드 결과 · ' + rank + ' 랭크</b> (' + why + ') · 누적 딜량 <b>' + fmt(dmg) + '</b> · DPS ' +
+        fmt(Math.round(dmg / elapsed)) + ' · ' + raidRewardText(rank));
+    banner('👹 레이드 ' + rank + ' 랭크!', '누적 딜량 ' + fmt(dmg) + ' · DPS ' + fmt(Math.round(dmg / elapsed)));
+
+    save();
+    renderHud(); renderGate(); renderBattle(); renderUlt(); renderTower(); renderRaid(); renderPanel(); renderDots();
+    showRaidResult(lastRaidResult);
+    return lastRaidResult;
+  }
+  /* 매 100ms — 남은 시간 체크 + 딜 미터기 갱신 */
+  function raidTick(now) {
+    if (!raidOn) return;
+    now = now || Date.now();
+    if (now >= raidRun.endAt) { raidFinish('timeout'); return; }
+    raidRenderMeter(now);
+    var info = document.getElementById('raidInfo');
+    if (info) {
+      var s = '⚔️ 교전 중 · ' + Math.max(0, (raidRun.endAt - now) / 1000).toFixed(1) + '초';
+      if (info.textContent !== s) info.textContent = s;
+    }
+  }
+  function raidRenderMeter(now) {
+    now = now || Date.now();
+    var dmg = Math.round(raidRun.dmg), maxHp = raidRun.maxHp || 1;
+    var left = Math.max(0, (raidRun.endAt - now) / 1000);
+    var elapsed = Math.max(0.5, Math.min(RAID_SECONDS, (Math.min(now, raidRun.endAt) - raidRun.startAt) / 1000));
+    var rank = raidRankOf(dmg, maxHp);
+    var tEl = document.getElementById('raidTimer');
+    if (tEl) {
+      var ts = left.toFixed(1);
+      if (tEl.textContent !== ts) tEl.textContent = ts;
+      var tc = 'raid-clock' + (left <= 5 ? ' low' : '');
+      if (tEl.className !== tc) tEl.className = tc;
+    }
+    var dEl = document.getElementById('raidDmg');
+    if (dEl) { var ds = fmt(dmg); if (dEl.textContent !== ds) dEl.textContent = ds; }
+    var pEl = document.getElementById('raidDps');
+    if (pEl) { var ps = 'DPS ' + fmt(dmg / elapsed); if (pEl.textContent !== ps) pEl.textContent = ps; }
+    var bar = document.getElementById('raidBar');
+    if (bar) bar.style.width = Math.min(100, (100 * dmg / maxHp)).toFixed(1) + '%';
+    var rEl = document.getElementById('raidRank');
+    if (rEl) {
+      if (rEl.textContent !== rank) rEl.textContent = rank;
+      var rc = 'raid-live-rank r-' + rank;
+      if (rEl.className !== rc) rEl.className = rc;
+    }
+  }
+  /* 전투 화면 상단 스트립 — 👹 보스 레이드 버튼 */
+  function renderRaid() {
+    var btn = document.getElementById('raidBtn');
+    if (!btn) return;
+    var info = document.getElementById('raidInfo');
+    var rw = document.getElementById('raidReward');
+    raidRollDay();
+    var rb = raidBossForDate(g.raid.date);
+    if (raidOn) {
+      if (info) info.textContent = '⚔️ 교전 중 · ' + Math.max(0, (raidRun.endAt - Date.now()) / 1000).toFixed(1) + '초';
+      if (rw) rw.textContent = rb.name + ' · 약점 ' + elemText(rb.weak);
+      if (btn.className !== 'raid-btn on') btn.className = 'raid-btn on';
+    } else {
+      var left = raidEntriesLeft();
+      if (info) info.textContent = left > 0 ? ('오늘 ' + left + '회 남음') : '입장 소진';
+      if (rw) rw.textContent = '오늘의 보스 · ' + rb.name + ' (' + elemText(rb.weak) + ' 약점)';
+      var c = 'raid-btn' + (left > 0 ? '' : ' empty');
+      if (btn.className !== c) btn.className = c;
+    }
+    var hud = document.getElementById('raidHud');
+    if (hud) hud.hidden = !raidOn;
+  }
+  function hideRaidModal() { var m = document.getElementById('raidModal'); if (m) m.hidden = true; }
+  function hideRaidResult() { var m = document.getElementById('raidResultModal'); if (m) m.hidden = true; }
+  function openRaidModal() {
+    if (raidOn) return;
+    raidRollDay();
+    renderRaidModal();
+    var m = document.getElementById('raidModal');
+    if (m) m.hidden = false;
+  }
+  function renderRaidModal() {
+    var body = document.getElementById('raidModalBody');
+    if (!body) return;
+    raidRollDay();
+    var rb = raidBossForDate(g.raid.date);
+    var left = raidEntriesLeft(), max = raidEntriesMax(), adLeft = raidAdLeft();
+    var ms = raidMsLeftToday();
+    var hr = Math.floor(ms / 3600000), mn = Math.floor((ms % 3600000) / 60000);
+    var h = '';
+    h += '<div class="raid-boss-card">' +
+      '<i class="raid-boss-art ico art-' + rb.sprite + '"></i>' +
+      '<div class="raid-boss-tx"><b>' + rb.name + '</b>' +
+      '<span>속성 ' + elemText(rb.el) + ' · 약점 ' + elemText(rb.weak) + ' (WEAK! 1.5배)</span>' +
+      '<em>내일 보스 ' + raidNextBoss().short + ' · 초기화까지 ' + hr + '시간 ' + mn + '분</em></div></div>';
+    h += '<div class="raid-entry"><span>오늘 남은 입장</span><b>' + left + ' / ' + max + '회</b></div>';
+    h += '<div class="raid-ranks">';
+    for (var i = RAID_RANK_ORDER.length - 1; i >= 0; i--) {
+      var r = RAID_RANK_ORDER[i];
+      var pct = Math.round(RAID_RANK_PCT[r] * 100);
+      h += '<div class="raid-rank-row"><span class="rk ' + r + '">' + r + '</span>' +
+        '<span class="pc">' + (r === 'C' ? '참가' : '딜량 ' + pct + '%+') + '</span>' +
+        '<span class="rw">' + raidRewardText(r) + '</span></div>';
+    }
+    h += '</div>';
+    h += '<div class="raid-res-records">' +
+      '<div><span>오늘 최고 딜량</span><b>' + fmt(g.raid.todayBest || 0) + ' <i>' + (g.raid.todayRank || '-') + '</i></b></div>' +
+      '<div><span>역대 최고 딜량</span><b>' + fmt(g.raid.best || 0) + ' <i>' + (g.raid.bestRank || '-') + '</i></b></div></div>';
+    h += '<button type="button" class="btn-main" data-raid="enter"' + (left <= 0 ? ' disabled' : '') + '>👹 레이드 입장 <small>(' +
+      RAID_SECONDS + '초 · 남은 ' + left + '회)</small></button>';
+    if (adLeft > 0) {
+      h += '<button type="button" class="btn-ad" data-raid="ad">📺 광고 보고 입장 +1회 (' + (RAID_AD_EXTRA - adLeft) + '/' + RAID_AD_EXTRA + ' 사용)</button>';
+    } else {
+      h += '<button type="button" class="btn-ad" disabled>📺 오늘 광고 추가 입장 사용 완료</button>';
+    }
+    h += '<p class="raid-note">보스 HP는 입장 시점의 공격력에 비례합니다. 도감 보너스 · 동료 루크 · 궁극기 · 속성 약점이 모두 그대로 적용됩니다. ' +
+      '헌터 시즌 패스 보유 시 매일 +' + RAID_PASS_EXTRA + '회가 자동으로 더해집니다.</p>';
+    body.innerHTML = h;
+  }
+  function showRaidResult(res) {
+    var body = document.getElementById('raidResultBody');
+    if (!body || !res) return;
+    var rb = res.boss, rw = res.reward;
+    var runeTxt = '';
+    for (var i = 0; i < rw.runes.length; i++) {
+      runeTxt += (i ? '<br>' : '') + RUNE_LABEL[rw.runes[i][0]].replace(' 룬석', '') + '×' + rw.runes[i][1];
+    }
+    var h = '';
+    h += '<div class="raid-res-top">' +
+      '<div class="raid-result-rank r-' + res.rank + '">' + res.rank + '</div>' +
+      '<div class="raid-res-tx"><b>' + rb.name + '</b>' +
+      '<span>' + (res.reason === 'kill' ? '👑 완전 격파!' : res.reason === 'dead' ? '💀 전투 불능 · 기록 정산' : '⏱ 제한 시간 종료') +
+      ' · ' + res.elapsed.toFixed(1) + '초</span>' +
+      '<div class="raid-res-dmg"><em>누적 딜량</em><strong>' + fmt(res.dmg) + '</strong></div>' +
+      '<div class="raid-res-dps">DPS ' + fmt(res.dps) + ' · 보스 HP의 ' + Math.min(100, Math.round(100 * res.dmg / res.maxHp)) + '%</div>' +
+      '</div></div>';
+    h += '<div class="raid-res-rewards">' +
+      '<div><span>💎</span><b>+' + fmt(rw.gem) + '</b><i>다이아</i></div>' +
+      '<div><span>💰</span><b>+' + fmt(rw.gold) + '</b><i>골드</i></div>' +
+      '<div><span>🔷</span><b>' + runeTxt + '</b><i>룬석</i></div>' +
+      '<div><span>🔮</span><b>+' + (rw.essence || 0) + '</b><i>축복의 정수</i></div>' +
+      '</div>';
+    h += '<div class="raid-res-records">' +
+      '<div><span>오늘 최고 딜량</span><b>' + fmt(res.todayBest) + ' <i>' + (res.todayRank || res.rank) + '</i></b></div>' +
+      '<div><span>역대 최고 딜량</span><b>' + fmt(res.best) + ' <i>' + (res.bestRank || res.rank) + '</i></b>' +
+      (res.newBest ? '<em>NEW!</em>' : '') + '</div></div>';
+    var left = raidEntriesLeft();
+    h += '<div class="raid-btns">';
+    if (left > 0) {
+      h += '<button type="button" class="btn-main" data-raid="retry">⚔️ 다시 도전 <small>(' + left + '회 남음)</small></button>';
+    } else if (raidAdLeft() > 0) {
+      h += '<button type="button" class="btn-ad" data-raid="ad">📺 광고 보고 입장 +1회</button>';
+    }
+    h += '<button type="button" class="btn-sub" data-raid="close">닫기</button></div>';
+    h += '<p class="raid-note">보상은 즉시 지급되었습니다. 입장 횟수는 매일 자정(KST)에 기본 ' + RAID_BASE_ENTRIES + '회로 초기화됩니다.</p>';
+    body.innerHTML = h;
+    var m = document.getElementById('raidResultModal');
+    if (m) m.hidden = false;
+  }
+  /* 보상형 광고로 오늘 입장 +1회 (광고 제거 패스 보유 시 즉시 지급) */
+  function watchRaidAd() {
+    raidRollDay();
+    if (raidAdLeft() <= 0) {
+      log('📺 오늘의 레이드 광고 추가 입장은 이미 사용했습니다.');
+      return false;
+    }
+    watchAd(function () {
+      raidRollDay();
+      g.raid.adUsed = Math.min(RAID_AD_EXTRA, (g.raid.adUsed || 0) + 1);
+      save();
+      renderRaid();
+      var lm = document.getElementById('raidModal');
+      if (lm && !lm.hidden) renderRaidModal();
+      var rm = document.getElementById('raidResultModal');
+      if (rm && !rm.hidden && lastRaidResult) showRaidResult(lastRaidResult);
+      log('📺 <b>광고 시청 완료</b> · 보스 레이드 입장 +1회 충전 (남은 입장 ' + raidEntriesLeft() + '회)');
+      banner('📺 레이드 입장 +1회', '남은 입장 ' + raidEntriesLeft() + '회');
+    }, function () {
+      log('광고를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    });
+    return true;
+  }
+  /* 로비·결과 모달의 버튼(데이터 속성) 공통 처리 */
+  function raidModalClick(e) {
+    var b = closestAttr(e.target, 'data-raid');
+    if (!b) return;
+    var act = b.getAttribute('data-raid');
+    if (act === 'enter') { hideRaidModal(); enterRaid(); }
+    else if (act === 'ad') { watchRaidAd(); }
+    else if (act === 'retry') { hideRaidResult(); enterRaid(); }
+    else if (act === 'close') {
+      hideRaidModal();
+      hideRaidResult();
+      renderRaid(); renderHud();
+      if (tab !== 'shop') renderPanel();
+    }
   }
 
   /* ── 6) 도감 패널 (다크 메탈 프레임) ───────────────────── */
@@ -6912,6 +7497,8 @@
       if (tg.e.hp <= 0) killed.push(tg.e);
     }
 
+    if (raidOn && total > 0) raidAddDamage(total);   // v2.7 레이드 누적 딜량
+
     if (opts.pet) {
       Battle.petBite(targets[0].e);
     } else {
@@ -6947,6 +7534,7 @@
 
   function die() {
     if (dead) return;
+    if (raidOn) { raidFinish('dead'); return; }   // v2.7 레이드 — 쓰러지면 그 자리에서 기록 정산
     var diedInTower = towerOn;                 // 탑에서 쓰러졌는지 먼저 기억
     dead = true;
     heroHp = 0;
@@ -7004,6 +7592,11 @@
     var wasBoss = !!enemy.boss;
     var wasTower = !!enemy.tower;
     enemy.hp = 0;
+    if (enemy.raid) {                      // v2.7 보스 레이드 — 격파(SS) 시 즉시 정산
+      Battle.killEnemy(enemy, 0);
+      raidFinish('kill');
+      return;
+    }
     if (!wasTower) dexKill(enemy);          // 도감 자동 등록
     addUlt(ULT_GAIN_KILL);
 
@@ -7073,7 +7666,7 @@
   }
 
   function startBoss() {
-    if (isBoss || dead || towerOn) return;      // 탑에서는 일반 보스 도전 불가
+    if (isBoss || dead || towerOn || raidOn) return;   // 탑·레이드에서는 일반 보스 도전 불가
     floorKills = 0;
     log('👑 <b>' + gateOf(g.stage).boss.name + '</b> 등장! 보스전을 시작합니다.');
     spawnMob(true);
@@ -7239,7 +7832,25 @@
   function renderGate() {
     var gate = gateOf(g.stage);
     var arenaEl = document.getElementById('arena');
-    if (arenaEl && arenaEl.classList) arenaEl.classList.toggle('tower', towerOn);
+    if (arenaEl && arenaEl.classList) {
+      arenaEl.classList.toggle('tower', towerOn);
+      arenaEl.classList.toggle('raid', raidOn);
+    }
+    if (raidOn) {
+      /* v2.7 일일 보스 레이드 — 전용 배경·표시 */
+      var rb = raidBossInfoNow();
+      document.body.setAttribute('data-ch', String(rb.ch));
+      document.getElementById('gateRank').textContent = '보스 레이드';
+      document.getElementById('gateName').textContent = rb.name;
+      document.getElementById('floorTxt').textContent = RAID_SECONDS + '초';
+      document.getElementById('pips').innerHTML = '';
+      var bbR = document.getElementById('bossBtn');
+      bbR.disabled = true;
+      bbR.textContent = '레이드 전투 중';
+      renderTower(); renderRaid();
+      Battle.setGate(GATES[rb.gateIdx]);
+      return;
+    }
     if (towerOn) {
       /* 무한의 탑 — 배경은 심연, 층 표시는 탑 층수 */
       document.body.setAttribute('data-ch', '4');
@@ -7250,7 +7861,7 @@
       var bbT = document.getElementById('bossBtn');
       bbT.disabled = true;
       bbT.textContent = '탑 전투 중';
-      renderTower();
+      renderTower(); renderRaid();
       Battle.setGate(GATES[3]);
       return;
     }
@@ -7258,7 +7869,7 @@
     document.getElementById('gateRank').textContent = gate.rank;
     document.getElementById('gateName').textContent = gate.name;
     document.getElementById('floorTxt').textContent = g.stage + '층';
-    renderTower();
+    renderTower(); renderRaid();
     var pips = '';
     var idx = g.stage - gate.from;
     for (var i = 0; i < 5; i++) pips += '<i class="pip' + (i <= idx ? ' on' : '') + '"></i>';
@@ -7305,7 +7916,7 @@
     document.getElementById('heroHpTxt').textContent = fmt(heroHp) + ' / ' + fmt(heroMaxHp());
     var bb = document.getElementById('bossBtn');
     bb.disabled = isBoss || dead;
-    bb.textContent = isBoss ? '보스전 진행 중' : '보스 도전';
+    bb.textContent = raidOn ? '레이드 전투 중' : (isBoss ? '보스전 진행 중' : '보스 도전');
     document.getElementById('atkBtn').disabled = dead;
   }
 
@@ -7538,9 +8149,9 @@
     /* ── 3. 보석 · 강화석 인벤토리 그리드 ── */
     h += '<div class="sect">보석 · 강화석 인벤토리</div>';
     h += '<div class="gem-grid">';
-    for (i = 1; i <= 3; i++) {
+    for (i = 1; i <= RUNE_MAX; i++) {
       h += '<div class="gem-cell filled t' + i + '"><i class="ico art-' + RUNE_ICO[i] + '"></i>' +
-        '<span class="lv2">' + ['I', 'II', 'III'][i - 1] + '</span>' +
+        '<span class="lv2">' + ['I', 'II', 'III', 'IV'][i - 1] + '</span>' +
         '<span class="c">' + fmt(runeOf(i)) + '</span></div>';
     }
     h += '<div class="gem-cell filled"><i class="ico art-ico_essence"></i>' +
@@ -7549,7 +8160,7 @@
       h += '<div class="gem-cell filled"><i class="ico art-' + SLOT_ART[SLOTS[i].id] + '"></i>' +
         '<span class="c">+' + plusOf(SLOTS[i].id) + '</span></div>';
     }
-    for (i = 0; i < 13; i++) h += '<div class="gem-cell"></div>';
+    for (i = 0; i < 12; i++) h += '<div class="gem-cell"></div>';
     h += '</div></div>';
 
     /* ── 4. 장비 강화 (+0 ~ +15) ── */
@@ -8008,7 +8619,8 @@
      ══════════════════════════════════════════════════════════ */
   function rollDay() {
     var t = todayStr();
-    if (g.lastDay === t && g.daily && g.daily.date === t) return false;
+    var raidRolled = raidRollDay();            // v2.7 — KST 자정에 레이드 입장·오늘 기록 초기화
+    if (g.lastDay === t && g.daily && g.daily.date === t) return raidRolled;
     g.lastDay = t;
     if (!g.daily || g.daily.date !== t) {
       g.daily = { date: t, kills: 0, boss: 0, gacha: 0, ad: 0, claimed: {} };
@@ -8503,11 +9115,12 @@
       '<div><span>👑 유료 패스</span><b>' + (won.length ? won.join(' · ') : '없음') + '</b></div>' +
       '<div><span>⚔️ 장비 강화</span><b>' + gmGearStateText() + '</b></div>' +
       '<div><span>🔧 스킬 레벨</span><b>' + gmSkillStateText() + '</b></div>' +
-      '<div><span>🔷 룬석</span><b>I ' + fmt(runeOf(1)) + ' · II ' + fmt(runeOf(2)) + ' · III ' + fmt(runeOf(3)) + '</b></div>' +
+      '<div><span>🔷 룬석</span><b>I ' + fmt(runeOf(1)) + ' · II ' + fmt(runeOf(2)) + ' · III ' + fmt(runeOf(3)) + ' · IV ' + fmt(runeOf(4)) + '</b></div>' +
       '<div><span>🔮 축복의 정수</span><b>' + fmt(g.essence || 0) + '개</b></div>' +
       '<div><span>🐺 동료 진화</span><b>' + petEvoSpec().label + ' · Lv.' + g.pet.lv + '</b></div>' +
       '<div><span>📖 도감 수집률</span><b>' + dexRate().toFixed(1) + '% (' + dexCounts().total + '/' + dexCounts().max + ')</b></div>' +
-      '<div><span>🗼 무한의 탑</span><b>최고 ' + towerBest() + '층 · ' + (g.tower.clears || 0) + '회 클리어</b></div>';
+      '<div><span>🗼 무한의 탑</span><b>최고 ' + towerBest() + '층 · ' + (g.tower.clears || 0) + '회 클리어</b></div>' +
+      '<div><span>👹 보스 레이드</span><b>오늘 ' + fmt(g.raid.todayBest || 0) + ' · 역대 ' + fmt(g.raid.best || 0) + ' · 입장 ' + raidEntriesLeft() + '/' + raidEntriesMax() + '회</b></div>';
   }
 
   /* GM 콘솔 — 장비 강화·스킬 레벨 요약 */
@@ -8563,7 +9176,7 @@
       '</div>' +
       '<div class="hint" style="margin-top:5px">장비 일괄: 무기·방어구·아티팩트를 골드·확률 없이 한 단계씩 올립니다. 스킬 최대: 세 스킬을 모두 Lv.' + SKILL_MAX + ' 로 올려 피해 배율·쿨타임 감소를 시연할 때 쓰세요.</div>';
 
-    h += '<div class="gm-sect">05 · 동료 루크 · 도감 · 무한의 탑</div><div class="gm-grid">' +
+    h += '<div class="gm-sect">05 · 동료 루크 · 도감 · 무한의 탑 · 보스 레이드</div><div class="gm-grid">' +
       '<button type="button" class="gm-btn" data-gm="pet-lv1">🐺 루크 레벨 +1 <small>Lv.' + g.pet.lv + ' · ' + petEvoSpec().label + '</small></button>' +
       '<button type="button" class="gm-btn gold" data-gm="pet-lvmax">🐺 루크 Lv.10 <small>최대 레벨</small></button>' +
       '<button type="button" class="gm-btn" data-gm="pet-evo0">🧬 1단계 <small>그림자 늑대</small></button>' +
@@ -8571,8 +9184,10 @@
       '<button type="button" class="gm-btn gold" data-gm="pet-evo2">🧬 3단계 <small>심연 늑대왕</small></button>' +
       '<button type="button" class="gm-btn" data-gm="dex-all">📖 도감 전체 등록 <small>' + dexRate().toFixed(1) + '%</small></button>' +
       '<button type="button" class="gm-btn" data-gm="tower-10">🗼 탑 +10층 <small>현재 ' + towerFloor() + '층</small></button>' +
+      '<button type="button" class="gm-btn" data-gm="raid-reset">👹 레이드 입장 횟수 초기화 <small>오늘 ' + raidEntriesLeft() + '/' + raidEntriesMax() + '회</small></button>' +
+      '<button type="button" class="gm-btn gold" data-gm="raid-test">👹 레이드 즉시 테스트 <small>30초 딜량 측정</small></button>' +
       '</div>' +
-      '<div class="hint" style="margin-top:5px">동료 진화: 레벨·진화 단계에 따라 루크의 공격력·물기 주기·치명·흡혈과 캔버스 외형이 함께 바뀝니다. 도감 전체 등록: 몬스터·보스·장비 57종을 한 번에 채워 영구 보너스를 확인할 때 쓰세요.</div>';
+      '<div class="hint" style="margin-top:5px">동료 진화: 레벨·진화 단계에 따라 루크의 공격력·물기 주기·치명·흡혈과 캔버스 외형이 함께 바뀝니다. 도감 전체 등록: 몬스터·보스·장비 57종을 한 번에 채워 영구 보너스를 확인할 때 쓰세요. 레이드 즉시 테스트: GM 콘솔을 닫고 오늘의 보스 레이드(30초)를 바로 시작합니다.</div>';
 
     h += '<div class="gm-sect">06 · 데이터 관리</div><div class="gm-grid">' +
       '<button type="button" class="gm-btn danger" data-gm="reset-save">' + (gm.resetArmed ? '⚠️ 정말 초기화?' : '🗑 세이브 초기화') + '</button>' +
@@ -8740,6 +9355,7 @@
     if (floor > g.bestStage) g.bestStage = floor;
     isBoss = false;
     towerOn = false;
+    raidOn = false;
     dead = false;
     floorKills = 0;
     heroHp = heroMaxHp();
@@ -8757,6 +9373,7 @@
   }
 
   function gmSummonBoss() {
+    if (raidOn) raidOn = false;
     if (dead) { dead = false; Battle.heroDown(false); }
     heroHp = heroMaxHp();
     floorKills = 0;
@@ -8864,6 +9481,7 @@
   }
 
   function gmTowerJump(n) {
+    if (raidOn) raidOn = false;
     if (!g.tower || typeof g.tower !== 'object') g.tower = { floor: 1, best: 0, clears: 0 };
     g.tower.floor = Math.max(1, Math.min(999, towerFloor() + n));
     if (g.tower.floor > towerBest()) g.tower.best = g.tower.floor;
@@ -8871,6 +9489,29 @@
     save(); renderTower();
     gmSetMsg('무한의 탑 ' + g.tower.floor + '층');
     if (gm.uiOpen) renderGm();
+  }
+
+  /* v2.7 GM — 보스 레이드 입장 횟수 초기화 · 즉시 테스트 */
+  function gmRaidReset() {
+    raidRollDay();
+    g.raid.used = 0;
+    g.raid.adUsed = 0;
+    save(); renderRaid(); renderRaidModal();
+    var rm = document.getElementById('raidResultModal');
+    if (rm && !rm.hidden && lastRaidResult) showRaidResult(lastRaidResult);
+    var lm = document.getElementById('raidModal');
+    if (lm && !lm.hidden) renderRaidModal();
+    banner('👑 GM · 레이드 입장 초기화', '남은 입장 ' + raidEntriesLeft() + '/' + raidEntriesMax() + '회');
+    gmSetMsg('보스 레이드 오늘 입장 횟수 초기화 · 남은 입장 ' + raidEntriesLeft() + '/' + raidEntriesMax() + '회');
+    if (gm.uiOpen) renderGm();
+    return true;
+  }
+  function gmRaidTest() {
+    raidRollDay();
+    if (raidEntriesLeft() <= 0) g.raid.used = Math.max(0, raidEntriesMax() - 1);   // 테스트용 1회 충전
+    gmCloseConsole();
+    hideRaidModal(); hideRaidResult();
+    return enterRaid();
   }
 
   function gmResetSave() {
@@ -8954,6 +9595,8 @@
     if (act === 'pet-evo2') { gmPetEvo(2); return true; }
     if (act === 'dex-all') { gmDexAll(); return true; }
     if (act === 'tower-10') { gmTowerJump(10); return true; }
+    if (act === 'raid-reset') { gmRaidReset(); return true; }
+    if (act === 'raid-test') { gmRaidTest(); return true; }
     if (act === 'reset-save') { gmResetSave(); return true; }
     if (act === 'exit-gm') { gmExitToNormal(); return true; }
     return false;
@@ -8965,7 +9608,8 @@
   function anyModalOpen() {
     if (gm.authOpen || gm.uiOpen) return true;
     return !document.getElementById('offModal').hidden || !document.getElementById('adOverlay').hidden ||
-      !document.getElementById('promoModal').hidden;
+      !document.getElementById('promoModal').hidden || !document.getElementById('raidModal').hidden ||
+      !document.getElementById('raidResultModal').hidden;
   }
 
   document.getElementById('atkBtn').addEventListener('click', function () {
@@ -9003,6 +9647,18 @@
     if (anyModalOpen()) return;
     if (towerOn) exitTower(true); else enterTower();
   });
+
+  /* v2.7 일일 보스 레이드 — 입구 버튼 · 로비/결과 모달 */
+  var raidBtnEl = document.getElementById('raidBtn');
+  if (raidBtnEl) raidBtnEl.addEventListener('click', function () {
+    if (anyModalOpen()) return;
+    if (raidOn) { log('👹 보스 레이드 전투가 진행 중입니다.'); return; }
+    openRaidModal();
+  });
+  var raidModalEl = document.getElementById('raidModal');
+  if (raidModalEl) raidModalEl.addEventListener('click', raidModalClick);
+  var raidResultEl = document.getElementById('raidResultModal');
+  if (raidResultEl) raidResultEl.addEventListener('click', raidModalClick);
   document.getElementById('buffBtn').addEventListener('click', activateBuff);
 
   /* v2.3 — 상단 첫 충전 특가 배지 · 첫 보스 기념 팝업 */
@@ -9282,7 +9938,7 @@
         resetArmed = false;
         resetGame();
       } else if (mode === 'guide') {
-        banner('게이트 제로 v' + VERSION, '오프라인 방치 · 보스 · 업적 · 동료 시스템');
+        banner('게이트 제로 v' + VERSION, '오프라인 방치 · 보스 레이드 · 업적 · 동료 시스템');
       }
       return;
     }
@@ -9322,11 +9978,15 @@
     cdEnd = { smash: 0, drain: 0, bolt: 0 };
     floorKills = 0;
     towerOn = false;
+    raidOn = false;
+    raidRun = { dmg: 0, maxHp: 0, startAt: 0, endAt: 0, boss: '' };
+    lastRaidResult = null;
+    hideRaidModal(); hideRaidResult();
     ult.g = 0;
     cutIn(false);
     Battle.setPetEvo(0);
     Battle.heroDown(false);
-    renderUlt(); renderTower();
+    renderUlt(); renderTower(); renderRaid();
     save(); renderHud(); renderGate(); renderPanel(); renderDots();
     spawnMob(false);
     log('저장 데이터를 초기화했습니다. E급 게이트부터 다시 시작합니다.');
@@ -9354,6 +10014,7 @@
 
   setInterval(function () {
     var now = Date.now();
+    if (raidOn) raidTick(now);               // v2.7 레이드 제한 시간(탭 숨김 여부와 무관하게 흐른다)
     if (!document.hidden) {
       if (g.auto && !dead && !anyModalOpen() && now - lastAtkAt >= ATTACK_INTERVAL) {
         lastAtkAt = now;
@@ -9514,6 +10175,36 @@
       spawnTower: spawnTower,
       startBoss: startBoss,
       towerState: function () { return towerOn; },
+      /* v2.7 일일 보스 레이드 */
+      kstDateStr: kstDateStr,
+      raidBossForDate: raidBossForDate,
+      raidBossToday: raidBossToday,
+      raidNextBoss: raidNextBoss,
+      raidDayIndex: raidDayIndex,
+      raidEntriesMax: raidEntriesMax,
+      raidEntriesLeft: raidEntriesLeft,
+      raidAdLeft: raidAdLeft,
+      raidRankOf: raidRankOf,
+      raidRewardText: raidRewardText,
+      raidBossMaxHp: raidBossMaxHp,
+      raidRewards: function () { return RAID_REWARDS; },
+      raidState: function () { return raidOn; },
+      raidRun: function () { return raidRun; },
+      raidLastResult: function () { return lastRaidResult; },
+      enterRaid: enterRaid,
+      raidFinish: raidFinish,
+      raidAddDamage: raidAddDamage,
+      raidTick: raidTick,
+      watchRaidAd: watchRaidAd,
+      openRaidModal: openRaidModal,
+      hideRaidModal: hideRaidModal,
+      hideRaidResult: hideRaidResult,
+      renderRaid: renderRaid,
+      renderRaidModal: renderRaidModal,
+      raidRollDay: raidRollDay,
+      spawnRaid: spawnRaid,
+      raidModalHtml: function () { renderRaidModal(); return document.getElementById('raidModalBody').innerHTML; },
+      raidResultHtml: function () { return document.getElementById('raidResultBody').innerHTML; },
       panelDex: panelDex,
       atkPower: atkPower,
       combatPower: combatPower,
@@ -9546,6 +10237,8 @@
       enhanceAll: gmEnhanceAll,
       skillAll: gmSkillAll,
       resetSave: gmResetSave,
+      raidReset: gmRaidReset,
+      raidTest: gmRaidTest,
       exitToNormal: gmExitToNormal,
       invincible: gmInvincible,
       invLeft: gmInvLeft,
