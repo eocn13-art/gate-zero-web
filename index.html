@@ -1739,6 +1739,18 @@
   var g = loadGame();
   var bootSeen = g.lastSeen || 0;
 
+  /* v2.6 이관 — 지금 장착 중인 장비 3종은 이미 획득한 것으로 도감에 등록 */
+  (function () {
+    var slots = ['weapon', 'armor', 'artifact'];
+    for (var si = 0; si < slots.length; si++) {
+      var it = g[slots[si]];
+      if (!it || !it.name) continue;
+      for (var gi = 0; gi < DEX_GEAR.length; gi++) {
+        if (DEX_GEAR[gi].name === it.name) g.dex.gear[DEX_GEAR[gi].key] = 1;
+      }
+    }
+  })();
+
   function save() {
     g.lastSeen = Date.now();
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(g)); } catch (e) {}
