@@ -171,6 +171,10 @@
     color:var(--violet);letter-spacing:.06em}
   .skill.auto.off .sk-state{color:var(--muted)}
   .skill.auto.off .sk-ico{opacity:.35}
+  /* v2.4 — 전투 스킬 버튼의 강화 레벨 칩 */
+  .skill .sk-lv{position:absolute;top:3px;right:4px;z-index:4;pointer-events:none;
+    font-family:'JetBrains Mono',monospace;font-size:7px;font-weight:900;line-height:1.5;
+    color:var(--gold);background:rgba(255,201,77,.14);border-radius:4px;padding:0 3px}
 
   .attack-row{display:flex;gap:8px}
   .atk-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
@@ -234,6 +238,37 @@
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .gear .enh{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex-shrink:0}
   .gear .enh small{font-size:7.5px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+  /* v2.4 — 강화 다음 단계 능력치 · 강화 게이지 · 일괄 강화 */
+  .gear .g-up{font-size:8px;color:var(--gold);font-family:'JetBrains Mono',monospace;margin-top:2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gear .g-up.max{color:var(--muted)}
+  .g-pips{display:flex;gap:1.5px;margin-top:3px}
+  .g-pips i{flex:1;height:3px;border-radius:1px;background:#070D18;border:1px solid rgba(255,255,255,.05)}
+  .g-pips i.on{background:linear-gradient(180deg,#FFD36E,#FF9A3C);border-color:transparent;
+    box-shadow:0 0 5px rgba(255,201,77,.45)}
+  .sect-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .mini-btn{border:1px solid rgba(255,201,77,.42);background:rgba(255,201,77,.1);color:var(--gold);
+    border-radius:6px;font-size:8px;font-weight:900;padding:3px 7px;cursor:pointer;letter-spacing:.02em;
+    font-family:'JetBrains Mono',monospace;white-space:nowrap}
+  .mini-btn:active{transform:scale(.96)}
+  .mini-btn:disabled{opacity:.4;cursor:default}
+  /* ── v2.4 스킬 강화 ───────────────────────────── */
+  .skup{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;padding:7px 9px}
+  .skup .skup-ic{width:26px;height:26px;flex-shrink:0;border-radius:8px;display:flex;align-items:center;
+    justify-content:center;font-size:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+  .skup .skup-tx{flex:1;min-width:0}
+  .skup .skup-hd{display:flex;align-items:center;gap:5px}
+  .skup .skup-nm{font-size:11px;font-weight:800}
+  .skup .skup-lv{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:900;color:var(--gold);
+    background:rgba(255,201,77,.12);border-radius:4px;padding:0 4px}
+  .skup .skup-st{font-size:8.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .skup .skup-st b{color:var(--ch-ink)}
+  .skup .skup-st em{font-style:normal;color:var(--gold)}
+  .skup .skup-btn{display:flex;flex-direction:column;gap:3px;flex-shrink:0}
+  .skup .skup-btn .btn{padding:4px 6px;font-size:9px;min-width:58px;border-radius:6px}
+  .btn.cyan{background:rgba(59,225,255,.16);border:1px solid rgba(59,225,255,.5);color:var(--cyan)}
 
   /* ── 7일 출석 ───────────────────────────── */
   .attend{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
@@ -577,18 +612,21 @@
     <div class="skills">
       <button type="button" class="skill" data-skill="smash" aria-label="강타">
         <span class="sk-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M14.5 3.5 20 9l-8.4 8.4-2.2-2.2L14.5 3.5Z" fill="currentColor" opacity=".9"/><path d="M9.2 15.2 4 20.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M12.6 9.4 8 14" stroke="#0A111D" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <span class="sk-lv">Lv.1</span>
         <span class="sk-nm">강타</span>
         <span class="sk-cd" hidden></span>
         <i class="sk-mask" style="--p:100%"></i>
       </button>
       <button type="button" class="skill" data-skill="drain" aria-label="흡혈 베기">
         <span class="sk-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2c3 4.1 5.6 6.6 5.6 9.7A5.6 5.6 0 0 1 12 18.5a5.6 5.6 0 0 1-5.6-5.6c0-3.1 2.6-5.6 5.6-9.7Z" fill="currentColor" opacity=".9"/><path d="M6 20.6h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <span class="sk-lv">Lv.1</span>
         <span class="sk-nm">흡혈 베기</span>
         <span class="sk-cd" hidden></span>
         <i class="sk-mask" style="--p:100%"></i>
       </button>
       <button type="button" class="skill" data-skill="bolt" aria-label="광역 번개">
         <span class="sk-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M13.4 2.5 6 13.6h4.5L9.8 21.5 18 10.4h-4.8L13.4 2.5Z" fill="currentColor"/></svg></span>
+        <span class="sk-lv">Lv.1</span>
         <span class="sk-nm">광역 번개</span>
         <span class="sk-cd" hidden></span>
         <i class="sk-mask" style="--p:100%"></i>
@@ -740,7 +778,7 @@
      1. 기본 상수
      ══════════════════════════════════════════════════════════ */
   var SAVE_KEY = 'rpg_save_v1';          // 기존 저장 데이터와 호환 유지 (키 변경 금지)
-  var VERSION = '2.3.0';
+  var VERSION = '2.4.0';
   var MAX_OFFLINE_H = 8;                 // 오프라인 보상 최대 누적 시간
   var OFFLINE_MIN_MS = 60 * 1000;        // 1분 이상 비웠을 때만 보상
   var ATTACK_INTERVAL = 1100;            // 자동 사냥 1회 간격(ms)
@@ -748,6 +786,10 @@
   var AD_PER_DAY = 5;                    // 하루 보상형 광고 횟수
   var PET_UNLOCK_GEM = 150;
   var ENH_MAX = 15;                      // 장비 강화 최대 단계 (+0 ~ +15)
+  var SKILL_MAX = 10;                    // 스킬 강화 최대 레벨 (Lv.1 ~ Lv.10)
+  var SKILL_DMG = 0.12;                  // 스킬 레벨당 피해 배율 +12%
+  var SKILL_CD = 0.035;                  // 스킬 레벨당 쿨타임 -3.5%
+  var SKILL_HEAL = 0.06;                 // 흡혈 스킬 레벨당 회복량 +6%
   var BUFF_MS = 30 * 60 * 1000;          // 2배 버프 지속 시간 (30분)
   var PASS_PT_KILL = 1;                  // 시즌 패스 포인트 — 몬스터 1처치
   var PASS_PT_BOSS = 15;                 // 시즌 패스 포인트 — 보스 1격파
@@ -874,10 +916,11 @@
   ];
 
   var SKILLS = {
-    smash: { name: '강타',      mult: 2.5, cd: 5000 },
-    drain: { name: '흡혈 베기', mult: 1.8, cd: 9000,  heal: 0.3 },
-    bolt:  { name: '광역 번개', mult: 3.2, cd: 18000, chain: 0.4 }
+    smash: { name: '강타',      icon: '🔥', color: '#FF6B8A', mult: 2.5, cd: 5000 },
+    drain: { name: '흡혈 베기', icon: '🩸', color: '#5CFFC0', mult: 1.8, cd: 9000,  heal: 0.3 },
+    bolt:  { name: '광역 번개', icon: '⚡', color: '#8BE9FF', mult: 3.2, cd: 18000, chain: 0.4 }
   };
+  var SKILL_IDS = ['smash', 'drain', 'bolt'];
 
   var ACH = [
     { id: 'k1', cat: '사냥', name: '첫 처치',        desc: '몬스터 10마리 처치',   m: 'kills', t: 10,   gem: 10 },
@@ -932,7 +975,9 @@
     promo: {},             // 1회성 특가 팝업 노출 기록 (층 번호 키)
     /* ── GM(관리자) 지급 재화 — 일반 저장에는 항상 0으로 병합된다 ── */
     ticket: 0,             // 소환권 (장비 소환 1회=1장 · 10연차=10장)
-    charm: 0               // 강화 축복 부적 수량 (+7강 이상 강화에서 💎30 대신 1개)
+    charm: 0,              // 강화 축복 부적 수량 (+7강 이상 강화에서 💎30 대신 1개)
+    /* ── v2.4 스킬 강화 — 스킬별 레벨 (Lv.1 ~ Lv.10) ── */
+    skill: { smash: 1, drain: 1, bolt: 1 }
   };
   var NUM_FIELDS = ['lv','xp','gold','gem','stage','bestStage','atkLv','hpLv','critLv','luckLv',
                     'kills','bossKills','gachaCount','lastSeen','adUsedToday','buffUntil',
@@ -1013,6 +1058,13 @@
     s.weekly.days = Math.max(0, Math.min(WEEKLY_DAYS, Math.round(s.weekly.days)));
     if (typeof s.weekly.lastDay !== 'string') s.weekly.lastDay = '';
     if (!s.promo || typeof s.promo !== 'object') s.promo = {};
+    /* v2.4 스킬 강화 — 기존 저장에는 없으므로 Lv.1 로 병합하고 범위를 보정한다 */
+    if (!s.skill || typeof s.skill !== 'object') s.skill = { smash: 1, drain: 1, bolt: 1 };
+    for (var sk2 = 0; sk2 < SKILL_IDS.length; sk2++) {
+      var sid = SKILL_IDS[sk2], slv = s.skill[sid];
+      if (typeof slv !== 'number' || !isFinite(slv) || slv < 1) slv = 1;
+      s.skill[sid] = Math.min(SKILL_MAX, Math.max(1, Math.round(slv)));
+    }
     return s;
   }
 
@@ -1128,6 +1180,36 @@
     var p = plusOf(slot);
     if (p >= ENH_MAX) return 0;
     return Math.max(0.3, 0.96 - p * 0.045);
+  }
+  /* ── v2.4 스킬 강화 — 레벨별 피해 배율·쿨타임·비용 ───── */
+  function skillLv(id) {
+    var v = g.skill && g.skill[id];
+    if (typeof v !== 'number' || !isFinite(v) || v < 1) return 1;
+    return Math.min(SKILL_MAX, Math.max(1, Math.round(v)));
+  }
+  function skillMultAt(id, lv) { return SKILLS[id].mult * (1 + SKILL_DMG * (lv - 1)); }
+  function skillCdAt(id, lv) { return Math.round(SKILLS[id].cd * (1 - SKILL_CD * (lv - 1))); }
+  function skillHealAt(id, lv) { return (SKILLS[id].heal || 0) * (1 + SKILL_HEAL * (lv - 1)); }
+  function skillMult(id) { return skillMultAt(id, skillLv(id)); }
+  function skillCd(id) { return skillCdAt(id, skillLv(id)); }
+  function skillMaxed(id) { return skillLv(id) >= SKILL_MAX; }
+  function skillGoldCost(id) { return Math.round(400 * Math.pow(1.62, skillLv(id) - 1)); }
+  function skillGemCost(id) { return Math.max(4, Math.round(8 * Math.pow(1.42, skillLv(id) - 1))); }
+  function skillDmgText(id) { return (Math.round(skillMult(id) * 100) / 100).toFixed(2) + '배'; }
+  function skillCdText(id) { return (skillCd(id) / 1000).toFixed(1) + '초'; }
+  /* 강화 단계를 반영한 장비 능력치 문구 (+0이면 기본값 그대로) */
+  function statTextAt(slot, it, p) {
+    if (!it) return '-';
+    p = clampPlus(p);
+    if (slot === 'armor') {
+      return '방어 +' + (Math.round((it.def || 0) * (1 + 0.06 * p)) + p) +
+        ' · 체력 +' + (Math.round((it.hp || 0) * (1 + 0.06 * p)) + p * 10);
+    }
+    if (slot === 'artifact') {
+      return '치명 +' + (Math.round(((it.crit || 0) + p * 0.4) * 10) / 10) +
+        '% · 골드 +' + (Math.round(((it.gold || 0) + p * 1.2) * 10) / 10) + '%';
+    }
+    return '공격력 +' + (Math.round((it.atk || 0) * (1 + 0.06 * p)) + p * 2);
   }
 
   function heroMaxHp() { return Math.round(80 + g.hpLv * 25 + g.lv * 15 + gearHp()); }
@@ -5724,26 +5806,29 @@
     var now = Date.now();
     if (now < cdEnd[id]) return;
     var S = SKILLS[id];
-    cdEnd[id] = now + S.cd;
+    var lv = skillLv(id);
+    var mult = skillMultAt(id, lv);
+    var tag = ' <span style="color:var(--gold)">Lv.' + lv + '</span>';
+    cdEnd[id] = now + skillCdAt(id, lv);
 
     if (id === 'bolt') {
       Battle.skill('bolt', aliveList());
       var nT = waveAliveCount();
-      var dmgB = dealDamage(S.mult, { fx: true, aoe: true });
-      log('⚡ <b>광역 번개</b> · 살아 있는 ' + nT + '마리에게 ' + fmt(dmgB) + ' 피해');
+      var dmgB = dealDamage(mult, { fx: true, aoe: true });
+      log('⚡ <b>광역 번개</b>' + tag + ' · 살아 있는 ' + nT + '마리에게 ' + fmt(dmgB) + ' 피해');
       save();
     } else if (id === 'drain') {
       Battle.skill('drain', aliveList());
-      var dmgD = dealDamage(S.mult, { fx: true, aoe: true });
-      var heal = Math.round(dmgD * S.heal);
+      var dmgD = dealDamage(mult, { fx: true, aoe: true });
+      var heal = Math.round(dmgD * skillHealAt(id, lv));
       heroHp = Math.min(heroMaxHp(), heroHp + heal);
       pop('heroBox', '+' + fmt(heal), 'heal');
-      log('🩸 <b>흡혈 베기</b> · ' + fmt(dmgD) + ' 피해 · 체력 ' + fmt(heal) + ' 회복');
+      log('🩸 <b>흡혈 베기</b>' + tag + ' · ' + fmt(dmgD) + ' 피해 · 체력 ' + fmt(heal) + ' 회복');
       save();
     } else {
       Battle.skill('smash', aliveList());
-      var dmgS = dealDamage(S.mult, { fx: true, aoe: true });
-      log('🔥 <b>강타</b> · ' + fmt(dmgS) + ' 피해');
+      var dmgS = dealDamage(mult, { fx: true, aoe: true });
+      log('🔥 <b>강타</b>' + tag + ' · ' + fmt(dmgS) + ' 피해');
       save();
     }
     renderBattle();
@@ -5759,19 +5844,24 @@
   }
 
   var skillEls = null;
+  var skillLvEls = null;
   var lastCdText = { smash: '', drain: '', bolt: '' };
 
   function renderSkills(now, force) {
     now = now || Date.now();
     if (!skillEls) {
       skillEls = {};
+      skillLvEls = {};
       ['smash', 'drain', 'bolt'].forEach(function (k) {
         skillEls[k] = document.querySelector('[data-skill="' + k + '"]');
+        skillLvEls[k] = skillEls[k] ? skillEls[k].querySelector('.sk-lv') : null;
       });
     }
     ['smash', 'drain', 'bolt'].forEach(function (k) {
       var el = skillEls[k];
       if (!el) return;
+      var lvEl = skillLvEls[k], lvTxt = 'Lv.' + skillLv(k);
+      if (lvEl && lvEl.textContent !== lvTxt) lvEl.textContent = lvTxt;
       var left = Math.max(0, cdEnd[k] - now);
       var cdEl = el.querySelector('.sk-cd');
       var mask = el.querySelector('.sk-mask');
@@ -5782,7 +5872,7 @@
           el.classList.add('cool');
           cdEl.hidden = false;
           cdEl.textContent = txt;
-          mask.style.setProperty('--p', (100 * left / SKILLS[k].cd).toFixed(1) + '%');
+          mask.style.setProperty('--p', (100 * left / skillCdAt(k, skillLv(k))).toFixed(1) + '%');
         } else {
           el.classList.remove('cool');
           cdEl.hidden = true;
@@ -5930,6 +6020,13 @@
       '<div class="tx"><div class="t">' + title + '</div><div class="s">' + sub + '</div></div>' + btn + '</div>';
   }
 
+  /* 강화·레벨 게이지 (n 칸 켜짐) */
+  function pipHtml(n, max) {
+    var s = '';
+    for (var i = 0; i < max; i++) s += '<i' + (i < n ? ' class="on"' : '') + '></i>';
+    return s;
+  }
+
   function renderPanel() {
     var p = document.getElementById('panel');
     if (tab === 'grow') p.innerHTML = panelGrow();
@@ -5991,6 +6088,30 @@
     h += item('❤️', '체력 단련 <em>Lv.' + g.hpLv + '</em>', '최대 체력 +25', '<button type="button" class="btn gold" data-up="hp"' + (g.gold < c2 ? ' disabled' : '') + '>💰 ' + fmt(c2) + '</button>');
     h += item('🎯', '급소 노리기 <em>Lv.' + g.critLv + '</em>', '치명타 확률 +3%', '<button type="button" class="btn gold" data-up="crit"' + (g.gold < c3 ? ' disabled' : '') + '>💰 ' + fmt(c3) + '</button>');
     h += item('🍀', '황금 손길 <em>Lv.' + g.luckLv + '</em>', '골드 획득 +6%', '<button type="button" class="btn gold" data-up="luck"' + (g.gold < c4 ? ' disabled' : '') + '>💰 ' + fmt(c4) + '</button>');
+
+    /* ── v2.4 스킬 강화 — 골드 또는 다이아로 레벨업 (피해 ↑ · 쿨 ↓) ── */
+    h += '<div class="sect">스킬 강화 · Lv.1~Lv.' + SKILL_MAX + ' (골드 또는 다이아)</div>';
+    for (i = 0; i < SKILL_IDS.length; i++) {
+      var sid2 = SKILL_IDS[i], SX = SKILLS[sid2], lv2 = skillLv(sid2), mx2 = lv2 >= SKILL_MAX;
+      var nowMult = Math.round(skillMultAt(sid2, lv2) * 100) / 100;
+      var nowCd = (skillCdAt(sid2, lv2) / 1000).toFixed(1);
+      var nextMult = Math.round(skillMultAt(sid2, lv2 + 1) * 100) / 100;
+      var nextCd = (skillCdAt(sid2, lv2 + 1) / 1000).toFixed(1);
+      h += '<div class="skup"><div class="skup-ic" style="color:' + SX.color + '">' + SX.icon + '</div>' +
+        '<div class="skup-tx"><div class="skup-hd"><span class="skup-nm">' + SX.name + '</span>' +
+        '<span class="skup-lv">Lv.' + lv2 + '</span></div>' +
+        '<div class="skup-st">피해 <b>×' + nowMult + '</b> · 쿨 <b>' + nowCd + '초</b>' +
+        (mx2 ? ' · 최대 강화' : ' <em>→</em> 피해 <em>×' + nextMult + '</em> · 쿨 <em>' + nextCd + '초</em>') +
+        '</div>' +
+        '<div class="g-pips">' + pipHtml(lv2, SKILL_MAX) + '</div></div>' +
+        (mx2
+          ? '<span class="owned">MAX</span>'
+          : '<div class="skup-btn">' +
+            '<button type="button" class="btn gold" data-skup-gold="' + sid2 + '"' + (g.gold < skillGoldCost(sid2) ? ' disabled' : '') + '>💰 ' + fmt(skillGoldCost(sid2)) + '</button>' +
+            '<button type="button" class="btn cyan" data-skup-gem="' + sid2 + '"' + (g.gem < skillGemCost(sid2) ? ' disabled' : '') + '>💎 ' + fmt(skillGemCost(sid2)) + '</button>' +
+            '</div>') +
+        '</div>';
+    }
     return h;
   }
 
@@ -5999,18 +6120,28 @@
     var h = '<div class="panel-head"><span class="panel-title">장비</span>' +
       '<span class="panel-sub">누적 소환 ' + fmt(g.gachaCount) + '회 · 🎴 ' + fmt(g.ticket || 0) + '</span></div>';
 
-    h += '<div class="sect">장착 장비 · 강화 +0~+' + ENH_MAX + '</div>';
+    var allMaxed = true, allCost = 0;
     for (var i = 0; i < SLOTS.length; i++) {
+      if (plusOf(SLOTS[i].id) < ENH_MAX) { allMaxed = false; allCost += enhCost(SLOTS[i].id); }
+    }
+    h += '<div class="sect sect-row"><span>장착 장비 · 강화 +0~+' + ENH_MAX + '</span>' +
+      '<button type="button" class="mini-btn" data-enh-all="1"' + (allMaxed ? ' disabled' : '') + '>' +
+      (allMaxed ? '모든 장비 최대' : '⚡ 전체 강화 💰 ' + fmt(allCost)) + '</button></div>';
+    for (i = 0; i < SLOTS.length; i++) {
       var sl = SLOTS[i], it = itemOf(sl.id), p = plusOf(sl.id);
       var cost = enhCost(sl.id), maxed = p >= ENH_MAX;
       var useBless = blessOn() && p >= BLESS_FROM && !maxed;
       var rate = Math.min(0.99, enhRate(sl.id) + (useBless ? BLESS_RATE : 0));
       h += '<div class="gear"><div class="g-ic">' + sl.icon + '</div>' +
-        '<div class="g-tx"><div class="g-slot">' + sl.label.toUpperCase() + '</div>' +
+        '<div class="g-tx"><div class="g-slot">' + sl.label.toUpperCase() + ' · +' + p + '/' + ENH_MAX + '</div>' +
         '<div class="g-nm">' + escapeHtml(it.name || '-') +
         ' <span class="grade g-' + it.grade + '">' + it.grade + '</span>' +
         ' <span class="plus">+' + p + '</span></div>' +
-        '<div class="g-st">' + mainStatText(sl.id, it) + '</div></div>' +
+        '<div class="g-st">' + statTextAt(sl.id, it, p) + '</div>' +
+        (maxed
+          ? '<div class="g-up max">최대 강화 완료 · 추가 상승 없음</div>'
+          : '<div class="g-up">+' + (p + 1) + '강 → ' + statTextAt(sl.id, it, p + 1) + '</div>') +
+        '<div class="g-pips">' + pipHtml(p, ENH_MAX) + '</div></div>' +
         '<div class="enh">' +
         (maxed
           ? '<span class="owned">MAX</span>'
@@ -6600,6 +6731,55 @@
     return true;
   }
 
+  /* 전체 강화 — 최대가 아닌 모든 슬롯을 한 번씩 강화 (골드가 모자라는 슬롯은 건너뜀) */
+  function enhanceAll() {
+    var before = {}, tries = 0;
+    for (var i = 0; i < SLOTS.length; i++) {
+      var id = SLOTS[i].id;
+      if (plusOf(id) >= ENH_MAX) continue;
+      if (g.gold < enhCost(id)) continue;
+      before[id] = plusOf(id);
+      enhance(id);
+      tries++;
+    }
+    if (!tries) { log('일괄 강화: 모든 장비가 최대 강화이거나 골드가 부족합니다.'); return false; }
+    var parts = [];
+    for (var k in before) {
+      if (!Object.prototype.hasOwnProperty.call(before, k)) continue;
+      parts.push(slotLabel(k) + ' +' + before[k] + '→+' + plusOf(k));
+    }
+    log('⚡ <b>일괄 강화</b> · ' + parts.join(' · '));
+    banner('⚡ 일괄 강화', parts.join(' · '));
+    save(); renderHud(); renderPanel();
+    return true;
+  }
+
+  /* 스킬 강화 — 골드 또는 다이아로 레벨업 (피해 배율 ↑ · 쿨타임 ↓) */
+  function skillUp(id, useGem) {
+    if (!SKILLS[id]) return false;
+    var lv = skillLv(id);
+    if (lv >= SKILL_MAX) {
+      log(SKILLS[id].name + ' 스킬은 이미 Lv.' + SKILL_MAX + ' 최대 강화입니다.');
+      return false;
+    }
+    var costGold = skillGoldCost(id), costGem = skillGemCost(id);
+    if (useGem) {
+      if (g.gem < costGem) { log('다이아가 부족합니다. (필요 💎' + fmt(costGem) + ')'); return false; }
+      g.gem -= costGem;
+    } else {
+      if (g.gold < costGold) { log('골드가 부족합니다. (필요 💰' + fmt(costGold) + ')'); return false; }
+      g.gold -= costGold;
+    }
+    g.skill[id] = lv + 1;
+    var S = SKILLS[id];
+    var pay = useGem ? '💎' + fmt(costGem) : '💰' + fmt(costGold);
+    log('🔧 <b>' + S.name + ' Lv.' + (lv + 1) + '</b> 강화 · ' + pay +
+      ' · 피해 ×' + skillDmgText(id) + ' · 쿨 ' + skillCdText(id));
+    banner('🔧 스킬 강화 Lv.' + (lv + 1), S.name + ' · 피해 ×' + skillDmgText(id) + ' · 쿨 ' + skillCdText(id));
+    save(); renderHud(); renderPanel(); renderSkills(Date.now(), true);
+    return true;
+  }
+
   function grantAdFree() {
     g.purchases.ad_free_pass = true;
     log('🎟️ <b>광고 제거 패스</b> 적용 · 보상형 광고 없이 2배 버프·오프라인 2배·일일 다이아를 즉시 받습니다.');
@@ -6853,7 +7033,21 @@
       '<div><span>🎴 소환권</span><b>' + fmt(g.ticket || 0) + '</b></div>' +
       '<div><span>🧿 축복 부적</span><b>' + fmt(g.charm || 0) + '</b></div>' +
       '<div><span>🏯 현재 층</span><b>' + g.stage + '층 · ' + gateOf(g.stage).rank + '</b></div>' +
-      '<div><span>👑 유료 패스</span><b>' + (won.length ? won.join(' · ') : '없음') + '</b></div>';
+      '<div><span>👑 유료 패스</span><b>' + (won.length ? won.join(' · ') : '없음') + '</b></div>' +
+      '<div><span>⚔️ 장비 강화</span><b>' + gmGearStateText() + '</b></div>' +
+      '<div><span>🔧 스킬 레벨</span><b>' + gmSkillStateText() + '</b></div>';
+  }
+
+  /* GM 콘솔 — 장비 강화·스킬 레벨 요약 */
+  function gmGearStateText() {
+    var out = [];
+    for (var i = 0; i < SLOTS.length; i++) out.push(SLOTS[i].icon + '+' + plusOf(SLOTS[i].id));
+    return out.join(' ');
+  }
+  function gmSkillStateText() {
+    var out = [];
+    for (var i = 0; i < SKILL_IDS.length; i++) out.push(SKILLS[SKILL_IDS[i]].icon + 'Lv.' + skillLv(SKILL_IDS[i]));
+    return out.join(' ');
   }
 
   function gmBodyHtml() {
@@ -6885,7 +7079,15 @@
       '<button type="button" class="gm-btn' + (gm.atk10 ? ' on' : '') + '" data-gm="atk10">⚔️ 공격력 10배 토글 <small>' + (gm.atk10 ? 'ON ✓ · 공격력 ' + fmt(atkPower()) : 'OFF') + '</small></button>' +
       '</div>';
 
-    h += '<div class="gm-sect">04 · 데이터 관리</div><div class="gm-grid">' +
+    h += '<div class="gm-sect">04 · 장비 · 스킬 즉시 강화</div><div class="gm-grid">' +
+      '<button type="button" class="gm-btn" data-gm="enh-all1">⚔️ 장비 일괄 +1 <small>' + gmGearStateText() + '</small></button>' +
+      '<button type="button" class="gm-btn gold" data-gm="enh-allmax">⚔️ 장비 최대 +' + ENH_MAX + ' <small>무료 · 확정</small></button>' +
+      '<button type="button" class="gm-btn" data-gm="skill-all1">🔧 스킬 일괄 +1 <small>' + gmSkillStateText() + '</small></button>' +
+      '<button type="button" class="gm-btn gold" data-gm="skill-allmax">🔧 스킬 최대 Lv.' + SKILL_MAX + ' <small>무료 · 확정</small></button>' +
+      '</div>' +
+      '<div class="hint" style="margin-top:5px">장비 일괄: 무기·방어구·아티팩트를 골드·확률 없이 한 단계씩 올립니다. 스킬 최대: 세 스킬을 모두 Lv.' + SKILL_MAX + ' 로 올려 피해 배율·쿨타임 감소를 시연할 때 쓰세요.</div>';
+
+    h += '<div class="gm-sect">05 · 데이터 관리</div><div class="gm-grid">' +
       '<button type="button" class="gm-btn danger" data-gm="reset-save">' + (gm.resetArmed ? '⚠️ 정말 초기화?' : '🗑 세이브 초기화') + '</button>' +
       '<button type="button" class="gm-btn danger" data-gm="exit-gm">' + (gm.passesArmed ? '⚠️ 한 번 더 누르기' : '↩️ 일반 유저 모드로') + '</button>' +
       '</div>' +
@@ -7096,6 +7298,43 @@
     if (gm.uiOpen) renderGm();
   }
 
+  /* 장비 일괄 강화 — 'one' 이면 전 슬롯 +1, 'max' 이면 전 슬롯 +15 (골드·확률 무시) */
+  function gmEnhanceAll(step) {
+    var parts = [], changed = 0;
+    for (var i = 0; i < SLOTS.length; i++) {
+      var sl = SLOTS[i], p = plusOf(sl.id);
+      var np = step === 'max' ? ENH_MAX : Math.min(ENH_MAX, p + 1);
+      if (np > p) { itemOf(sl.id).plus = np; changed++; }
+      parts.push(sl.label + ' +' + p + (np > p ? '→+' + np : ' 유지'));
+    }
+    if (!changed) { gmSetMsg('장비가 이미 모두 +' + ENH_MAX + ' 최대 강화입니다.'); return false; }
+    heroHp = Math.min(heroHp, heroMaxHp());
+    save(); renderHud(); renderPanel(); renderSkills(Date.now(), true);
+    banner('👑 GM · 장비 강화', parts.join(' · '));
+    log('👑 <b>GM 장비 강화</b> · ' + parts.join(' · '));
+    gmSetMsg('완료 · ' + parts.join(' · '));
+    if (gm.uiOpen) renderGm();
+    return true;
+  }
+
+  /* 스킬 일괄 강화 — 'one' 이면 전 스킬 +1, 'max' 이면 전 스킬 Lv.10 (비용 없음) */
+  function gmSkillAll(step) {
+    var parts = [], changed = 0;
+    for (var i = 0; i < SKILL_IDS.length; i++) {
+      var id = SKILL_IDS[i], lv = skillLv(id);
+      var np = step === 'max' ? SKILL_MAX : Math.min(SKILL_MAX, lv + 1);
+      if (np > lv) { g.skill[id] = np; changed++; }
+      parts.push(SKILLS[id].name + ' Lv.' + lv + (np > lv ? '→' + np : ' 유지'));
+    }
+    if (!changed) { gmSetMsg('모든 스킬이 이미 Lv.' + SKILL_MAX + ' 최대 강화입니다.'); return false; }
+    save(); renderHud(); renderPanel(); renderSkills(Date.now(), true);
+    banner('👑 GM · 스킬 강화', parts.join(' · '));
+    log('👑 <b>GM 스킬 강화</b> · ' + parts.join(' · '));
+    gmSetMsg('완료 · ' + parts.join(' · '));
+    if (gm.uiOpen) renderGm();
+    return true;
+  }
+
   function gmResetSave() {
     if (!gm.resetArmed) {
       gm.resetArmed = true;
@@ -7162,6 +7401,10 @@
     if (act === 'boss-now') { gmSummonBoss(); return true; }
     if (act === 'invincible') { gmToggleInvincible(); return true; }
     if (act === 'atk10') { gmToggleAtk10(); return true; }
+    if (act === 'enh-all1') return gmEnhanceAll('one');
+    if (act === 'enh-allmax') return gmEnhanceAll('max');
+    if (act === 'skill-all1') return gmSkillAll('one');
+    if (act === 'skill-allmax') return gmSkillAll('max');
     if (act === 'reset-save') { gmResetSave(); return true; }
     if (act === 'exit-gm') { gmExitToNormal(); return true; }
     return false;
@@ -7298,6 +7541,15 @@
 
     var enh = closestAttr(e.target, 'data-enh');
     if (enh) { enhance(enh.getAttribute('data-enh')); return; }
+
+    var enhAll = closestAttr(e.target, 'data-enh-all');
+    if (enhAll) { enhanceAll(); return; }
+
+    var sug = closestAttr(e.target, 'data-skup-gold');
+    if (sug) { skillUp(sug.getAttribute('data-skup-gold'), false); return; }
+
+    var sugm = closestAttr(e.target, 'data-skup-gem');
+    if (sugm) { skillUp(sugm.getAttribute('data-skup-gem'), true); return; }
 
     var bl = closestAttr(e.target, 'data-bless');
     if (bl) {
@@ -7594,6 +7846,15 @@
       dealDamage: dealDamage,
       doGacha: doGacha,
       enhance: enhance,
+      enhanceAll: enhanceAll,
+      skillUp: skillUp,
+      useSkill: useSkill,
+      skillLv: skillLv,
+      skillMult: skillMult,
+      skillCd: skillCd,
+      skillGoldCost: skillGoldCost,
+      skillGemCost: skillGemCost,
+      statTextAt: statTextAt,
       claimAttend: claimAttend,
       claimDaily: claimDaily,
       claimPass: claimPass,
@@ -7648,6 +7909,8 @@
       summonBoss: gmSummonBoss,
       toggleInvincible: gmToggleInvincible,
       toggleAtk10: gmToggleAtk10,
+      enhanceAll: gmEnhanceAll,
+      skillAll: gmSkillAll,
       resetSave: gmResetSave,
       exitToNormal: gmExitToNormal,
       invincible: gmInvincible,
