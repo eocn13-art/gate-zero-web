@@ -551,6 +551,142 @@
   .gem-cell.t2{background:radial-gradient(circle at 50% 35%,rgba(180,155,255,.14),transparent 72%),linear-gradient(180deg,#151024,#080610)}
   .gem-cell.t3{background:radial-gradient(circle at 50% 35%,rgba(255,180,90,.16),transparent 72%),linear-gradient(180deg,#1C1410,#0B0705)}
 
+  /* ══════════════════════════════════════════════════════════════
+     v2.6 — 도감 · 동료 진화 · 속성 상성 · 궁극기 · 무한의 탑
+     ══════════════════════════════════════════════════════════════ */
+  .tabs{grid-template-columns:repeat(7,1fr)}
+  .t-btn{font-size:8.8px}
+  .t-btn span{font-size:12px}
+  .t-btn .dot{right:calc(50% - 12px)}
+
+  /* ── 속성 배지 (몬스터 약점) ───────────────────────────── */
+  .el-badge{flex-shrink:0;font-size:7px;font-weight:900;letter-spacing:.02em;
+    padding:0 4px;border-radius:4px;border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.06);color:#FFE7C2;line-height:1.55}
+  .el-badge[hidden]{display:none}
+  .el-badge.fire{border-color:rgba(255,122,60,.55);color:#FFB27A;background:rgba(255,122,60,.15);
+    box-shadow:0 0 8px rgba(255,122,60,.32)}
+  .el-badge.bolt{border-color:rgba(139,233,255,.55);color:#9BE8FF;background:rgba(139,233,255,.13);
+    box-shadow:0 0 8px rgba(139,233,255,.28)}
+  .el-badge.dark{border-color:rgba(180,155,255,.55);color:#CDBBFF;background:rgba(180,155,255,.15);
+    box-shadow:0 0 8px rgba(180,155,255,.3)}
+
+  /* ── 무한의 탑 입구 ───────────────────────────────────── */
+  .tower-strip{position:relative;z-index:2;display:flex;align-items:center;gap:6px;padding:6px 10px 0}
+  .tower-btn{display:flex;align-items:center;gap:5px;flex-shrink:0;border-radius:7px;padding:3px 7px;
+    border:1px solid rgba(140,200,255,.42);color:#BFE6FF;font-size:8px;font-weight:900;
+    letter-spacing:.02em;cursor:pointer;
+    background:linear-gradient(180deg,rgba(90,170,255,.18),rgba(8,18,36,.62));
+    box-shadow:inset 0 1px 0 rgba(200,235,255,.16)}
+  .tower-btn b{font-size:8.5px}
+  .tower-btn span{font-family:'JetBrains Mono',monospace;font-size:7.5px;color:#8FC7F0;font-weight:800}
+  .tower-btn:active{transform:scale(.97)}
+  .tower-btn.on{border-color:rgba(255,170,110,.7);color:#FFD9BC;
+    background:linear-gradient(180deg,rgba(255,150,90,.26),rgba(50,15,5,.62));
+    box-shadow:0 0 12px rgba(255,140,60,.25),inset 0 1px 0 rgba(255,220,180,.2)}
+  .tower-btn.on span{color:#FFC9A2}
+  .tower-reward{font-size:7.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .arena.tower{border-color:rgba(140,200,255,.4);
+    box-shadow:inset 0 0 60px rgba(30,80,170,.34),0 10px 28px rgba(0,0,0,.5)}
+  .arena.tower .gate-rank{background:linear-gradient(180deg,#BFE6FF,#2D6FA8);color:#04121F}
+
+  /* ── 궁극기 게이지 ────────────────────────────────────── */
+  .ult-wrap{position:relative}
+  .ult-btn{width:100%;display:flex;align-items:center;gap:8px;border-radius:11px;padding:7px 9px;
+    border:1px solid rgba(180,155,255,.4);color:#D6C9FF;cursor:pointer;position:relative;overflow:hidden;
+    background:linear-gradient(100deg,rgba(58,20,88,.85),rgba(16,9,28,.92));
+    box-shadow:inset 0 1px 0 rgba(230,215,255,.12)}
+  .ult-btn::after{content:'';position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(180,155,255,.16),transparent);
+    transform:translateX(-100%);animation:ultSweep 2.8s infinite}
+  @keyframes ultSweep{0%{transform:translateX(-100%)}55%{transform:translateX(100%)}100%{transform:translateX(100%)}}
+  .ult-btn:disabled{opacity:.66;border-color:rgba(120,100,160,.28);cursor:default}
+  .ult-btn.ready{border-color:#C9A6FF;color:#FFF;
+    background:linear-gradient(100deg,#7A2BC0,#3B1160 58%,#180630);
+    box-shadow:0 0 18px rgba(180,120,255,.45),inset 0 1px 0 rgba(255,255,255,.2)}
+  .ult-btn.ready:active{transform:scale(.985)}
+  .ult-ico{font-size:15px;filter:drop-shadow(0 0 6px rgba(180,120,255,.8))}
+  .ult-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:left}
+  .ult-tx b{font-size:9.5px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ult-bar{display:block;height:4px;border-radius:99px;background:rgba(0,0,0,.6);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);overflow:hidden}
+  .ult-bar em{display:block;height:100%;width:0%;border-radius:99px;transition:width .18s ease-out;
+    background:linear-gradient(90deg,#6B4CFF,#C9A6FF 70%,#FFF)}
+  .ult-pct{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:900;color:#C9B6FF;flex-shrink:0}
+  .ult-btn.ready .ult-pct{color:#F4E9FF;text-shadow:0 0 8px rgba(200,150,255,.9)}
+
+  /* ── 궁극기 컷인 연출 ─────────────────────────────────── */
+  .stage-hud{z-index:2}
+  .ult-cut{position:absolute;inset:0;z-index:8;pointer-events:none;display:flex;
+    flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow:hidden;
+    background:radial-gradient(circle at 50% 50%,rgba(24,0,48,.22),rgba(2,0,10,.74));
+    animation:ultCutIn .42s ease-out both}
+  .ult-cut[hidden]{display:none}
+  .ult-cut b{font-family:'Black Han Sans',sans-serif;font-size:25px;letter-spacing:.14em;color:#fff;
+    text-shadow:0 0 18px #B49BFF,0 0 42px #7A2BC0;animation:ultZoom .5s ease-out both}
+  .ult-cut span{font-size:10px;font-weight:900;letter-spacing:.3em;color:#E0D2FF}
+  .ult-cut i.ult-slice{position:absolute;left:-12%;right:-12%;top:48%;height:3px;display:block;
+    background:linear-gradient(90deg,transparent,#fff,#C9A6FF,transparent);
+    box-shadow:0 0 22px #B49BFF;animation:ultSlice .55s ease-out both}
+  .ult-cut i.ult-slice.two{top:56%;height:2px;animation-delay:.08s;opacity:.85}
+  @keyframes ultCutIn{from{opacity:0}to{opacity:1}}
+  @keyframes ultZoom{from{transform:scale(1.3);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes ultSlice{from{transform:rotate(-14deg) scaleX(.08);opacity:0}
+    to{transform:rotate(-14deg) scaleX(1);opacity:1}}
+
+  /* ── 도감 ─────────────────────────────────────────────── */
+  .dex-top{display:flex;align-items:center;gap:9px;border-radius:11px;padding:9px;margin-bottom:9px;
+    background:linear-gradient(180deg,rgba(255,214,170,.05),rgba(0,0,0,.25));border:1px solid var(--line)}
+  .dex-top .d-ring{width:52px;height:52px;flex-shrink:0;border-radius:50%;display:flex;
+    align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;
+    font-size:12px;font-weight:900;color:#FFE0A8;border:2px solid rgba(242,178,74,.55);
+    background:radial-gradient(circle,#2A1B10,#0B0705);
+    box-shadow:0 0 16px rgba(242,178,74,.26),inset 0 0 12px rgba(0,0,0,.8)}
+  .dex-top .d-tx{min-width:0}
+  .dex-top .d-tx b{display:block;font-size:11.5px;color:#FFF0DC}
+  .dex-top .d-tx span{display:block;font-size:9px;color:var(--muted);margin-top:3px;line-height:1.45}
+  .dex-bonus{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 0 9px}
+  .dex-bonus div{display:flex;align-items:center;justify-content:space-between;gap:6px;
+    border:1px solid rgba(107,82,54,.6);border-radius:7px;padding:4px 7px;font-size:9px;color:var(--muted);
+    background:linear-gradient(180deg,#171210,#0D0A08)}
+  .dex-bonus b{font-family:'JetBrains Mono',monospace;font-size:10px;color:#7BFFC8}
+  .dex-bar{height:4px;border-radius:99px;background:rgba(0,0,0,.6);border:1px solid var(--line);
+    overflow:hidden;margin:4px 0 7px}
+  .dex-bar i{display:block;height:100%;background:linear-gradient(90deg,#8A5A20,#F2B24A)}
+  .dex-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:2px}
+  .dex-cell{position:relative;border-radius:8px;padding:5px 3px 4px;text-align:center;
+    border:1px solid var(--line);background:linear-gradient(180deg,#191310,#0A0705);
+    box-shadow:inset 0 1px 0 rgba(255,214,170,.08);overflow:hidden}
+  .dex-cell .d-img{width:30px;height:30px;display:block;margin:0 auto 3px;background-size:contain;
+    background-repeat:no-repeat;background-position:center}
+  .dex-cell b{display:block;font-size:7.5px;font-weight:800;color:#E8D6BF;line-height:1.3;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dex-cell span{display:block;font-size:6.5px;color:var(--muted);margin-top:1px}
+  .dex-cell.locked{filter:grayscale(.65)}
+  .dex-cell.locked .d-img{filter:brightness(0) opacity(.42)}
+  .dex-cell.locked b{color:#5C4C3C}
+  .dex-cell.g-1{border-color:rgba(90,210,235,.32)}
+  .dex-cell.g-2{border-color:rgba(180,155,255,.34)}
+  .dex-cell.g-3{border-color:rgba(255,160,90,.36)}
+  .dex-cell.g-4{border-color:rgba(255,90,110,.45);box-shadow:inset 0 0 14px rgba(255,90,110,.18)}
+  .dex-cell .d-tick{position:absolute;top:2px;right:3px;font-size:7px;color:#7BFFC8}
+  .dex-cell.locked .d-tick{display:none}
+  .dex-legend{display:flex;align-items:center;justify-content:space-between;gap:6px;
+    font-size:8px;color:var(--muted);margin:2px 0 8px}
+  .dex-legend b{color:#FFE0A8;font-size:8.5px}
+
+  /* ── 동료 진화 ────────────────────────────────────────── */
+  .evo-row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px}
+  .evo-step{border-radius:9px;border:1px solid var(--line);padding:6px 4px;text-align:center;
+    background:linear-gradient(180deg,#151019,#08060C)}
+  .evo-step b{display:block;font-size:8px;color:#8E7FB8;font-weight:900;line-height:1.3}
+  .evo-step span{display:block;font-size:7px;color:#6B5F86;margin-top:2px}
+  .evo-step.on{border-color:rgba(180,155,255,.6);background:linear-gradient(180deg,#241A36,#0D0818);
+    box-shadow:0 0 12px rgba(150,120,255,.25)}
+  .evo-step.on b{color:#E0D2FF}
+  .evo-step.done b{color:#9BE8FF}
+  .evo-step.done span{color:#6FA9C8}
+
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   }
@@ -980,8 +1116,13 @@
         <button type="button" class="boss-btn" id="bossBtn">보스 도전</button>
       </div>
       <div class="pips" id="pips"></div>
+      <div class="tower-strip">
+        <button type="button" class="tower-btn" id="towerBtn"><b id="towerLabel">🗼 무한의 탑</b><span id="towerInfo">BEST 0층</span></button>
+        <span class="tower-reward" id="towerReward">입장 무료 · 층마다 룬석 보상</span>
+      </div>
 
       <div class="stage" id="stage">
+        <div class="ult-cut" id="ultCut" hidden><b>ULTIMATE</b><span>천공 절단</span><i class="ult-slice"></i><i class="ult-slice two"></i></div>
         <canvas id="battleCanvas" role="img" aria-label="게이트 전투 화면"></canvas>
         <div class="stage-hud">
           <div class="hud-side">
@@ -990,7 +1131,7 @@
             <div class="num" id="heroHpTxt">120 / 120</div>
           </div>
           <div class="hud-side right">
-            <div class="hud-nm"><em id="bossTag" hidden>BOSS</em><span id="mobName">그림자 슬라임</span><span class="wave-tag" id="waveTag" hidden>×3</span></div>
+            <div class="hud-nm"><em id="bossTag" hidden>BOSS</em><span id="mobName">그림자 슬라임</span><span class="wave-tag" id="waveTag" hidden>×3</span><span class="el-badge" id="mobEl" hidden></span></div>
             <div class="bar hp"><i id="mobHpBar"></i></div>
             <div class="num" id="mobHpTxt">45 / 45</div>
             <div class="wave-dots" id="waveDots"></div>
@@ -1035,6 +1176,14 @@
         </button>
       </div>
 
+      <div class="ult-wrap">
+        <button type="button" class="ult-btn" id="ultBtn" aria-label="궁극기 발동" disabled>
+          <span class="ult-ico">☄️</span>
+          <span class="ult-tx"><b>궁극기 · 천공 절단</b><i class="ult-bar"><em id="ultFill"></em></i></span>
+          <span class="ult-pct" id="ultPct">0%</span>
+        </button>
+      </div>
+
       <div class="attack-row">
         <button type="button" class="atk-btn" id="atkBtn">
           <svg viewBox="0 0 24 24" fill="none"><path d="M15 3.6 20.4 9l-8.6 8.6-2.4-2.4L15 3.6Z" fill="#3A1403"/><path d="M9 16.2 4 21.2" stroke="#3A1403" stroke-width="2.4" stroke-linecap="round"/></svg>
@@ -1054,6 +1203,7 @@
       <button type="button" class="t-btn" data-t="grow"><span>⚔️</span>성장<i class="dot" id="growDot" hidden></i></button>
       <button type="button" class="t-btn active" data-t="gacha"><span>⚒️</span>장비<i class="dot" id="gachaDot" hidden></i></button>
       <button type="button" class="t-btn" data-t="pet"><span>🐺</span>동료</button>
+      <button type="button" class="t-btn" data-t="dex"><span>📖</span>도감</button>
       <button type="button" class="t-btn" data-t="ach"><span>🏆</span>업적<i class="dot" id="achDot" hidden></i></button>
       <button type="button" class="t-btn" data-t="pass"><span>🎫</span>패스<i class="dot" id="passDot" hidden></i></button>
       <button type="button" class="t-btn" data-t="shop"><span>🛒</span>상점<i class="dot" id="shopDot" hidden></i></button>
@@ -1186,7 +1336,7 @@
      1. 기본 상수
      ══════════════════════════════════════════════════════════ */
   var SAVE_KEY = 'rpg_save_v1';          // 기존 저장 데이터와 호환 유지 (키 변경 금지)
-  var VERSION = '2.5.0';
+  var VERSION = '2.6.0';
   var MAX_OFFLINE_H = 8;                 // 오프라인 보상 최대 누적 시간
   var OFFLINE_MIN_MS = 60 * 1000;        // 1분 이상 비웠을 때만 보상
   var ATTACK_INTERVAL = 1100;            // 자동 사냥 1회 간격(ms)
@@ -1243,24 +1393,24 @@
      ══════════════════════════════════════════════════════════ */
   var GATES = [
     { id: 1, from: 1, to: 5, rank: 'E급', name: '강남 균열', tag: '도심 한복판에 열린 균열', tint: '#3BE1FF',
-      mobs: ['slime', 'beast'], boss: { name: '균열의 수호자', shape: 'golem', sprite: 'mon_golem', color: '#22D3EE' } },
+      mobs: ['slime', 'beast'], boss: { name: '균열의 수호자', shape: 'golem', sprite: 'mon_golem', color: '#22D3EE', el: 'fire', weak: 'bolt' } },
     { id: 2, from: 6, to: 10, rank: 'C급', name: '폐쇄 지하철', tag: '전원이 꺼진 심야 지하철', tint: '#FFB020',
-      mobs: ['zombie', 'wraith'], boss: { name: '폐쇄역의 지배자', shape: 'wraith', sprite: 'mon_wraith', color: '#C4B5FD' } },
+      mobs: ['zombie', 'wraith'], boss: { name: '폐쇄역의 지배자', shape: 'wraith', sprite: 'mon_wraith', color: '#C4B5FD', el: 'dark', weak: 'fire' } },
     { id: 3, from: 11, to: 15, rank: 'A급', name: '붉은 마탑', tag: '꼭대기가 보이지 않는 붉은 탑', tint: '#FF5C7A',
-      mobs: ['mage', 'knight'], boss: { name: '마탑의 주인', shape: 'mage', sprite: 'mon_mage', color: '#FF7A93' } },
+      mobs: ['mage', 'knight'], boss: { name: '마탑의 주인', shape: 'mage', sprite: 'mon_mage', color: '#FF7A93', el: 'fire', weak: 'dark' } },
     { id: 4, from: 16, to: 9999, rank: 'S급', name: '게이트 제로 심연', tag: '모든 게이트의 시작점', tint: '#A78BFA',
-      mobs: ['abyss', 'shadowlord'], boss: { name: '게이트 제로의 지배자', shape: 'demon', sprite: 'mon_boss', color: '#A78BFA' } }
+      mobs: ['abyss', 'shadowlord'], boss: { name: '게이트 제로의 지배자', shape: 'demon', sprite: 'mon_boss', color: '#A78BFA', el: 'dark', weak: 'bolt' } }
   ];
 
   var MOBS = {
-    slime:      { name: '그림자 슬라임', shape: 'slime',  sprite: 'mon_slime',      color: '#38E1FF', hp: 45,  atk: 5,  gold: 18,  xp: 15 },
-    beast:      { name: '균열 늑대',     shape: 'beast',  sprite: 'mon_beast',      color: '#7DD3FC', hp: 78,  atk: 8,  gold: 26,  xp: 22 },
-    zombie:     { name: '좀비 승객',     shape: 'zombie', sprite: 'mon_undead',     color: '#A3E635', hp: 120, atk: 12, gold: 40,  xp: 34 },
-    wraith:     { name: '역귀',          shape: 'ghost',  sprite: 'mon_wraith',     color: '#A78BFA', hp: 205, atk: 17, gold: 62,  xp: 52 },
-    mage:       { name: '붉은 마법사',   shape: 'mage',   sprite: 'mon_mage',       color: '#FB7185', hp: 300, atk: 24, gold: 95,  xp: 78 },
-    knight:     { name: '타락한 기사',   shape: 'knight', sprite: 'mon_knight',     color: '#94A3B8', hp: 420, atk: 30, gold: 130, xp: 105 },
-    abyss:      { name: '심연의 사냥꾼', shape: 'demon',  sprite: 'mon_abyss',      color: '#C084FC', hp: 560, atk: 42, gold: 180, xp: 140 },
-    shadowlord: { name: '그림자 군주',   shape: 'demon',  sprite: 'mon_shadowlord', color: '#8B5CF6', hp: 720, atk: 50, gold: 230, xp: 180 }
+    slime:      { name: '그림자 슬라임', shape: 'slime',  sprite: 'mon_slime',      color: '#38E1FF', hp: 45,  atk: 5,  gold: 18,  xp: 15,  el: 'dark', weak: 'fire' },
+    beast:      { name: '균열 늑대',     shape: 'beast',  sprite: 'mon_beast',      color: '#7DD3FC', hp: 78,  atk: 8,  gold: 26,  xp: 22,  el: 'fire', weak: 'bolt' },
+    zombie:     { name: '좀비 승객',     shape: 'zombie', sprite: 'mon_undead',     color: '#A3E635', hp: 120, atk: 12, gold: 40,  xp: 34,  el: 'dark', weak: 'fire' },
+    wraith:     { name: '역귀',          shape: 'ghost',  sprite: 'mon_wraith',     color: '#A78BFA', hp: 205, atk: 17, gold: 62,  xp: 52,  el: 'dark', weak: 'bolt' },
+    mage:       { name: '붉은 마법사',   shape: 'mage',   sprite: 'mon_mage',       color: '#FB7185', hp: 300, atk: 24, gold: 95,  xp: 78,  el: 'fire', weak: 'dark' },
+    knight:     { name: '타락한 기사',   shape: 'knight', sprite: 'mon_knight',     color: '#94A3B8', hp: 420, atk: 30, gold: 130, xp: 105, el: 'dark', weak: 'bolt' },
+    abyss:      { name: '심연의 사냥꾼', shape: 'demon',  sprite: 'mon_abyss',      color: '#C084FC', hp: 560, atk: 42, gold: 180, xp: 140, el: 'dark', weak: 'fire' },
+    shadowlord: { name: '그림자 군주',   shape: 'demon',  sprite: 'mon_shadowlord', color: '#8B5CF6', hp: 720, atk: 50, gold: 230, xp: 180, el: 'dark', weak: 'bolt' }
   };
 
   var GRADES = [
@@ -1341,6 +1491,67 @@
   };
   var SKILL_IDS = ['smash', 'drain', 'bolt'];
 
+  /* ── v2.6 속성(상성) — 스킬 속성과 몬스터 약점 ───────────────── */
+  var ELEMENTS = {
+    fire: { name: '불', icon: '🔥', color: '#FF7A3C' },
+    bolt: { name: '번개', icon: '⚡', color: '#8BE9FF' },
+    dark: { name: '암흑', icon: '🌑', color: '#B49BFF' }
+  };
+  var SKILL_EL = { smash: 'fire', drain: 'dark', bolt: 'bolt' };
+  var ELEM_WEAK = 1.5;        // 약점 속성 타격 배율 (WEAK!)
+  var ELEM_RESIST = 0.85;     // 같은 속성(내성) 타격 배율
+
+  /* ── v2.6 도감 목록 — 몬스터 8 · 보스 4 · 장비 45 ────────────── */
+  var DEX_MOB = [
+    { key: 'slime', name: '그림자 슬라임', sprite: 'mon_slime' },
+    { key: 'beast', name: '균열 늑대', sprite: 'mon_beast' },
+    { key: 'zombie', name: '좀비 승객', sprite: 'mon_undead' },
+    { key: 'wraith', name: '역귀', sprite: 'mon_wraith' },
+    { key: 'mage', name: '붉은 마법사', sprite: 'mon_mage' },
+    { key: 'knight', name: '타락한 기사', sprite: 'mon_knight' },
+    { key: 'abyss', name: '심연의 사냥꾼', sprite: 'mon_abyss' },
+    { key: 'shadowlord', name: '그림자 군주', sprite: 'mon_shadowlord' }
+  ];
+  var DEX_BOSS = [
+    { key: 'b1', name: '균열의 수호자', sprite: 'mon_golem', rank: 'E급', weak: 'bolt' },
+    { key: 'b2', name: '폐쇄역의 지배자', sprite: 'mon_wraith', rank: 'C급', weak: 'fire' },
+    { key: 'b3', name: '마탑의 주인', sprite: 'mon_mage', rank: 'A급', weak: 'dark' },
+    { key: 'b4', name: '게이트 제로의 지배자', sprite: 'mon_boss', rank: 'S급', weak: 'bolt' }
+  ];
+  var DEX_GEAR = [];
+  (function () {
+    var slots = ['weapon', 'armor', 'artifact'];
+    for (var s = 0; s < slots.length; s++) {
+      var sl = slots[s];
+      for (var gi = 0; gi < GRADES.length; gi++) {
+        var gn = GRADES[gi].g, list = GEAR_NAMES[sl][gn];
+        for (var n = 0; n < list.length; n++) {
+          DEX_GEAR.push({ key: sl + ':' + list[n], name: list[n], slot: sl, grade: gn });
+        }
+      }
+    }
+  })();
+
+  /* ── v2.6 궁극기 ──────────────────────────────────────────────── */
+  var ULT_MAX = 100;
+  var ULT_MULT = 7.0;                       // 궁극기 피해 배율
+  var ULT_GAIN_HIT = 3, ULT_GAIN_CRIT = 5, ULT_GAIN_KILL = 6;
+  var ULT_ELEM = 'dark';
+  var ULT_NAME = '천공 절단';
+
+  /* ── v2.6 동료 진화 — 일반 → 서리 늑대 → 심연 늑대왕 ─────────── */
+  var PET_EVO = [
+    { stage: 0, name: '그림자 늑대 「루크」', label: '그림자 늑대', needLv: 1,  gold: 0,     gem: 0,
+      atk: 1.00, bite: 1.00, ms: 3000, crit: 0, drain: 0,    aura: '122,92,255' },
+    { stage: 1, name: '서리 늑대 「루크」',   label: '서리 늑대',   needLv: 5,  gold: 12000, gem: 45,
+      atk: 1.35, bite: 1.45, ms: 2500, crit: 3, drain: 0.02, aura: '110,225,255' },
+    { stage: 2, name: '심연 늑대왕 「루크」', label: '심연 늑대왕', needLv: 10, gold: 45000, gem: 120,
+      atk: 1.80, bite: 1.95, ms: 2000, crit: 6, drain: 0.05, aura: '255,110,180' }
+  ];
+
+  /* ── v2.6 무한의 탑 — 층마다 강해지는 수호자 ─────────────────── */
+  var TOWER = { hp: 240, hpGrow: 1.31, atk: 11, atkGrow: 1.24 };
+
   var ACH = [
     { id: 'k1', cat: '사냥', name: '첫 처치',        desc: '몬스터 10마리 처치',   m: 'kills', t: 10,   gem: 10 },
     { id: 'k2', cat: '사냥', name: '숙련된 사냥꾼',  desc: '몬스터 100마리 처치',  m: 'kills', t: 100,  gem: 20 },
@@ -1376,7 +1587,7 @@
     artifact: { name: '청동 부적', grade: '일반', crit: 1, gold: 0, plus: 0 },
     auto: true, autoSkill: true,
     kills: 0, bossKills: 0, gachaCount: 0,
-    pet: { owned: false, lv: 0 },
+    pet: { owned: false, lv: 0, evo: 0 },
     ach: {}, purchases: {},
     heroName: '김동겸',
     lastSeen: 0, adDay: '', adUsedToday: 0,
@@ -1401,7 +1612,11 @@
     rune: { 1: 0, 2: 0, 3: 0 },
     essence: 0,            // 축복의 정수 (합성 성공률 +15%)
     synthTab: 1,           // 합성 탭 I / II / III
-    synthEss: true         // 정수 사용 스위치 (보유 시 자동 사용)
+    synthEss: true,        // 정수 사용 스위치 (보유 시 자동 사용)
+    /* ── v2.6 도감 · 동료 진화 · 무한의 탑 ── */
+    dex: { mob: {}, boss: {}, gear: {}, done: {} },   // 도감 등록 (몬스터·보스·장비)
+    tower: { floor: 1, best: 0, clears: 0 },           // 무한의 탑 진행/최고 기록
+    autoUlt: true                                      // 자동 사냥 시 궁극기 자동 발동
   };
   var NUM_FIELDS = ['lv','xp','gold','gem','stage','bestStage','atkLv','hpLv','critLv','luckLv',
                     'kills','bossKills','gachaCount','lastSeen','adUsedToday','buffUntil',
@@ -1501,6 +1716,23 @@
       if (typeof slv !== 'number' || !isFinite(slv) || slv < 1) slv = 1;
       s.skill[sid] = Math.min(SKILL_MAX, Math.max(1, Math.round(slv)));
     }
+    /* v2.6 도감 — 기존 저장에는 없으므로 빈 도감으로 병합 */
+    if (!s.dex || typeof s.dex !== 'object') s.dex = { mob: {}, boss: {}, gear: {}, done: {} };
+    ['mob', 'boss', 'gear', 'done'].forEach(function (dk) {
+      if (!s.dex[dk] || typeof s.dex[dk] !== 'object') s.dex[dk] = {};
+    });
+    /* v2.6 동료 진화 단계 0~2 */
+    if (typeof s.pet.evo !== 'number' || !isFinite(s.pet.evo) || s.pet.evo < 0) s.pet.evo = 0;
+    s.pet.evo = Math.max(0, Math.min(PET_EVO.length - 1, Math.round(s.pet.evo)));
+    /* v2.6 무한의 탑 진행도 */
+    if (!s.tower || typeof s.tower !== 'object') s.tower = { floor: 1, best: 0, clears: 0 };
+    if (typeof s.tower.floor !== 'number' || !isFinite(s.tower.floor) || s.tower.floor < 1) s.tower.floor = 1;
+    if (typeof s.tower.best !== 'number' || !isFinite(s.tower.best) || s.tower.best < 0) s.tower.best = 0;
+    if (typeof s.tower.clears !== 'number' || !isFinite(s.tower.clears) || s.tower.clears < 0) s.tower.clears = 0;
+    s.tower.floor = Math.max(1, Math.min(9999, Math.round(s.tower.floor)));
+    s.tower.best = Math.max(0, Math.min(9999, Math.round(s.tower.best)));
+    s.tower.clears = Math.max(0, Math.round(s.tower.clears));
+    s.autoUlt = s.autoUlt !== false;
     return s;
   }
 
@@ -1716,17 +1948,23 @@
     return '공격력 +' + (Math.round((it.atk || 0) * (1 + 0.06 * p)) + p * 2);
   }
 
-  function heroMaxHp() { return Math.round(80 + g.hpLv * 25 + g.lv * 15 + gearHp()); }
-  function petAtkBonus() { return g.pet.owned ? 0.06 * g.pet.lv : 0; }
+  function heroMaxHp() {
+    return Math.round((80 + g.hpLv * 25 + g.lv * 15 + gearHp()) * (1 + dexBonus().hp));
+  }
+  function petAtkBonus() { return g.pet.owned ? 0.06 * g.pet.lv * petEvoSpec().atk : 0; }
   function atkPower() {
     var base = 8 + g.atkLv * 4 + g.lv * 2 + gearAtk();
     if (buffOn()) base *= 2;
-    var out = Math.round(base * (1 + petAtkBonus()));
+    var out = Math.round(base * (1 + petAtkBonus()) * (1 + dexBonus().atk));
     if (gm.atk10) out *= GM_ATK_MULT;   // 👑 GM 전용: 공격력 10배 (세션 한정)
     return out;
   }
-  function critChance() { return Math.min(70, Math.round((8 + g.critLv * 3 + gearCrit()) * 10) / 10); }
-  function goldBonus() { return (1 + g.luckLv * 0.06 + gearGold() / 100) * (buffOn() ? 2 : 1); }
+  function critChance() {
+    return Math.min(70, Math.round((8 + g.critLv * 3 + gearCrit() + petCrit() + dexBonus().crit) * 10) / 10);
+  }
+  function goldBonus() {
+    return (1 + g.luckLv * 0.06 + gearGold() / 100 + dexBonus().gold) * (buffOn() ? 2 : 1);
+  }
   function needXp() { return Math.round(35 * Math.pow(1.22, g.lv - 1)); }
   function combatPower() { return Math.round(atkPower() * 2 + heroMaxHp() / 8 + critChance() * 2 + gearDef() * 3); }
   function rankOf(lv) {
@@ -1748,6 +1986,389 @@
     var d = new Date();
     return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
   }
+
+  /* ══════════════════════════════════════════════════════════
+     v2.6 — 도감 · 동료 진화 · 속성 상성·궁극기 · 무한의 탑
+     ══════════════════════════════════════════════════════════ */
+
+  /* ── 1) 도감 ─────────────────────────────────────────────
+     처치한 몬스터/보스와 획득한 장비가 자동으로 등록되고,
+     등록 수에 따라 공격력·생명력·치명타·골드 보너스가 영구히 붙는다. */
+  var DEX_DONE_REWARD = {
+    mob:  { gem: 120, gold: 6000,  label: '몬스터 도감 완성' },
+    boss: { gem: 200, gold: 12000, label: '보스 도감 완성' },
+    gear: { gem: 300, gold: 30000, label: '장비 도감 완성' }
+  };
+
+  function dexStore(kind) {
+    if (!g.dex || typeof g.dex !== 'object') g.dex = { mob: {}, boss: {}, gear: {}, done: {} };
+    if (!g.dex[kind] || typeof g.dex[kind] !== 'object') g.dex[kind] = {};
+    return g.dex[kind];
+  }
+  function dexHas(kind, key) {
+    if (!key) return false;
+    return !!dexStore(kind)[key];
+  }
+  function dexMax(kind) {
+    if (kind === 'mob') return DEX_MOB.length;
+    if (kind === 'boss') return DEX_BOSS.length;
+    return DEX_GEAR.length;
+  }
+  function dexCounts() {
+    var i, m = 0, b = 0, gr = 0;
+    for (i = 0; i < DEX_MOB.length; i++) if (dexHas('mob', DEX_MOB[i].key)) m++;
+    for (i = 0; i < DEX_BOSS.length; i++) if (dexHas('boss', DEX_BOSS[i].key)) b++;
+    for (i = 0; i < DEX_GEAR.length; i++) if (dexHas('gear', DEX_GEAR[i].key)) gr++;
+    return {
+      mob: m, boss: b, gear: gr,
+      total: m + b + gr,
+      max: DEX_MOB.length + DEX_BOSS.length + DEX_GEAR.length
+    };
+  }
+  function dexRate() {
+    var c = dexCounts();
+    return Math.round(1000 * c.total / c.max) / 10;
+  }
+  /* 등록 수 → 전투에 실제로 합산되는 영구 보너스 */
+  function dexBonus() {
+    var c = dexCounts();
+    var gearFull = c.gear >= DEX_GEAR.length;
+    return {
+      atk:  c.mob * 0.01 + c.gear * 0.0015 + (gearFull ? 0.10 : 0),
+      hp:   c.boss * 0.02 + (c.boss >= DEX_BOSS.length ? 0.08 : 0),
+      crit: Math.floor(c.gear / 9) * 0.4 + (gearFull ? 2 : 0),
+      gold: c.mob * 0.005 + (c.mob >= DEX_MOB.length ? 0.03 : 0)
+    };
+  }
+  function dexCheck(kind) {
+    var c = dexCounts();
+    var have = kind === 'mob' ? c.mob : kind === 'boss' ? c.boss : c.gear;
+    if (have < dexMax(kind)) return false;
+    if (!g.dex.done || typeof g.dex.done !== 'object') g.dex.done = {};
+    if (g.dex.done[kind]) return false;
+    g.dex.done[kind] = true;
+    var rw = DEX_DONE_REWARD[kind];
+    g.gem += rw.gem;
+    g.gold += rw.gold;
+    log('📖 <b>' + rw.label + '</b> · 💎' + fmt(rw.gem) + ' · 💰' + fmt(rw.gold));
+    banner('📖 ' + rw.label, '영구 보너스가 강화되었습니다');
+    return true;
+  }
+  function dexAdd(kind, key) {
+    if (!key) return false;
+    var st = dexStore(kind);
+    if (st[key]) return false;
+    st[key] = 1;
+    dexCheck(kind);
+    return true;
+  }
+  /* 적 처치 → 몬스터/보스 도감 등록 */
+  function dexKill(enemy) {
+    if (!enemy) return;
+    if (enemy.boss) { if (enemy.dexKey) dexAdd('boss', enemy.dexKey); }
+    else if (enemy.key) dexAdd('mob', enemy.key);
+  }
+  /* 장비 획득 → 장비 도감 등록 */
+  function dexGear(it) {
+    if (!it || !it.name) return;
+    for (var i = 0; i < DEX_GEAR.length; i++) {
+      if (DEX_GEAR[i].name === it.name) { dexAdd('gear', DEX_GEAR[i].key); return; }
+    }
+  }
+
+  /* ── 2) 속성 상성 ──────────────────────────────────────── */
+  function elemOf(key) { return ELEMENTS[key] || null; }
+  function elemText(key) {
+    var e = ELEMENTS[key];
+    return e ? e.icon + ' ' + e.name : '';
+  }
+  /* 스킬 속성 vs 적 약점/내성 → 피해 배율 */
+  function elemMult(el, target) {
+    if (!el || !target) return 1;
+    if (target.weak === el) return ELEM_WEAK;
+    if (target.el === el) return ELEM_RESIST;
+    return 1;
+  }
+
+  /* ── 3) 궁극기(필살기) ─────────────────────────────────── */
+  var ult = { g: 0 };
+  function ultGauge() { return Math.round(ult.g); }
+  function ultReady() { return ult.g >= ULT_MAX && !dead && !!mob; }
+  function addUlt(n) {
+    if (!(n > 0)) return;
+    ult.g = Math.min(ULT_MAX, ult.g + n);
+    renderUlt();
+  }
+  function resetUlt() { ult.g = 0; renderUlt(); }
+
+  function renderUlt() {
+    var btn = document.getElementById('ultBtn');
+    if (!btn) return;
+    var pct = Math.round(100 * ult.g / ULT_MAX);
+    var fill = document.getElementById('ultFill');
+    var pc = document.getElementById('ultPct');
+    if (fill) fill.style.width = pct + '%';
+    if (pc) pc.textContent = pct >= 100 ? 'READY' : pct + '%';
+    btn.disabled = !(ult.g >= ULT_MAX && !dead);
+    btn.className = 'ult-btn' + (pct >= 100 ? ' ready' : '');
+  }
+
+  function cutIn(show) {
+    var el = document.getElementById('ultCut');
+    if (!el) return;
+    el.hidden = !show;
+    if (show) {
+      clearTimeout(cutIn._t);
+      cutIn._t = setTimeout(function () { el.hidden = true; }, 1500);
+    }
+  }
+
+  /* 궁극기 발동 — 화면이 어두워지며 참격이 지나가고, 살아 있는 모든 적을 강타한다 */
+  function useUltimate() {
+    if (!ultReady()) return false;
+    ult.g = 0;
+    cutIn(true);
+    Battle.ultimate(ULT_NAME);
+    var dmg = dealDamage(ULT_MULT, { aoe: true, fx: true, el: ULT_ELEM, noCounter: true });
+    ult.g = 0;                       // 필살기가 만든 게이지까지 모두 소모
+    var heal = Math.round(dmg * 0.15);
+    heroHp = Math.min(heroMaxHp(), heroHp + heal);
+    log('☄️ <b>궁극기 · ' + ULT_NAME + '</b> 발동! 살아 있는 적에게 <b>' + fmt(dmg) +
+        '</b> 피해 · 체력 +' + fmt(heal));
+    banner('☄️ 궁극기 · ' + ULT_NAME, '전장을 가르는 일격');
+    if (navigator.vibrate) { try { navigator.vibrate([12, 40, 26]); } catch (e) {} }
+    save();
+    renderHud(); renderBattle(); renderUlt();
+    return true;
+  }
+
+  /* ── 4) 동료 진화 ──────────────────────────────────────── */
+  function petEvo() {
+    var v = g.pet && g.pet.evo;
+    if (typeof v !== 'number' || !isFinite(v)) return 0;
+    return Math.max(0, Math.min(PET_EVO.length - 1, Math.round(v)));
+  }
+  function petEvoSpec() { return PET_EVO[petEvo()]; }
+  function petNextEvo() {
+    return petEvo() < PET_EVO.length - 1 ? PET_EVO[petEvo() + 1] : null;
+  }
+  function petEvoCan() {
+    var nx = petNextEvo();
+    if (!g.pet.owned || !nx) return false;
+    return g.pet.lv >= nx.needLv && g.gold >= nx.gold && g.gem >= nx.gem;
+  }
+  function evolvePet() {
+    var nx = petNextEvo();
+    if (!g.pet.owned || !nx) return false;
+    if (g.pet.lv < nx.needLv) {
+      log('🐺 진화에는 루크 Lv.' + nx.needLv + ' 이 필요합니다 · 현재 Lv.' + g.pet.lv);
+      banner('🐺 레벨 부족', '루크 Lv.' + nx.needLv + ' 필요');
+      return false;
+    }
+    if (g.gold < nx.gold || g.gem < nx.gem) {
+      log('🐺 진화 재료가 부족합니다 · 💰' + fmt(nx.gold) + ' · 💎' + nx.gem);
+      banner('🐺 재료 부족', '💰' + fmt(nx.gold) + ' · 💎' + nx.gem);
+      return false;
+    }
+    g.gold -= nx.gold;
+    g.gem -= nx.gem;
+    g.pet.evo = petEvo() + 1;
+    Battle.setPetEvo(petEvo());
+    banner('🧬 진화 · ' + nx.name, '공격력 +' + Math.round(petAtkBonus() * 100) + '% · ' + (nx.ms / 1000).toFixed(1) + '초마다 물기');
+    log('🧬 <b>' + nx.name + '</b> 진화 완료! · 공격력 +' + Math.round(petAtkBonus() * 100) +
+        '% · 치명 +' + nx.crit + '% · ' + (nx.ms / 1000).toFixed(1) + '초마다 추가 공격' +
+        (nx.drain ? ' · 물기 피해의 ' + Math.round(nx.drain * 100) + '% 흡혈' : ''));
+    save(); renderHud(); renderPanel(); renderBattle();
+    return true;
+  }
+  function petCrit() { return g.pet.owned ? petEvoSpec().crit : 0; }
+  function petBiteMult() { return (0.3 + 0.05 * g.pet.lv) * petEvoSpec().bite; }
+  function petInterval() { return petEvoSpec().ms; }
+  function petDrain() { return petEvoSpec().drain; }
+
+  /* ── 5) 무한의 탑 ──────────────────────────────────────── */
+  var towerOn = false;
+  function towerFloor() {
+    var v = g.tower && g.tower.floor;
+    if (typeof v !== 'number' || !isFinite(v) || v < 1) return 1;
+    return Math.round(v);
+  }
+  function towerBest() {
+    var v = g.tower && g.tower.best;
+    if (typeof v !== 'number' || !isFinite(v) || v < 0) return 0;
+    return Math.round(v);
+  }
+  /* 층별 보상 — 층이 높을수록 룬석 등급·다이아가 커진다 */
+  function towerReward(floor) {
+    return {
+      rune: Math.min(3, 1 + Math.floor((floor - 1) / 4)),
+      runeN: 1 + Math.floor(floor / 3),
+      gem: Math.min(90, 5 + floor * 2) + (floor % 3 === 0 ? 15 : 0),
+      essence: floor % 5 === 0 ? 1 : 0,
+      gold: Math.round(120 * Math.pow(1.18, floor))
+    };
+  }
+  /* 탑의 수호자 — 일반 스테이지와 별개로 층마다 강해지는 보스 1마리 */
+  function towerEnemy(floor) {
+    var gate = GATES[(floor - 1) % GATES.length];
+    var weaks = ['fire', 'bolt', 'dark'];
+    var hp = Math.round(TOWER.hp * Math.pow(TOWER.hpGrow, floor - 1));
+    var atk = Math.round(TOWER.atk * Math.pow(TOWER.atkGrow, floor - 1));
+    var el = weaks[(floor - 1) % weaks.length];
+    return {
+      id: ++enemySeq, name: '탑의 수호자 ' + floor + '층',
+      shape: gate.boss.shape, sprite: gate.boss.sprite,
+      color: floor % 5 === 0 ? '#FF6B6B' : gate.boss.color,
+      boss: true, tower: true, el: 'dark', weak: el,
+      hp: hp, maxHp: hp, atk: atk,
+      gold: Math.round(90 * Math.pow(1.14, floor)),
+      xp: Math.round(60 * Math.pow(1.12, floor))
+    };
+  }
+  function spawnTower() {
+    isBoss = true;
+    wave = [];
+    waveGen += 1;
+    var e = towerEnemy(towerFloor());
+    wave.push(e);
+    mob = e;
+    Battle.spawnWave(wave, true);
+    renderBattle();
+    renderGate();
+  }
+  function enterTower() {
+    if (towerOn) return false;
+    towerOn = true;
+    dead = false;
+    floorKills = 0;
+    heroHp = Math.max(1, Math.round(heroMaxHp() * 0.7));
+    log('🗼 <b>무한의 탑</b> 진입 · ' + towerFloor() + '층 수호자와 싸웁니다. 쓰러지면 탑에서 나옵니다.');
+    banner('🗼 무한의 탑', towerFloor() + '층 도전 · 최고 ' + towerBest() + '층');
+    spawnTower();
+    renderHud(); renderGate(); renderPanel(); renderUlt();
+    return true;
+  }
+  function exitTower(byUser) {
+    if (!towerOn) return false;
+    towerOn = false;
+    heroHp = heroMaxHp();
+    spawnMob(false);
+    log(byUser
+      ? '🚪 무한의 탑에서 나왔습니다 · 최고 기록 ' + towerBest() + '층'
+      : '💀 탑 도전 종료 · ' + towerBest() + '층이 최고 기록입니다. 일반 게이트로 복귀합니다.');
+    banner('🚪 탑에서 복귀', '최고 ' + towerBest() + '층 · ' + (g.tower.clears || 0) + '회 클리어');
+    save(); renderHud(); renderGate(); renderPanel(); renderDots(); renderUlt();
+    return true;
+  }
+  /* 층 클리어 — 룬석·축복의 정수·다이아 보상 후 다음 층으로 */
+  function towerClear(enemy) {
+    var floor = towerFloor();
+    var rw = towerReward(floor);
+    g.gem += rw.gem;
+    g.gold += rw.gold;
+    addRune(rw.rune, rw.runeN);
+    if (rw.essence) g.essence = (g.essence || 0) + rw.essence;
+    if (!g.tower || typeof g.tower !== 'object') g.tower = { floor: 1, best: 0, clears: 0 };
+    g.tower.clears = (g.tower.clears || 0) + 1;
+    if (floor > towerBest()) g.tower.best = floor;
+    g.tower.floor = floor + 1;
+    wave = [];
+    mob = null;
+    isBoss = false;
+    log('🗼 <b>무한의 탑 ' + floor + '층 클리어</b> · 💎' + fmt(rw.gem) + ' · ' +
+        RUNE_LABEL[rw.rune] + ' ×' + rw.runeN + (rw.essence ? ' · 🔮 정수 +1' : '') +
+        ' · 💰' + fmt(rw.gold));
+    banner('🗼 ' + floor + '층 클리어!', '다음 ' + g.tower.floor + '층 · 최고 ' + towerBest() + '층');
+    levelUps();
+    save();
+    spawnTower();
+    renderHud(); renderGate(); renderPanel(); renderDots(); renderBattle();
+    return true;
+  }
+  function renderTower() {
+    var btn = document.getElementById('towerBtn');
+    var info = document.getElementById('towerInfo');
+    var rw = document.getElementById('towerReward');
+    if (info) info.textContent = towerOn ? ('도전 중 · ' + towerFloor() + '층') : ('BEST ' + towerBest() + '층');
+    if (rw) rw.textContent = towerOn ? ('클리어 시 💎 · 룬석 · 5층마다 정수') : ('입장 무료 · 층마다 룬석 보상');
+    if (btn) btn.className = 'tower-btn' + (towerOn ? ' on' : '');
+  }
+
+  /* ── 6) 도감 패널 (다크 메탈 프레임) ───────────────────── */
+  function dexCellHtml(found, artClass, name, sub, extra) {
+    return '<div class="dex-cell' + (found ? '' : ' locked') + (extra ? ' ' + extra : '') + '">' +
+      '<i class="d-img ico ' + artClass + '"></i>' +
+      '<b>' + (found ? escapeHtml(name) : '???') + '</b>' +
+      '<span>' + (found ? sub : '미발견') + '</span>' +
+      (found ? '<i class="d-tick">✓</i>' : '') + '</div>';
+  }
+
+  function panelDex() {
+    var i, c = dexCounts(), b = dexBonus();
+    var rate = Math.round(1000 * c.total / c.max) / 10;
+    var pct = function (v) { return (Math.round(v * 1000) / 10); };
+    var h = '<div class="panel-head"><span class="panel-title">도감</span>' +
+      '<span class="panel-sub">수집률 ' + rate.toFixed(1) + '%</span></div>';
+
+    h += '<div class="dex-top"><div class="d-ring">' + rate.toFixed(0) + '%</div>' +
+      '<div class="d-tx"><b>몬스터 · 보스 · 장비 수집 기록</b>' +
+      '<span>처치한 몬스터와 획득한 장비가 자동 등록됩니다. 등록된 만큼 ' +
+      '<b style="color:#FFE0A8">영구 스탯 보너스</b>가 전투에 더해집니다.</span></div></div>';
+
+    h += '<div class="dex-bonus">' +
+      '<div><span>⚔ 공격력</span><b>+' + pct(b.atk) + '%</b></div>' +
+      '<div><span>❤ 생명력</span><b>+' + pct(b.hp) + '%</b></div>' +
+      '<div><span>🎯 치명타</span><b>+' + (Math.round(b.crit * 10) / 10) + '%p</b></div>' +
+      '<div><span>💰 골드</span><b>+' + pct(b.gold) + '%</b></div>' +
+      '</div>';
+
+    /* 몬스터 8종 */
+    h += '<div class="sect">몬스터 도감 · ' + c.mob + '/' + DEX_MOB.length + ' (종당 공격력 +1%)</div>';
+    h += '<div class="dex-bar"><i style="width:' + Math.round(100 * c.mob / DEX_MOB.length) + '%"></i></div>';
+    h += '<div class="dex-grid">';
+    for (i = 0; i < DEX_MOB.length; i++) {
+      var mm = DEX_MOB[i];
+      h += dexCellHtml(dexHas('mob', mm.key), 'art-' + mm.sprite, mm.name, elemText(mm.weak) + ' 약점');
+    }
+    h += '</div>';
+
+    /* 보스 4종 */
+    h += '<div class="sect">보스 도감 · ' + c.boss + '/' + DEX_BOSS.length + ' (종당 생명력 +2%)</div>';
+    h += '<div class="dex-bar"><i style="width:' + Math.round(100 * c.boss / DEX_BOSS.length) + '%"></i></div>';
+    h += '<div class="dex-grid">';
+    for (i = 0; i < DEX_BOSS.length; i++) {
+      var bd = DEX_BOSS[i];
+      h += dexCellHtml(dexHas('boss', bd.key), 'art-' + bd.sprite, bd.name, bd.rank + ' · ' + elemText(bd.weak) + ' 약점');
+    }
+    h += '</div>';
+
+    /* 장비 45종 — 등급별 9종 */
+    h += '<div class="sect">장비 도감 · ' + c.gear + '/' + DEX_GEAR.length + ' (9종마다 치명 +0.4%p)</div>';
+    h += '<div class="dex-bar"><i style="width:' + Math.round(100 * c.gear / DEX_GEAR.length) + '%"></i></div>';
+    for (var gi = 0; gi < GRADES.length; gi++) {
+      var gname = GRADES[gi].g;
+      var list = DEX_GEAR.filter ? DEX_GEAR.filter(function (x) { return x.grade === gname; }) : [];
+      var have = 0;
+      for (i = 0; i < list.length; i++) if (dexHas('gear', list[i].key)) have++;
+      h += '<div class="dex-legend"><span>' + gname + ' 등급</span><b>' + have + '/' + list.length + '</b></div>';
+      h += '<div class="dex-grid">';
+      for (i = 0; i < list.length; i++) {
+        h += dexCellHtml(dexHas('gear', list[i].key),
+          'art-' + (list[i].slot === 'armor' ? 'ico_armor' : list[i].slot === 'artifact' ? 'ico_relic' : 'ico_sword'),
+          list[i].name, slotLabel(list[i].slot), 'g-' + gi);
+      }
+      h += '</div>';
+    }
+
+    /* 무한의 탑 기록 */
+    h += '<div class="sect">무한의 탑</div>';
+    h += '<div class="dex-top"><div class="d-ring">' + towerBest() + '</div>' +
+      '<div class="d-tx"><b>최고 ' + towerBest() + '층 · 클리어 ' + (g.tower.clears || 0) + '회</b>' +
+      '<span>전투 화면의 <b style="color:#BFE6FF">🗼 무한의 탑</b> 버튼으로 도전합니다. ' +
+      '층을 올릴수록 룬석 등급과 다이아 보상이 커집니다.</span></div></div>';
+    return h;
+  }
+
 
   /* ══════════════════════════════════════════════════════════
      5. 캔버스 2.5D 전투 엔진
@@ -1794,7 +2415,7 @@
     var SLOT_SC = [1.0, 0.86, 0.86, 0.72, 0.72];      // 앞열 大 · 뒷열 小
     var WAVE_SC = { 1: 1.0, 2: 0.9, 3: 0.72, 4: 0.64, 5: 0.58 };   // 무리가 커질수록 개체는 작게
 
-    var pet = { on: false, biteAt: -9 };
+    var pet = { on: false, biteAt: -9, evo: 0 };
 
     var fx = [], parts = [], texts = [], coins = [];
     var shakeAmt = 0, flashAmt = 0, gateFade = 0;
@@ -4961,14 +5582,28 @@
       ctx.save();
       softShadow(x, gy + h * 0.008, h * 0.42, h * 0.05, 0.5);
       // 그림자 마력 연기
-      var sg = ctx.createRadialGradient(x, gy - h * 0.2, h * 0.02, x, gy - h * 0.2, h * 0.5);
-      sg.addColorStop(0, 'rgba(122,92,255,.16)');
-      sg.addColorStop(1, 'rgba(122,92,255,0)');
+      var evo = pet.evo || 0, spec = PET_EVO[evo];
+      var ac = spec.aura, glow = 0.16 + evo * 0.1;
+      var sg = ctx.createRadialGradient(x, gy - h * 0.2, h * 0.02, x, gy - h * 0.2, h * (0.5 + evo * 0.09));
+      sg.addColorStop(0, 'rgba(' + ac + ',' + glow.toFixed(2) + ')');
+      sg.addColorStop(1, 'rgba(' + ac + ',0)');
       ctx.fillStyle = sg;
-      ctx.fillRect(x - h * 0.6, gy - h * 0.75, h * 1.2, h * 0.85);
+      ctx.fillRect(x - h * 0.7, gy - h * 0.8, h * 1.4, h * 0.95);
+      /* 진화 오라 — 서리 파편 / 심연 불티 */
+      if (evo > 0 && !reduced) {
+        for (var ei = 0; ei < 4 + evo * 3; ei++) {
+          var ph = time * (1.1 + ei * 0.13) + ei * 1.7;
+          var ax = x + Math.sin(ph) * h * (0.26 + evo * 0.05);
+          var ay = gy - h * (0.16 + 0.34 * ((ph * 0.19 + ei * 0.1) % 1));
+          ctx.fillStyle = evo === 1 ? 'rgba(150,235,255,.7)' : 'rgba(255,140,200,.6)';
+          ctx.beginPath();
+          ctx.arc(ax, ay, h * 0.012 + evo * 1.2, 0, D2R);
+          ctx.fill();
+        }
+      }
       ctx.restore();
 
-      spriteBox(rec, 'wolf_pet', x, gy, h, { bob: bob, rot: rot, pivot: 0.35, dy: 0 });
+      spriteBox(rec, 'wolf_pet', x, gy, h * (1 + evo * 0.08), { bob: bob, rot: rot, pivot: 0.35, dy: 0 });
     }
 
     function drawPetEntity() {
@@ -5170,6 +5805,7 @@
       else if (cls === 'skill') { size = 17; color = '#9BE8FF'; }
       else if (cls === 'heal') { size = 14; color = '#5CFFC0'; }
       else if (cls === 'pet') { size = 13; color = '#C4B5FD'; }
+      else if (cls === 'weak') { size = 18; color = '#FF9F1C'; }
       else if (cls === 'gain') { size = 12; color = '#FFC94D'; y = a.y - 3; }
       else if (who !== 'hero') { size = 15; }
       texts.push({
@@ -5186,6 +5822,7 @@
       if (cls === 'crit') { size = 21; color = '#FFD34D'; }
       else if (cls === 'skill') { size = 17; color = '#9BE8FF'; }
       else if (cls === 'pet') { size = 13; color = '#C4B5FD'; }
+      else if (cls === 'weak') { size = 18; color = '#FF9F1C'; }
       else if (cls === 'gain') { size = 12; color = '#FFC94D'; }
       var y = (cls === 'gain') ? a.y - 3 : a.top + a.h * a.frac * 0.14 + (Math.random() - 0.5) * 8;
       texts.push({
@@ -5655,6 +6292,11 @@
           ctx.fillStyle = '#FFB020';
           ctx.fillText('CRIT', 0, -s.size * 0.9);
         }
+        if (s.cls === 'weak') {
+          ctx.font = '700 8px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#FF7A3C';
+          ctx.fillText('WEAK', 0, -s.size * 0.9);
+        }
         ctx.restore();
       }
     }
@@ -5805,6 +6447,79 @@
     }
 
     /* ── 프레임 ───────────────────────────────────────────── */
+    /* ── v2.6 궁극기 컷인 — 화면 암전 + 참격 ───────────────── */
+    var ultFx = { t: 0, life: 0, name: '', };
+
+    function ultimate(name) {
+      ultFx.t = 0;
+      ultFx.life = 1.5;
+      ultFx.name = name || 'ULTIMATE';
+      flashAmt = 1;
+      shake(16);
+      edgeFlash('#B49BFF', 1);
+      var v = mainView();
+      var cx = v ? vX(v) : W * 0.62, cy = v ? vMid(v) : H * 0.5;
+      for (var i = 0; i < 34; i++) {
+        var a = Math.random() * D2R, sp = 90 + Math.random() * 260;
+        parts.push({ k: 'shard', x: cx + (Math.random() - 0.5) * 90, y: cy + (Math.random() - 0.5) * 70,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40, g: 260,
+          r: 1.6 + Math.random() * 2.6, w: 1 + Math.random() * 2,
+          rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 14,
+          c: i % 2 ? '#E8DCFF' : '#B49BFF', t: 0, life: 0.5 + Math.random() * 0.5 });
+      }
+    }
+
+    function drawUltFx() {
+      if (ultFx.life <= 0) return;
+      var k = ultFx.t / ultFx.life;
+      var dark = k < 0.16 ? k / 0.16 : (k > 0.62 ? Math.max(0, (1 - k) / 0.38) : 1);
+      ctx.fillStyle = 'rgba(3,0,10,' + (0.72 * dark).toFixed(3) + ')';
+      ctx.fillRect(0, 0, W, H);
+      if (dark <= 0.02) return;
+      var sl = [
+        { y: 0.30, a0: -0.6, w: 3.4, c: '#FFFFFF' },
+        { y: 0.44, a0: 1.2, w: 2.4, c: '#D9C6FF' },
+        { y: 0.56, a0: -0.9, w: 2.0, c: '#B49BFF' },
+        { y: 0.68, a0: 0.8, w: 1.6, c: '#8BE9FF' }
+      ];
+      var prog = Math.min(1, k / 0.30);
+      for (var i = 0; i < sl.length; i++) {
+        var s = sl[i];
+        var x0 = W * (0.02 + 0.96 * ((i % 2) ? 1 - prog : prog));
+        var y0 = H * s.y;
+        var dx = Math.cos(s.a0) * W * 1.1, dy = Math.sin(s.a0) * W * 1.1;
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, dark * 1.15);
+        ctx.strokeStyle = s.c;
+        ctx.lineWidth = s.w;
+        ctx.shadowColor = '#B49BFF';
+        ctx.shadowBlur = 16;
+        ctx.beginPath();
+        ctx.moveTo(x0 - dx * 0.5, y0 - dy * 0.5);
+        ctx.lineTo(x0 + dx * 0.5, y0 + dy * 0.5);
+        ctx.stroke();
+        ctx.restore();
+      }
+      var gx = W * 0.55, gy2 = H * 0.5;
+      var rg = ctx.createRadialGradient(gx, gy2, 2, gx, gy2, W * 0.44);
+      rg.addColorStop(0, 'rgba(230,215,255,' + (0.5 * dark).toFixed(3) + ')');
+      rg.addColorStop(1, 'rgba(120,60,220,0)');
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, W, H);
+      if (k < 0.55) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, (0.55 - k) / 0.2);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '900 ' + Math.round(H * 0.11) + 'px "Black Han Sans", sans-serif';
+        ctx.fillStyle = '#F3EAFF';
+        ctx.shadowColor = '#B49BFF';
+        ctx.shadowBlur = 18;
+        ctx.fillText(ultFx.name, W * 0.5, H * 0.42);
+        ctx.restore();
+      }
+    }
+
     function update(dt) {
       var i, p;
       hero.flash = Math.max(0, hero.flash - dt * 4.6);
@@ -5872,6 +6587,10 @@
       gateFade = Math.max(0, gateFade - dt * 2);
       if (edge.t > 0) edge.t = Math.max(0, edge.t - dt);
       if (bossWarn.t > 0) bossWarn.t = Math.max(0, bossWarn.t - dt);
+      if (ultFx.life > 0) {
+        ultFx.t += dt;
+        if (ultFx.t >= ultFx.life) { ultFx.t = 0; ultFx.life = 0; }
+      }
     }
 
     function draw() {
@@ -5903,6 +6622,7 @@
       drawFx();
       drawParts();
       drawCoins();
+      drawUltFx();
       drawTexts();
 
       ctx.restore();
@@ -5984,6 +6704,8 @@
       popup: popup,
       popupAt: popupAt,
       setPet: function (on) { pet.on = !!on; },
+      setPetEvo: function (e) { pet.evo = Math.max(0, Math.min(PET_EVO.length - 1, e | 0)); },
+      ultimate: ultimate,
       heroDown: function (on) { hero.downT = on ? 1 : 0; },
       setGate: function (gt) {
         if (!gt || (gate && gt.id === gate.id)) return;
@@ -6018,7 +6740,8 @@
                  boxes: boxes,
                  amb: amb.length, ambKinds: kinds, fxKinds: fk, art: artCount,
                  shake: Math.round(shakeAmt * 100) / 100, edge: Math.round(edge.t * 100) / 100,
-                 bossWarn: Math.round(bossWarn.t * 100) / 100 };
+                 bossWarn: Math.round(bossWarn.t * 100) / 100,
+                 ultOn: ultFx.life > 0, ultT: Math.round(ultFx.t * 100) / 100, petEvo: pet.evo };
       },
       debugDraw: function () { draw(); return true; }
       ,
@@ -6071,17 +6794,25 @@
   function waveAliveCount() { return aliveList().length; }
 
   /* 무리 한 마리 만들기 — k 는 원본 대비 hp/atk/gold/xp 배율 */
-  function enemyOf(t, fm, k, isBoss, name, shape, sprite, color) {
+  function enemyOf(t, fm, k, isBoss, name, shape, sprite, color, extra) {
     var hp = Math.max(1, Math.round(t.hp * fm * k.hp));
-    return {
+    var e = {
       id: ++enemySeq,
       name: name || t.name, shape: shape || t.shape, sprite: sprite || t.sprite,
       color: color || t.color, boss: !!isBoss,
+      el: t.el || null, weak: t.weak || null, key: null, dexKey: null,
       hp: hp, maxHp: hp,
       atk: Math.round(t.atk * fm * k.atk),
       gold: Math.round(t.gold * fm * k.gold),
       xp: Math.round(t.xp * fm * k.xp)
     };
+    if (extra) {
+      if (extra.weak) e.weak = extra.weak;
+      if (extra.el) e.el = extra.el;
+      if (extra.key) e.key = extra.key;
+      if (extra.dexKey) e.dexKey = extra.dexKey;
+    }
+    return e;
   }
 
   function spawnMob(boss) {
@@ -6097,19 +6828,22 @@
       var bt = MOBS[lastKey];
       // 거대 보스 1마리 (앞열)
       wave.push(enemyOf(bt, floorMult, { hp: 2.6, atk: 1.6, gold: 5, xp: 3.5 }, true,
-                       gate.boss.name, gate.boss.shape, gate.boss.sprite, gate.boss.color));
+                       gate.boss.name, gate.boss.shape, gate.boss.sprite, gate.boss.color,
+                       { dexKey: 'b' + gate.id, weak: gate.boss.weak, el: gate.boss.el }));
       // 보스 앞을 지키는 호위 몬스터 2마리
       var et = MOBS[gate.mobs[0]];
       for (var e = 0; e < 2; e++) {
         wave.push(enemyOf(et, floorMult,
-                          { hp: ESCORT_HP, atk: ESCORT_ATK, gold: ESCORT_GOLD, xp: ESCORT_XP }, false));
+                          { hp: ESCORT_HP, atk: ESCORT_ATK, gold: ESCORT_GOLD, xp: ESCORT_XP }, false,
+                          null, null, null, null, { key: gate.mobs[0] }));
       }
     } else {
       var n = 3 + ((g.stage - 1) % 3);          // 3 · 4 · 5 마리
       for (var i = 0; i < n; i++) {
         var key = gate.mobs[(idx + Math.floor(g.kills / 6) + i) % gate.mobs.length];
         wave.push(enemyOf(MOBS[key], floorMult,
-                          { hp: WAVE_HP, atk: WAVE_ATK, gold: WAVE_GOLD, xp: WAVE_XP }, false));
+                          { hp: WAVE_HP, atk: WAVE_ATK, gold: WAVE_GOLD, xp: WAVE_XP }, false,
+                          null, null, null, null, { key: key }));
       }
     }
 
@@ -6150,16 +6884,19 @@
     var total = 0, killed = [], swung = [];
     for (i = 0; i < targets.length; i++) {
       var tg = targets[i];
-      var raw = atkPower() * mult * tg.k * (crit ? 1.8 : 1) * (0.9 + Math.random() * 0.2);
+      var em = elemMult(opts.el, tg.e);                      // 약점 1.5배 · 내성 0.85배
+      var raw = atkPower() * mult * tg.k * (crit ? 1.8 : 1) * em * (0.9 + Math.random() * 0.2);
       var dmg = Math.max(1, Math.round(raw));
       tg.e.hp = Math.max(0, tg.e.hp - dmg);
       total += dmg;
       var big = crit && tg.k === 1;
       swung.push(tg.e);
       if (opts.pet) Battle.popupAt(tg.e, '-' + fmt(dmg), 'pet');
+      else if (em > 1) Battle.popupAt(tg.e, 'WEAK! -' + fmt(dmg), 'weak');
       else if (mult > 1) Battle.popupAt(tg.e, (big ? '💥 ' : '') + '-' + fmt(dmg), 'skill');
       else Battle.popupAt(tg.e, (big ? '💥 ' : '') + '-' + fmt(dmg), big ? 'crit' : '');
-      Battle.hitEnemy(tg.e, { crit: big, boss: tg.e.boss, splash: tg.k < 1 });
+      Battle.hitEnemy(tg.e, { crit: big, boss: tg.e.boss, splash: tg.k < 1 || em > 1 });
+      if (!opts.pet) addUlt(crit ? ULT_GAIN_CRIT : ULT_GAIN_HIT);
       if (tg.e.hp <= 0) killed.push(tg.e);
     }
 
@@ -6202,16 +6939,24 @@
     heroHp = 0;
     Battle.heroDown(true);
     document.getElementById('atkBtn').disabled = true;
-    log('💀 쓰러졌습니다… 3초 뒤 게이트 밖에서 부활합니다.');
-    if (isBoss) maybePromoBoss(g.stage, false);
+    if (towerOn) {
+      log('💀 탑에서 쓰러졌습니다… ' + towerFloor() + '층에서 도전 종료 · 3초 뒤 일반 게이트로 복귀합니다.');
+    } else {
+      log('💀 쓰러졌습니다… 3초 뒤 게이트 밖에서 부활합니다.');
+      if (isBoss) maybePromoBoss(g.stage, false);
+    }
+    renderUlt();
     renderBattle();
     setTimeout(function () {
       dead = false;
       heroHp = heroMaxHp();
       Battle.heroDown(false);
       document.getElementById('atkBtn').disabled = false;
+      if (towerOn) { towerOn = false; }
       spawnMob(false);
-      log('✨ 부활 완료. 다시 사냥을 시작합니다.');
+      log(towerOn ? '✨ 부활 완료.' : '✨ 부활 완료. 다시 사냥을 시작합니다.');
+      if (towerBest() > 0) log('🗼 무한의 탑 최고 기록 <b>' + towerBest() + '층</b> · 다시 도전할 수 있습니다.');
+      renderGate(); renderTower(); renderUlt();
       save();
     }, 3000);
   }
@@ -6240,7 +6985,10 @@
     var idx = wave.indexOf(enemy);
     if (idx >= 0) wave.splice(idx, 1);
     var wasBoss = !!enemy.boss;
+    var wasTower = !!enemy.tower;
     enemy.hp = 0;
+    if (!wasTower) dexKill(enemy);          // 도감 자동 등록
+    addUlt(ULT_GAIN_KILL);
 
     var gold = Math.round(enemy.gold * goldBonus());
     g.gold += gold;
@@ -6253,12 +7001,14 @@
 
     /* v2.5 — 합성 재료(룬석) 드롭: 층이 높을수록 상위 룬석, 보스는 확정 */
     var runeTier = Math.max(1, Math.min(3, 1 + Math.floor((g.stage - 1) / 6)));
-    var runeGain = wasBoss ? 2 : (Math.random() < RUNE_DROP ? 1 : 0);
+    /* 탑은 층 클리어 보상(towerClear)에서 룬석을 주므로 중복 지급하지 않는다 */
+    var runeGain = wasTower ? 0 : (wasBoss ? 2 : (Math.random() < RUNE_DROP ? 1 : 0));
     if (runeGain) {
       addRune(runeTier, runeGain);
       log('🔷 <b>' + RUNE_LABEL[runeTier] + '</b> 획득 · ' + runeGain + '개 (보유 ' + runeOf(runeTier) + ')');
     }
 
+    if (wasTower) { towerClear(enemy); return; }   // 무한의 탑 — 층 클리어 보상
     if (wasBoss) {
       var clearedStage = g.stage;
       g.bossKills += 1;
@@ -6306,7 +7056,7 @@
   }
 
   function startBoss() {
-    if (isBoss || dead) return;
+    if (isBoss || dead || towerOn) return;      // 탑에서는 일반 보스 도전 불가
     floorKills = 0;
     log('👑 <b>' + gateOf(g.stage).boss.name + '</b> 등장! 보스전을 시작합니다.');
     spawnMob(true);
@@ -6329,12 +7079,12 @@
     if (id === 'bolt') {
       Battle.skill('bolt', aliveList());
       var nT = waveAliveCount();
-      var dmgB = dealDamage(mult, { fx: true, aoe: true });
+      var dmgB = dealDamage(mult, { fx: true, aoe: true, el: SKILL_EL[id] });
       log('⚡ <b>광역 번개</b>' + tag + ' · 살아 있는 ' + nT + '마리에게 ' + fmt(dmgB) + ' 피해');
       save();
     } else if (id === 'drain') {
       Battle.skill('drain', aliveList());
-      var dmgD = dealDamage(mult, { fx: true, aoe: true });
+      var dmgD = dealDamage(mult, { fx: true, aoe: true, el: SKILL_EL[id] });
       var heal = Math.round(dmgD * skillHealAt(id, lv));
       heroHp = Math.min(heroMaxHp(), heroHp + heal);
       pop('heroBox', '+' + fmt(heal), 'heal');
@@ -6342,7 +7092,7 @@
       save();
     } else {
       Battle.skill('smash', aliveList());
-      var dmgS = dealDamage(mult, { fx: true, aoe: true });
+      var dmgS = dealDamage(mult, { fx: true, aoe: true, el: SKILL_EL[id] });
       log('🔥 <b>강타</b>' + tag + ' · ' + fmt(dmgS) + ' 피해');
       save();
     }
@@ -6352,6 +7102,7 @@
 
   function tryAutoSkill() {
     if (!g.autoSkill || dead || !mob) return;
+    if (g.autoUlt !== false && ultReady()) { useUltimate(); return; }   // v2.6 자동 궁극기
     var now = Date.now();
     if (heroHp < heroMaxHp() * 0.6 && now >= cdEnd.drain) { useSkill('drain'); return; }
     if (now >= cdEnd.bolt) { useSkill('bolt'); return; }
@@ -6420,7 +7171,10 @@
       if (typeof document === 'undefined' || !document.head || typeof window === 'undefined') return;
       if (document.getElementById && document.getElementById('artCss')) return;
       var A = window.ART_ASSETS || {};
-      var keys = ['hunter', 'hero_portrait', 'ico_sword', 'ico_shield', 'ico_armor', 'ico_relic', 'ico_gem', 'ico_ore', 'ico_essence'];
+      var keys = ['hunter', 'hero_portrait', 'ico_sword', 'ico_shield', 'ico_armor', 'ico_relic',
+        'ico_gem', 'ico_ore', 'ico_essence', 'wolf_pet',
+        'mon_slime', 'mon_beast', 'mon_undead', 'mon_wraith', 'mon_mage', 'mon_knight',
+        'mon_abyss', 'mon_shadowlord', 'mon_golem', 'mon_boss'];
       var css = '.ico{display:inline-block;background-size:contain;background-repeat:no-repeat;' +
         'background-position:center;font-size:0;line-height:0;vertical-align:middle}';
       for (var i = 0; i < keys.length; i++) {
@@ -6455,7 +7209,9 @@
     var as = document.getElementById('autoSkillBtn');
     as.classList.toggle('off', !g.autoSkill);
     document.getElementById('autoSkillState').textContent = g.autoSkill ? 'ON' : 'OFF';
-    document.getElementById('petTag').hidden = !g.pet.owned;
+    var petTagEl = document.getElementById('petTag');
+    petTagEl.hidden = !g.pet.owned;
+    petTagEl.textContent = '🐺 ' + petEvoSpec().label;
     document.getElementById('heroLabel').textContent = '헌터 ' + g.heroName;
     Battle.setPet(g.pet.owned);
     var fp = document.getElementById('firstPackBar');
@@ -6465,10 +7221,27 @@
 
   function renderGate() {
     var gate = gateOf(g.stage);
+    var arenaEl = document.getElementById('arena');
+    if (arenaEl && arenaEl.classList) arenaEl.classList.toggle('tower', towerOn);
+    if (towerOn) {
+      /* 무한의 탑 — 배경은 심연, 층 표시는 탑 층수 */
+      document.body.setAttribute('data-ch', '4');
+      document.getElementById('gateRank').textContent = '무한의 탑';
+      document.getElementById('gateName').textContent = '심연의 탑';
+      document.getElementById('floorTxt').textContent = towerFloor() + '층';
+      document.getElementById('pips').innerHTML = '';
+      var bbT = document.getElementById('bossBtn');
+      bbT.disabled = true;
+      bbT.textContent = '탑 전투 중';
+      renderTower();
+      Battle.setGate(GATES[3]);
+      return;
+    }
     document.body.setAttribute('data-ch', gate.id);
     document.getElementById('gateRank').textContent = gate.rank;
     document.getElementById('gateName').textContent = gate.name;
     document.getElementById('floorTxt').textContent = g.stage + '층';
+    renderTower();
     var pips = '';
     var idx = g.stage - gate.from;
     for (var i = 0; i < 5; i++) pips += '<i class="pip' + (i <= idx ? ' on' : '') + '"></i>';
@@ -6485,6 +7258,16 @@
     document.getElementById('mobName').textContent = mob.name;
     document.getElementById('bossTag').hidden = !isBoss;
     document.getElementById('arena').classList.toggle('bossfight', isBoss);
+    /* v2.6 — 몬스터 약점 속성 배지 */
+    var elb = document.getElementById('mobEl');
+    if (elb) {
+      var wk = mob.weak ? ELEMENTS[mob.weak] : null;
+      elb.hidden = !wk;
+      if (wk) {
+        elb.textContent = '약점 ' + wk.icon + ' ' + wk.name;
+        elb.className = 'el-badge ' + mob.weak;
+      }
+    }
 
     // 남은 적 수 — 1:N 몰이사냥에서 한눈에 보이는 지표
     var wt = document.getElementById('waveTag');
@@ -6570,6 +7353,7 @@
   function renderPanel() {
     var p = document.getElementById('panel');
     if (tab === 'grow') p.innerHTML = panelGrow();
+    else if (tab === 'dex') p.innerHTML = panelDex();
     else if (tab === 'gacha') p.innerHTML = panelGear();
     else if (tab === 'pet') p.innerHTML = panelPet();
     else if (tab === 'ach') p.innerHTML = panelAch();
@@ -6880,14 +7664,28 @@
   }
 
   function panelPet() {
+    var evo = petEvo(), spec = petEvoSpec(), nx = petNextEvo();
     var h = '<div class="panel-head"><span class="panel-title">동료</span>' +
-      '<span class="panel-sub">' + (g.pet.owned ? 'Lv.' + g.pet.lv : '미해금') + '</span></div>';
+      '<span class="panel-sub">' + (g.pet.owned ? spec.label + ' · Lv.' + g.pet.lv : '미해금') + '</span></div>';
+
+    /* v2.6 진화 단계 */
+    h += '<div class="evo-row">';
+    for (var ei = 0; ei < PET_EVO.length; ei++) {
+      var es = PET_EVO[ei];
+      h += '<div class="evo-step' + (ei === evo ? ' on' : (ei < evo ? ' done' : '')) + '">' +
+        '<b>' + es.label + '</b><span>' +
+        (ei === 0 ? '기본' : 'Lv.' + es.needLv + ' · ' + (es.ms / 1000).toFixed(1) + '초') + '</span></div>';
+    }
+    h += '</div>';
     h += '<div class="pet-stage' + (g.pet.owned ? '' : ' locked') + '">' +
       '<div class="p-art" id="petArt">' + PET_SVG + '</div>' +
-      '<div><div class="p-nm">그림자 늑대 「루크」</div>' +
+      '<div><div class="p-nm">' + spec.name + '</div>' +
       '<div class="p-ds">' + (g.pet.owned
-        ? '공격력 +' + Math.round(petAtkBonus() * 100) + '% · 3초마다 추가 공격'
-        : '해금하면 공격력이 오르고 3초마다 스스로 적을 물어뜯습니다.') + '</div></div></div>';
+        ? '공격력 +' + Math.round(petAtkBonus() * 100) + '% · ' + (petInterval() / 1000).toFixed(1) +
+          '초마다 공격력의 ' + Math.round(petBiteMult() * 100) + '% 물기' +
+          (spec.crit ? ' · 치명 +' + spec.crit + '%' : '') +
+          (spec.drain ? ' · 흡혈 ' + Math.round(spec.drain * 100) + '%' : '')
+        : '해금하면 공격력이 오르고 스스로 적을 물어뜯습니다.') + '</div></div></div>';
     if (!g.pet.owned) {
       h += item('🐺', '루크 해금', '소환 계약서 · 공격력 +6%', '<button type="button" class="btn violet" data-pet="unlock"' + (g.gem < PET_UNLOCK_GEM ? ' disabled' : '') + '>💎 ' + PET_UNLOCK_GEM + '</button>');
     } else if (g.pet.lv >= 10) {
@@ -6896,7 +7694,25 @@
       var pc = petLevelCost();
       h += item('🐺', '루크 훈련 <em>Lv.' + g.pet.lv + ' → ' + (g.pet.lv + 1) + '</em>', '공격력 보너스 +6%', '<button type="button" class="btn gold" data-pet="level"' + (g.gold < pc ? ' disabled' : '') + '>💰 ' + fmt(pc) + '</button>');
     }
-    h += item('📊', '현재 효과', g.pet.owned ? '공격력 +' + Math.round(petAtkBonus() * 100) + '% · 추가 공격 ' + fmt(atkPower() * (0.3 + 0.05 * g.pet.lv)) : '해금 후 적용', '<button type="button" class="btn ghost" disabled>정보</button>');
+    /* v2.6 진화 */
+    if (g.pet.owned) {
+      if (!nx) {
+        h += item('🧬', '최종 진화 완료',
+          PET_EVO[PET_EVO.length - 1].name + ' · 더 이상 진화하지 않습니다',
+          '<button type="button" class="btn ghost" disabled>MAX</button>');
+      } else {
+        var canEvo = petEvoCan();
+        h += item('🧬', '진화 · <em>' + nx.label + '</em>',
+          'Lv.' + nx.needLv + ' 필요 · 공격력 ×' + nx.atk + ' · 물기 ×' + nx.bite +
+          ' · ' + (nx.ms / 1000).toFixed(1) + '초 · 치명 +' + nx.crit + '%p',
+          '<button type="button" class="btn violet" data-pet="evolve"' + (canEvo ? '' : ' disabled') + '>💰' +
+          fmt(nx.gold) + ' · 💎' + nx.gem + '</button>');
+      }
+    }
+    h += item('📊', '현재 효과', g.pet.owned
+      ? '공격력 +' + Math.round(petAtkBonus() * 100) + '% · 물기 ' + fmt(atkPower() * petBiteMult()) +
+        ' · ' + (petInterval() / 1000).toFixed(1) + '초'
+      : '해금 후 적용', '<button type="button" class="btn ghost" disabled>정보</button>');
     return h;
   }
 
@@ -7488,6 +8304,7 @@
   /* 지금 장비보다 강하면 장착, 아니면 분해(골드 환급) */
   function applyGear(slot, it) {
     var cur = itemOf(slot);
+    dexGear(it);                       // v2.6 장비 도감 자동 등록
     var res = { slot: slot, name: it.name, grade: it.grade, main: mainStatText(slot, it) };
     if (!cur || !cur.name || itemScore(slot, it) > itemScore(slot, cur)) {
       setItem(slot, it);
@@ -7670,7 +8487,10 @@
       '<div><span>⚔️ 장비 강화</span><b>' + gmGearStateText() + '</b></div>' +
       '<div><span>🔧 스킬 레벨</span><b>' + gmSkillStateText() + '</b></div>' +
       '<div><span>🔷 룬석</span><b>I ' + fmt(runeOf(1)) + ' · II ' + fmt(runeOf(2)) + ' · III ' + fmt(runeOf(3)) + '</b></div>' +
-      '<div><span>🔮 축복의 정수</span><b>' + fmt(g.essence || 0) + '개</b></div>';
+      '<div><span>🔮 축복의 정수</span><b>' + fmt(g.essence || 0) + '개</b></div>' +
+      '<div><span>🐺 동료 진화</span><b>' + petEvoSpec().label + ' · Lv.' + g.pet.lv + '</b></div>' +
+      '<div><span>📖 도감 수집률</span><b>' + dexRate().toFixed(1) + '% (' + dexCounts().total + '/' + dexCounts().max + ')</b></div>' +
+      '<div><span>🗼 무한의 탑</span><b>최고 ' + towerBest() + '층 · ' + (g.tower.clears || 0) + '회 클리어</b></div>';
   }
 
   /* GM 콘솔 — 장비 강화·스킬 레벨 요약 */
@@ -7726,7 +8546,18 @@
       '</div>' +
       '<div class="hint" style="margin-top:5px">장비 일괄: 무기·방어구·아티팩트를 골드·확률 없이 한 단계씩 올립니다. 스킬 최대: 세 스킬을 모두 Lv.' + SKILL_MAX + ' 로 올려 피해 배율·쿨타임 감소를 시연할 때 쓰세요.</div>';
 
-    h += '<div class="gm-sect">05 · 데이터 관리</div><div class="gm-grid">' +
+    h += '<div class="gm-sect">05 · 동료 루크 · 도감 · 무한의 탑</div><div class="gm-grid">' +
+      '<button type="button" class="gm-btn" data-gm="pet-lv1">🐺 루크 레벨 +1 <small>Lv.' + g.pet.lv + ' · ' + petEvoSpec().label + '</small></button>' +
+      '<button type="button" class="gm-btn gold" data-gm="pet-lvmax">🐺 루크 Lv.10 <small>최대 레벨</small></button>' +
+      '<button type="button" class="gm-btn" data-gm="pet-evo0">🧬 1단계 <small>그림자 늑대</small></button>' +
+      '<button type="button" class="gm-btn" data-gm="pet-evo1">🧬 2단계 <small>서리 늑대</small></button>' +
+      '<button type="button" class="gm-btn gold" data-gm="pet-evo2">🧬 3단계 <small>심연 늑대왕</small></button>' +
+      '<button type="button" class="gm-btn" data-gm="dex-all">📖 도감 전체 등록 <small>' + dexRate().toFixed(1) + '%</small></button>' +
+      '<button type="button" class="gm-btn" data-gm="tower-10">🗼 탑 +10층 <small>현재 ' + towerFloor() + '층</small></button>' +
+      '</div>' +
+      '<div class="hint" style="margin-top:5px">동료 진화: 레벨·진화 단계에 따라 루크의 공격력·물기 주기·치명·흡혈과 캔버스 외형이 함께 바뀝니다. 도감 전체 등록: 몬스터·보스·장비 57종을 한 번에 채워 영구 보너스를 확인할 때 쓰세요.</div>';
+
+    h += '<div class="gm-sect">06 · 데이터 관리</div><div class="gm-grid">' +
       '<button type="button" class="gm-btn danger" data-gm="reset-save">' + (gm.resetArmed ? '⚠️ 정말 초기화?' : '🗑 세이브 초기화') + '</button>' +
       '<button type="button" class="gm-btn danger" data-gm="exit-gm">' + (gm.passesArmed ? '⚠️ 한 번 더 누르기' : '↩️ 일반 유저 모드로') + '</button>' +
       '</div>' +
@@ -7978,6 +8809,52 @@
     return true;
   }
 
+  /* v2.6 GM — 동료 레벨/진화 · 도감 · 탑 테스트 */
+  function gmPetLv(mode) {
+    if (!g.pet.owned) { g.pet.owned = true; g.pet.lv = 1; g.pet.evo = 0; }
+    if (mode === 'max') g.pet.lv = 10;
+    else g.pet.lv = Math.min(10, g.pet.lv + 1);
+    if (g.pet.lv < petEvoSpec().needLv) g.pet.lv = petEvoSpec().needLv;
+    Battle.setPet(true);
+    Battle.setPetEvo(petEvo());
+    save(); renderHud(); renderPanel(); renderBattle();
+    gmSetMsg('루크 Lv.' + g.pet.lv + ' · ' + petEvoSpec().label);
+    if (gm.uiOpen) renderGm();
+  }
+
+  function gmPetEvo(n) {
+    if (!g.pet.owned) { g.pet.owned = true; g.pet.lv = 1; }
+    g.pet.evo = Math.max(0, Math.min(PET_EVO.length - 1, n));
+    if (g.pet.lv < petEvoSpec().needLv) g.pet.lv = petEvoSpec().needLv;
+    Battle.setPet(true);
+    Battle.setPetEvo(petEvo());
+    save(); renderHud(); renderPanel(); renderBattle();
+    banner('👑 GM · 동료 진화', petEvoSpec().name + ' · Lv.' + g.pet.lv);
+    gmSetMsg('루크 진화 · ' + petEvoSpec().name + ' (Lv.' + g.pet.lv + ')');
+    if (gm.uiOpen) renderGm();
+  }
+
+  function gmDexAll() {
+    var i;
+    for (i = 0; i < DEX_MOB.length; i++) dexAdd('mob', DEX_MOB[i].key);
+    for (i = 0; i < DEX_BOSS.length; i++) dexAdd('boss', DEX_BOSS[i].key);
+    for (i = 0; i < DEX_GEAR.length; i++) dexAdd('gear', DEX_GEAR[i].key);
+    save(); renderHud(); renderPanel(); renderDots();
+    banner('👑 GM · 도감', '수집률 ' + dexRate().toFixed(1) + '%');
+    gmSetMsg('도감 전체 등록 · 수집률 ' + dexRate().toFixed(1) + '%');
+    if (gm.uiOpen) renderGm();
+  }
+
+  function gmTowerJump(n) {
+    if (!g.tower || typeof g.tower !== 'object') g.tower = { floor: 1, best: 0, clears: 0 };
+    g.tower.floor = Math.max(1, Math.min(999, towerFloor() + n));
+    if (g.tower.floor > towerBest()) g.tower.best = g.tower.floor;
+    if (!towerOn) enterTower(); else { spawnTower(); renderGate(); }
+    save(); renderTower();
+    gmSetMsg('무한의 탑 ' + g.tower.floor + '층');
+    if (gm.uiOpen) renderGm();
+  }
+
   function gmResetSave() {
     if (!gm.resetArmed) {
       gm.resetArmed = true;
@@ -8052,6 +8929,13 @@
     if (act === 'enh-allmax') return gmEnhanceAll('max');
     if (act === 'skill-all1') return gmSkillAll('one');
     if (act === 'skill-allmax') return gmSkillAll('max');
+    if (act === 'pet-lv1') { gmPetLv('one'); return true; }
+    if (act === 'pet-lvmax') { gmPetLv('max'); return true; }
+    if (act === 'pet-evo0') { gmPetEvo(0); return true; }
+    if (act === 'pet-evo1') { gmPetEvo(1); return true; }
+    if (act === 'pet-evo2') { gmPetEvo(2); return true; }
+    if (act === 'dex-all') { gmDexAll(); return true; }
+    if (act === 'tower-10') { gmTowerJump(10); return true; }
     if (act === 'reset-save') { gmResetSave(); return true; }
     if (act === 'exit-gm') { gmExitToNormal(); return true; }
     return false;
@@ -8090,6 +8974,17 @@
   });
 
   document.getElementById('bossBtn').addEventListener('click', startBoss);
+
+  /* v2.6 궁극기 버튼 */
+  var ultBtnEl = document.getElementById('ultBtn');
+  if (ultBtnEl) ultBtnEl.addEventListener('click', function () { if (!anyModalOpen()) useUltimate(); });
+
+  /* v2.6 무한의 탑 입장/퇴장 */
+  var towerBtnEl = document.getElementById('towerBtn');
+  if (towerBtnEl) towerBtnEl.addEventListener('click', function () {
+    if (anyModalOpen()) return;
+    if (towerOn) exitTower(true); else enterTower();
+  });
   document.getElementById('buffBtn').addEventListener('click', activateBuff);
 
   /* v2.3 — 상단 첫 충전 특가 배지 · 첫 보스 기념 팝업 */
@@ -8242,7 +9137,9 @@
 
     var pet = closestAttr(e.target, 'data-pet');
     if (pet) {
-      if (pet.getAttribute('data-pet') === 'unlock') {
+      var pact = pet.getAttribute('data-pet');
+      if (pact === 'evolve') { evolvePet(); return; }
+      if (pact === 'unlock') {
         if (g.gem < PET_UNLOCK_GEM) return;
         g.gem -= PET_UNLOCK_GEM;
         g.pet.owned = true;
@@ -8406,7 +9303,12 @@
     wave = [];
     cdEnd = { smash: 0, drain: 0, bolt: 0 };
     floorKills = 0;
+    towerOn = false;
+    ult.g = 0;
+    cutIn(false);
+    Battle.setPetEvo(0);
     Battle.heroDown(false);
+    renderUlt(); renderTower();
     save(); renderHud(); renderGate(); renderPanel(); renderDots();
     spawnMob(false);
     log('저장 데이터를 초기화했습니다. E급 게이트부터 다시 시작합니다.');
@@ -8441,9 +9343,11 @@
       }
       if (g.autoSkill && g.auto && !dead && !anyModalOpen()) tryAutoSkill();
 
-      if (g.pet.owned && !dead && mob && !anyModalOpen() && now - lastPetAt >= 3000) {
+      if (g.pet.owned && !dead && mob && !anyModalOpen() && now - lastPetAt >= petInterval()) {
         lastPetAt = now;
-        dealDamage(0.3 + 0.05 * g.pet.lv, { pet: true, noCounter: true });
+        var biteDmg = dealDamage(petBiteMult(), { pet: true, noCounter: true });
+        var drainHp = Math.round(biteDmg * petDrain());     // 진화 흡혈 패시브
+        if (drainHp > 0) heroHp = Math.min(heroMaxHp(), heroHp + drainHp);
       }
       if (!dead && heroHp < heroMaxHp() && now - regenAcc >= 1000) {
         regenAcc = now;
@@ -8482,7 +9386,10 @@
   heroHp = heroMaxHp();
   rollDay();
   Battle.setPet(g.pet.owned);
+  Battle.setPetEvo(petEvo());
   Battle.init();
+  renderUlt();
+  renderTower();
   renderHud();
   renderGate();
   spawnMob(false);
@@ -8556,6 +9463,40 @@
       hasHunterPass: hasHunterPass,
       rollDay: rollDay,
       spawnMob: spawnMob,
+      /* v2.6 */
+      dexAdd: dexAdd,
+      dexHas: dexHas,
+      dexKill: dexKill,
+      dexGear: dexGear,
+      dexCounts: dexCounts,
+      dexBonus: dexBonus,
+      dexRate: dexRate,
+      critChance: critChance,
+      goldBonus: goldBonus,
+      elemMult: elemMult,
+      elemText: elemText,
+      ultGauge: ultGauge,
+      ultReady: ultReady,
+      addUlt: addUlt,
+      resetUlt: resetUlt,
+      useUltimate: useUltimate,
+      petEvo: petEvo,
+      petEvoSpec: petEvoSpec,
+      petEvoCan: petEvoCan,
+      evolvePet: evolvePet,
+      petBiteMult: petBiteMult,
+      petInterval: petInterval,
+      petCrit: petCrit,
+      towerFloor: towerFloor,
+      towerBest: towerBest,
+      towerReward: towerReward,
+      towerEnemy: towerEnemy,
+      enterTower: enterTower,
+      exitTower: exitTower,
+      spawnTower: spawnTower,
+      startBoss: startBoss,
+      towerState: function () { return towerOn; },
+      panelDex: panelDex,
       atkPower: atkPower,
       combatPower: combatPower,
       heroMaxHp: heroMaxHp,
@@ -8563,6 +9504,7 @@
         if (t === 'grow') return panelGrow();
         if (t === 'gacha') return panelGear();
         if (t === 'pet') return panelPet();
+        if (t === 'dex') return panelDex();
         if (t === 'ach') return panelAch();
         if (t === 'pass') return panelPass();
         return panelShop();
