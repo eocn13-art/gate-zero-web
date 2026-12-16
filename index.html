@@ -6935,11 +6935,12 @@
 
   function die() {
     if (dead) return;
+    var diedInTower = towerOn;                 // 탑에서 쓰러졌는지 먼저 기억
     dead = true;
     heroHp = 0;
     Battle.heroDown(true);
     document.getElementById('atkBtn').disabled = true;
-    if (towerOn) {
+    if (diedInTower) {
       log('💀 탑에서 쓰러졌습니다… ' + towerFloor() + '층에서 도전 종료 · 3초 뒤 일반 게이트로 복귀합니다.');
     } else {
       log('💀 쓰러졌습니다… 3초 뒤 게이트 밖에서 부활합니다.');
@@ -6952,10 +6953,14 @@
       heroHp = heroMaxHp();
       Battle.heroDown(false);
       document.getElementById('atkBtn').disabled = false;
-      if (towerOn) { towerOn = false; }
+      if (diedInTower) towerOn = false;
       spawnMob(false);
-      log(towerOn ? '✨ 부활 완료.' : '✨ 부활 완료. 다시 사냥을 시작합니다.');
-      if (towerBest() > 0) log('🗼 무한의 탑 최고 기록 <b>' + towerBest() + '층</b> · 다시 도전할 수 있습니다.');
+      log(diedInTower
+        ? '✨ 탑에서 복귀했습니다. 일반 게이트에서 다시 사냥합니다.'
+        : '✨ 부활 완료. 다시 사냥을 시작합니다.');
+      if (diedInTower && towerBest() > 0) {
+        log('🗼 무한의 탑 최고 기록 <b>' + towerBest() + '층</b> · 다시 도전할 수 있습니다.');
+      }
       renderGate(); renderTower(); renderUlt();
       save();
     }, 3000);
@@ -8722,6 +8727,7 @@
     g.stage = floor;
     if (floor > g.bestStage) g.bestStage = floor;
     isBoss = false;
+    towerOn = false;
     dead = false;
     floorKills = 0;
     heroHp = heroMaxHp();
