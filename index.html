@@ -446,6 +446,51 @@
   .promo-close{width:100%;margin-top:7px;border:0;background:transparent;color:var(--muted);
     font-size:10px;font-weight:700;padding:7px;cursor:pointer;text-decoration:underline}
 
+  /* ── 👑 GM(관리자) 모드 — 숨겨진 개발자 콘솔 ───────────────── */
+  .gm-fab{position:fixed;right:10px;top:calc(8px + env(safe-area-inset-top));z-index:55;
+    border:1px solid rgba(255,201,77,.6);border-radius:999px;padding:6px 10px;cursor:pointer;
+    background:linear-gradient(120deg,#2A1A05,#1A1206);color:var(--gold);
+    font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:900;letter-spacing:.06em;
+    box-shadow:0 0 18px rgba(255,201,77,.35)}
+  .gm-fab[hidden]{display:none}
+  .gm-card{max-width:430px;max-height:86vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    border-color:rgba(255,201,77,.45);
+    box-shadow:0 0 44px rgba(255,201,77,.16),0 20px 50px rgba(0,0,0,.6)}
+  .gm-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .gm-head .modal-kicker{color:var(--gold)}
+  .gm-head h2{margin-top:5px}
+  .gm-close{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;
+    padding:5px 9px;font-size:10px;font-weight:800;cursor:pointer;flex-shrink:0}
+  .gm-stat{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin:8px 0 2px}
+  .gm-stat div{display:flex;justify-content:space-between;gap:6px;background:#070C16;border:1px solid var(--line);
+    border-radius:8px;padding:6px 8px;font-size:9.5px;color:var(--muted)}
+  .gm-stat b{color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:10px;margin-left:auto;
+    text-align:right;word-break:keep-all}
+  .gm-sect{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:800;letter-spacing:.14em;
+    color:var(--gold);margin:11px 0 2px}
+  .gm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+  .gm-grid.three{grid-template-columns:repeat(3,1fr)}
+  .gm-btn{border:1px solid rgba(255,201,77,.35);border-radius:9px;padding:9px 6px;cursor:pointer;
+    background:linear-gradient(180deg,#1A1608,#0E0B05);color:var(--ink);font-size:10.5px;font-weight:800;
+    font-family:'Pretendard',sans-serif;text-align:center;line-height:1.3}
+  .gm-btn:active{transform:scale(.97)}
+  .gm-btn small{display:block;font-size:8px;color:var(--muted);font-weight:700;margin-top:2px}
+  .gm-btn.on{border-color:var(--xp);background:rgba(53,227,165,.12);color:var(--xp)}
+  .gm-btn.on small{color:var(--xp)}
+  .gm-btn.gold{border-color:rgba(255,201,77,.7);background:linear-gradient(120deg,#FFD36E,#FF9A3C);color:#2A1400}
+  .gm-btn.danger{border-color:rgba(255,107,107,.6);background:rgba(255,107,107,.14);color:#FFB3B3}
+  .gm-btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+  .gm-row{display:flex;gap:6px;align-items:center;margin-top:6px}
+  .gm-row .input{flex:1;font-family:'JetBrains Mono',monospace}
+  .gm-msg{margin-top:9px;min-height:16px;font-size:9.5px;color:var(--gold);font-family:'JetBrains Mono',monospace;
+    line-height:1.45;word-break:keep-all}
+  .gm-pin{font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.4em;text-align:center;
+    color:var(--gold);background:#070C16;border:1px solid var(--line);border-radius:9px;
+    padding:6px 8px;margin:2px 0 6px}
+  .gm-err{color:var(--danger);font-size:10px;font-weight:800;min-height:14px;text-align:center;margin:4px 0}
+  .gm-card.gm-shake{animation:gmShake .28s}
+  @keyframes gmShake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
   @media (min-width:430px){
     .brand-main{font-size:23px}
     .t-btn{font-size:10.5px}
@@ -612,6 +657,39 @@
 
 <div class="banner" id="banner" hidden><b id="bannerTitle"></b><span id="bannerSub"></span></div>
 
+<!-- 👑 GM(관리자) 모드 — 숨겨진 개발자 콘솔 (일반 유저에게는 보이지 않음) -->
+<button type="button" class="gm-fab" id="gmFab" hidden aria-label="GM 관리자 콘솔 열기">👑 GM</button>
+
+<div class="modal" id="gmAuthModal" hidden>
+  <div class="modal-card gm-card" id="gmAuthCard" style="text-align:center">
+    <div class="modal-kicker" style="color:var(--gold)">ADMIN VERIFY</div>
+    <h2 style="text-align:center">👑 GM 인증</h2>
+    <p class="modal-sub">관리자 비밀번호 4자리를 입력해 주세요.</p>
+    <div class="gm-pin" id="gmPinDots">····</div>
+    <input class="input" id="gmPinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="비밀번호" style="text-align:center;font-size:18px;letter-spacing:.3em;font-family:'JetBrains Mono',monospace">
+    <div class="gm-err" id="gmPinErr"></div>
+    <div class="gm-row">
+      <button type="button" class="gm-btn ghost" id="gmAuthCancel" style="flex:1">취소</button>
+      <button type="button" class="gm-btn gold" id="gmAuthOk" style="flex:2">인증</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="gmConsoleModal" hidden>
+  <div class="modal-card gm-card" id="gmConsoleCard">
+    <div class="gm-head">
+      <div>
+        <div class="modal-kicker">GATE ZERO · ADMIN</div>
+        <h2>👑 GM 관리자 콘솔</h2>
+      </div>
+      <button type="button" class="gm-close" id="gmClose">닫기</button>
+    </div>
+    <div class="gm-stat" id="gmStat"></div>
+    <div id="gmBody"></div>
+    <div class="gm-msg" id="gmMsg">GM 세션 준비됨</div>
+  </div>
+</div>
+
 <!-- v2.3 첫 보스 돌파 기념 1회성 특가 팝업 -->
 <div class="modal" id="promoModal" hidden>
   <div class="modal-card promo-card">
@@ -690,6 +768,14 @@
   var BLESS_RATE = 0.15;                 // 축복 부적 성공률 보너스
   var BLESS_FROM = 7;                    // +7강 이상에서 사용 가능
   var PROMO_STAGE = [5, 10];             // 첫 보스 돌파 특가 팝업을 띄우는 층
+
+  /* ── 👑 GM(관리자) 모드 — 사장님 전용 숨겨진 콘솔 ─────────── */
+  var GM_PIN = '1208';                   // 관리자 비밀번호 (사장님 생일 12월 8일)
+  var GM_TAPS = 5;                       // GATE ZERO 로고 연속 탭 횟수
+  var GM_TAP_MS = 1500;                  // 연속 탭으로 인정하는 최대 간격(ms)
+  var GM_INVINCIBLE_MS = 60 * 1000;      // 무적 1분
+  var GM_ATK_MULT = 10;                  // 공격력 10배
+  var GM_GRANT = { gem: 10000, gold: 1000000, ticket: 100, charm: 100 };
 
   /* ══════════════════════════════════════════════════════════
      2. 게이트(챕터)와 몬스터 데이터
@@ -843,10 +929,14 @@
     pity: 0,               // 소환 천장 카운터 (0 → 29 쌓이면 30회째 전설 확정)
     bless: false,          // 강화 축복 부적 사용 여부
     weekly: { until: 0, days: 0, lastDay: '' },   // 7일 주간 다이아 패스
-    promo: {}              // 1회성 특가 팝업 노출 기록 (층 번호 키)
+    promo: {},             // 1회성 특가 팝업 노출 기록 (층 번호 키)
+    /* ── GM(관리자) 지급 재화 — 일반 저장에는 항상 0으로 병합된다 ── */
+    ticket: 0,             // 소환권 (장비 소환 1회=1장 · 10연차=10장)
+    charm: 0               // 강화 축복 부적 수량 (+7강 이상 강화에서 💎30 대신 1개)
   };
   var NUM_FIELDS = ['lv','xp','gold','gem','stage','bestStage','atkLv','hpLv','critLv','luckLv',
-                    'kills','bossKills','gachaCount','lastSeen','adUsedToday','buffUntil'];
+                    'kills','bossKills','gachaCount','lastSeen','adUsedToday','buffUntil',
+                    'ticket','charm'];
 
   function mergeObj(base, over) {
     if (over && typeof over === 'object') {
@@ -1045,7 +1135,9 @@
   function atkPower() {
     var base = 8 + g.atkLv * 4 + g.lv * 2 + gearAtk();
     if (buffOn()) base *= 2;
-    return Math.round(base * (1 + petAtkBonus()));
+    var out = Math.round(base * (1 + petAtkBonus()));
+    if (gm.atk10) out *= GM_ATK_MULT;   // 👑 GM 전용: 공격력 10배 (세션 한정)
+    return out;
   }
   function critChance() { return Math.min(70, Math.round((8 + g.critLv * 3 + gearCrit()) * 10) / 10); }
   function goldBonus() { return (1 + g.luckLv * 0.06 + gearGold() / 100) * (buffOn() ? 2 : 1); }
@@ -5507,6 +5599,7 @@
     if (list.length > 2 && Math.random() < 0.55) {
       atk += list[1 + Math.floor(Math.random() * (list.length - 1))].atk * 0.55;
     }
+    if (gmInvincible()) { pop('heroBox', '무적', 'heal'); return; }   // 👑 GM 무적
     var dmg = Math.max(1, Math.round(atk - gearDef()));   // 방어구가 피해를 줄인다
     heroHp = Math.max(0, heroHp - dmg);
     pop('heroBox', '-' + fmt(dmg), '');
@@ -5904,7 +5997,7 @@
   /* 장비 3슬롯 · 강화 · 소환 · 천장 */
   function panelGear() {
     var h = '<div class="panel-head"><span class="panel-title">장비</span>' +
-      '<span class="panel-sub">누적 소환 ' + fmt(g.gachaCount) + '회</span></div>';
+      '<span class="panel-sub">누적 소환 ' + fmt(g.gachaCount) + '회 · 🎴 ' + fmt(g.ticket || 0) + '</span></div>';
 
     h += '<div class="sect">장착 장비 · 강화 +0~+' + ENH_MAX + '</div>';
     for (var i = 0; i < SLOTS.length; i++) {
@@ -5931,16 +6024,17 @@
     for (i = 0; i < SLOTS.length; i++) if (plusOf(SLOTS[i].id) >= BLESS_FROM && plusOf(SLOTS[i].id) < ENH_MAX) highPlus++;
     h += '<button type="button" class="bless-btn' + (blessOn() ? ' on' : '') + '" data-bless="toggle">' +
       '<span class="bx">✓</span><span>강화 축복 부적 <em style="font-style:normal;color:var(--muted)">+' + BLESS_FROM + '강 이상</em></span>' +
-      '<span class="bp">💎' + BLESS_GEM + ' · +' + Math.round(BLESS_RATE * 100) + '%</span></button>';
+      '<span class="bp">' + ((g.charm || 0) > 0 ? '🧿 ' + fmt(g.charm) + '개 보유' : '💎' + BLESS_GEM + ' · +' + Math.round(BLESS_RATE * 100) + '%') + '</span></button>';
     if (blessOn() && highPlus === 0) {
       h += '<div class="hint">지금은 +' + BLESS_FROM + '강 이상 장비가 없어 부적이 쓰이지 않습니다. (다이아는 강화를 시도할 때만 차감)</div>';
     }
 
-    h += '<div class="sect">장비 소환</div>';
-    h += item('🎴', '장비 소환 <em>1회</em>', '무기 · 방어구 · 아티팩트 중 1개',
-      '<button type="button" class="btn" data-gacha="1"' + (g.gem < 15 ? ' disabled' : '') + '>💎 15</button>');
-    h += item('✨', '10연차 소환', '희귀 이상 1개 확정 · 천장 10회 적립',
-      '<button type="button" class="btn violet" data-gacha="10"' + (g.gem < 130 ? ' disabled' : '') + '>💎 130</button>');
+    h += '<div class="sect">장비 소환' + ((g.ticket || 0) > 0 ? ' · 🎴 소환권 ' + fmt(g.ticket) + '장 보유' : '') + '</div>';
+    var tk = g.ticket || 0;
+    h += item('🎴', '장비 소환 <em>1회</em>', '무기 · 방어구 · 아티팩트 중 1개' + (tk >= 1 ? ' · 소환권 사용' : ''),
+      '<button type="button" class="btn" data-gacha="1"' + ((tk >= 1 || g.gem >= 15) ? '' : ' disabled') + '>' + (tk >= 1 ? '🎴 1' : '💎 15') + '</button>');
+    h += item('✨', '10연차 소환', '희귀 이상 1개 확정 · 천장 10회 적립' + (tk >= 10 ? ' · 소환권 10장 사용' : ''),
+      '<button type="button" class="btn violet" data-gacha="10"' + ((tk >= 10 || g.gem >= 130) ? '' : ' disabled') + '>' + (tk >= 10 ? '🎴 10' : '💎 130') + '</button>');
     h += item('💰', '골드 소환', '고급 등급 확정 1개 (천장 미적립)',
       '<button type="button" class="btn gold" data-gacha="gold"' + (g.gold < 120 ? ' disabled' : '') + '>💰 120</button>');
 
@@ -6484,13 +6578,15 @@
     var cost = enhCost(slot);
     if (g.gold < cost) { log('골드가 부족합니다. (필요 💰' + fmt(cost) + ')'); return false; }
     var blessWant = blessOn() && p >= BLESS_FROM;
-    var blessUse = blessWant && g.gem >= BLESS_GEM;
+    var useCharm = blessWant && (g.charm || 0) > 0;            // 🧿 부적 보유 시 1개 소모
+    var blessUse = blessWant && (useCharm || g.gem >= BLESS_GEM);
     var rate = enhRate(slot) + (blessUse ? BLESS_RATE : 0);
     if (rate > 0.99) rate = 0.99;
-    var tag = blessUse ? ' · 축복 부적 💎' + BLESS_GEM + ' (성공률 +' + Math.round(BLESS_RATE * 100) + '%)'
+    var tag = blessUse ? (useCharm ? ' · 축복 부적 🧿1 (성공률 +' + Math.round(BLESS_RATE * 100) + '%)'
+      : ' · 축복 부적 💎' + BLESS_GEM + ' (성공률 +' + Math.round(BLESS_RATE * 100) + '%)')
       : (blessWant ? ' · 💎 부족으로 부적 없이 진행' : '');
     g.gold -= cost;
-    if (blessUse) g.gem -= BLESS_GEM;
+    if (blessUse) { if (useCharm) g.charm -= 1; else g.gem -= BLESS_GEM; }
     if (Math.random() < rate) {
       it.plus = p + 1;
       log('✨ <b>강화 성공</b> · ' + slotLabel(slot) + ' 「' + it.name + '」 +' + (p + 1) + ' · ' + mainStatText(slot, it) + tag);
@@ -6613,14 +6709,16 @@
   function doGacha(mode) {
     var i, rr;
     if (mode === '1') {
-      if (g.gem < 15) return;
-      g.gem -= 15;
+      if ((g.ticket || 0) >= 1) g.ticket -= 1;          // 🎴 소환권 우선 사용
+      else if (g.gem >= 15) g.gem -= 15;
+      else return;
       lastRolls = [gachaPull()];
       g.gachaCount += 1;
       bumpDaily('gacha', 1);
     } else if (mode === '10') {
-      if (g.gem < 130) return;
-      g.gem -= 130;
+      if ((g.ticket || 0) >= 10) g.ticket -= 10;        // 🎴 소환권 10장 우선 사용
+      else if (g.gem >= 130) g.gem -= 130;
+      else return;
       lastRolls = [];
       var hasRare = false;
       for (i = 0; i < 10; i++) {
@@ -6719,9 +6817,361 @@
   }
 
   /* ══════════════════════════════════════════════════════════
+     11-B. 👑 GM(관리자) 모드 — 사장님만 쓰는 숨겨진 콘솔
+       · 진입: 상단 GATE ZERO 로고를 5번 연속 빠르게 탭 → 비밀번호 1208
+       · 일반 유저 화면에는 어떤 힌트도 보이지 않는다
+       · 무적·공격력 10배 효과는 저장되지 않고 이 세션에서만 산다
+     ══════════════════════════════════════════════════════════ */
+  var gm = { authed: false, uiOpen: false, authOpen: false, atk10: false, invincibleUntil: 0,
+             taps: 0, lastTapAt: 0, resetArmed: false, passesArmed: false,
+             msg: 'GM 세션 준비됨 · 조작 결과가 여기에 표시됩니다.' };
+  var gmInvWas = false;
+
+  function gmInvincible() { return Date.now() < (gm.invincibleUntil || 0); }
+  function gmInvLeft() { return Math.max(0, Math.ceil(((gm.invincibleUntil || 0) - Date.now()) / 1000)); }
+
+  function gmSetMsg(t) {
+    gm.msg = t;
+    var el = document.getElementById('gmMsg');
+    if (el) el.textContent = t;
+  }
+
+  function gmSyncFab() {
+    var fab = document.getElementById('gmFab');
+    if (fab) fab.hidden = !gm.authed;
+  }
+
+  function gmStatHtml() {
+    var won = [];
+    if (hasAdFree()) won.push('광고제거');
+    if (hasHunterPass()) won.push('시즌패스');
+    if (weeklyOn()) won.push('주간패스');
+    if (hasFirstPack()) won.push('첫충전팩');
+    return '' +
+      '<div><span>💎 다이아</span><b>' + fmt(g.gem) + '</b></div>' +
+      '<div><span>💰 골드</span><b>' + fmt(g.gold) + '</b></div>' +
+      '<div><span>🎴 소환권</span><b>' + fmt(g.ticket || 0) + '</b></div>' +
+      '<div><span>🧿 축복 부적</span><b>' + fmt(g.charm || 0) + '</b></div>' +
+      '<div><span>🏯 현재 층</span><b>' + g.stage + '층 · ' + gateOf(g.stage).rank + '</b></div>' +
+      '<div><span>👑 유료 패스</span><b>' + (won.length ? won.join(' · ') : '없음') + '</b></div>';
+  }
+
+  function gmBodyHtml() {
+    var invLeft = gmInvLeft();
+    var h = '';
+
+    h += '<div class="gm-sect">01 · 재화 지급</div><div class="gm-grid">' +
+      '<button type="button" class="gm-btn gold" data-gm="grant-gem">💎 +10,000 다이아</button>' +
+      '<button type="button" class="gm-btn gold" data-gm="grant-gold">💰 +1,000,000 골드</button>' +
+      '<button type="button" class="gm-btn" data-gm="grant-ticket">🎴 +100 소환권</button>' +
+      '<button type="button" class="gm-btn" data-gm="grant-charm">🧿 +100 축복 부적</button>' +
+      '</div>';
+
+    h += '<div class="gm-sect">02 · 유료 패스 즉시 해금</div><div class="gm-grid">' +
+      '<button type="button" class="gm-btn' + (hasAdFree() ? ' on' : '') + '" data-gm="pass-adfree">광고 제거 패스 <small>' + (hasAdFree() ? 'ON ✓' : 'OFF') + '</small></button>' +
+      '<button type="button" class="gm-btn' + (hasHunterPass() ? ' on' : '') + '" data-gm="pass-hunter">헌터 시즌 패스 <small>' + (hasHunterPass() ? 'ON ✓' : 'OFF') + '</small></button>' +
+      '<button type="button" class="gm-btn' + (weeklyOn() ? ' on' : '') + '" data-gm="pass-weekly">주간 다이아 패스 <small>' + (weeklyOn() ? 'ON ✓ ' + weeklyLeftDays() + '일 남음' : 'OFF') + '</small></button>' +
+      '<button type="button" class="gm-btn' + (hasFirstPack() ? ' on' : '') + '" data-gm="pass-first">첫 충전 팩 <small>' + (hasFirstPack() ? 'ON ✓' : 'OFF') + '</small></button>' +
+      '</div>';
+
+    h += '<div class="gm-sect">03 · 전투 / 스테이지 제어</div><div class="gm-grid three">' +
+      '<button type="button" class="gm-btn" data-gm="floor-10">+10층</button>' +
+      '<button type="button" class="gm-btn" data-gm="floor-50">+50층</button>' +
+      '<button type="button" class="gm-btn" data-gm="boss-now">보스 즉시 소환</button></div>' +
+      '<div class="gm-row"><input class="input" id="gmFloorInput" type="number" inputmode="numeric" min="1" max="9999" placeholder="이동할 층 (예: 25)">' +
+      '<button type="button" class="gm-btn gold" data-gm="floor-go" style="flex:0 0 auto;padding:9px 12px">특정 층 이동</button></div>' +
+      '<div class="gm-grid" style="margin-top:6px">' +
+      '<button type="button" class="gm-btn' + (invLeft > 0 ? ' on' : '') + '" data-gm="invincible">🛡 무적 1분 토글 <small>' + (invLeft > 0 ? '발동 중 · <span id="gmInvLeft">' + invLeft + '</span>초 남음' : 'OFF') + '</small></button>' +
+      '<button type="button" class="gm-btn' + (gm.atk10 ? ' on' : '') + '" data-gm="atk10">⚔️ 공격력 10배 토글 <small>' + (gm.atk10 ? 'ON ✓ · 공격력 ' + fmt(atkPower()) : 'OFF') + '</small></button>' +
+      '</div>';
+
+    h += '<div class="gm-sect">04 · 데이터 관리</div><div class="gm-grid">' +
+      '<button type="button" class="gm-btn danger" data-gm="reset-save">' + (gm.resetArmed ? '⚠️ 정말 초기화?' : '🗑 세이브 초기화') + '</button>' +
+      '<button type="button" class="gm-btn danger" data-gm="exit-gm">' + (gm.passesArmed ? '⚠️ 한 번 더 누르기' : '↩️ 일반 유저 모드로') + '</button>' +
+      '</div>' +
+      '<div class="hint" style="margin-top:5px">세이브 초기화: 저장 데이터를 지우고 1층부터 새로 시작 · ' +
+      '일반 유저 모드로: 광고 제거·헌터 시즌·주간 다이아·첫 충전 팩 테스트 상태를 모두 OFF 하고 GM 콘솔을 닫습니다.</div>';
+
+    return h;
+  }
+
+  function renderGm() {
+    var stat = document.getElementById('gmStat');
+    if (stat) stat.innerHTML = gmStatHtml();
+    var body = document.getElementById('gmBody');
+    if (body) body.innerHTML = gmBodyHtml();
+    var msg = document.getElementById('gmMsg');
+    if (msg) msg.textContent = gm.msg;
+  }
+
+  /* 무적 남은 시간 갱신 · 만료되면 버튼을 OFF 로 되돌린다 */
+  function gmTick() {
+    if (!gm.authed) return;
+    var left = gmInvLeft();
+    if (left > 0) {
+      var el = document.getElementById('gmInvLeft');
+      if (el) el.textContent = left;
+      gmInvWas = true;
+    } else if (gmInvWas) {
+      gmInvWas = false;
+      if (gm.uiOpen) renderGm();
+    }
+  }
+
+  function gmPinErr(t) {
+    var el = document.getElementById('gmPinErr');
+    if (el) el.textContent = t || '';
+  }
+  function gmPinDots() {
+    var inp = document.getElementById('gmPinInput');
+    var el = document.getElementById('gmPinDots');
+    if (!el) return;
+    var n = inp && inp.value ? String(inp.value).length : 0;
+    if (n > 4) n = 4;
+    var t = '';
+    for (var i = 0; i < 4; i++) t += (i < n ? '●' : '·');
+    el.textContent = t;
+  }
+
+  /* 로고 5연속 탭 → GM 인증 팝업 */
+  function gmTap() {
+    var now = Date.now();
+    if (now - gm.lastTapAt > GM_TAP_MS) gm.taps = 0;
+    gm.lastTapAt = now;
+    gm.taps += 1;
+    if (gm.taps >= GM_TAPS) {
+      gm.taps = 0;
+      gmOpenAuth();
+    }
+  }
+
+  function gmOpenAuth() {
+    if (gm.authed) { gmOpenConsole(); return; }
+    gm.authOpen = true;
+    var m = document.getElementById('gmAuthModal');
+    if (m) m.hidden = false;
+    var inp = document.getElementById('gmPinInput');
+    if (inp) { inp.value = ''; try { inp.focus(); } catch (e) {} }
+    gmPinErr('');
+    gmPinDots();
+  }
+
+  function gmCloseAuth() {
+    gm.authOpen = false;
+    var m = document.getElementById('gmAuthModal');
+    if (m) m.hidden = true;
+    var inp = document.getElementById('gmPinInput');
+    if (inp) inp.value = '';
+    gmPinErr('');
+    gmPinDots();
+  }
+
+  function gmSubmitPin() {
+    var inp = document.getElementById('gmPinInput');
+    var raw = inp && inp.value ? String(inp.value) : '';
+    var v = raw.replace(/[^0-9]/g, '');
+    if (v === GM_PIN) {
+      gm.authed = true;
+      gmCloseAuth();
+      gmOpenConsole();
+      return true;
+    }
+    gmPinErr('비밀번호가 맞지 않습니다.');
+    var card = document.getElementById('gmAuthCard');
+    if (card && card.classList) {
+      card.classList.remove('gm-shake');
+      if (card.offsetWidth !== undefined) card.offsetWidth;
+      card.classList.add('gm-shake');
+    }
+    if (inp) inp.value = '';
+    gmPinDots();
+    return false;
+  }
+
+  function gmOpenConsole() {
+    if (!gm.authed) return;
+    gm.uiOpen = true;
+    gm.resetArmed = false;
+    gm.passesArmed = false;
+    var m = document.getElementById('gmConsoleModal');
+    if (m) m.hidden = false;
+    gmSyncFab();
+    renderGm();
+  }
+
+  function gmCloseConsole() {
+    gm.uiOpen = false;
+    gm.resetArmed = false;
+    gm.passesArmed = false;
+    var m = document.getElementById('gmConsoleModal');
+    if (m) m.hidden = true;
+    gmSyncFab();
+  }
+
+  function gmGrant(kind) {
+    var label = '';
+    if (kind === 'gem') { g.gem += GM_GRANT.gem; label = '💎 다이아 +' + fmt(GM_GRANT.gem); }
+    else if (kind === 'gold') { g.gold += GM_GRANT.gold; label = '💰 골드 +' + fmt(GM_GRANT.gold); }
+    else if (kind === 'ticket') { g.ticket = (g.ticket || 0) + GM_GRANT.ticket; label = '🎴 소환권 +' + GM_GRANT.ticket; }
+    else if (kind === 'charm') { g.charm = (g.charm || 0) + GM_GRANT.charm; label = '🧿 축복 부적 +' + GM_GRANT.charm; }
+    else return;
+    save(); renderHud(); renderPanel(); renderDots();
+    banner('👑 GM 지급', label);
+    gmSetMsg('지급 완료 · ' + label);
+    renderGm();
+  }
+
+  function gmUnlockPass(which) {
+    var now = Date.now(), label = '';
+    if (which === 'adfree') { g.purchases.ad_free_pass = true; label = '광고 제거 패스 ON'; }
+    else if (which === 'hunter') { g.purchases.hunter_pass = true; label = '헌터 시즌 패스 ON'; }
+    else if (which === 'weekly') {
+      g.purchases.weekly_pass = true;
+      g.weekly.until = now + WEEKLY_MS;
+      g.weekly.days = 0;
+      g.weekly.lastDay = '';
+      label = '주간 다이아 패스 ON (7일)';
+    } else if (which === 'first') { g.purchases.first_pack = true; label = '첫 충전 팩 ON'; }
+    else return;
+    save(); renderHud(); renderPanel(); renderDots(); renderBuff();
+    banner('👑 GM 패스 해금', label);
+    gmSetMsg('해금 완료 · ' + label);
+    renderGm();
+  }
+
+  function gmGotoStage(target, why) {
+    var floor = Math.floor(Number(target));
+    if (!isFinite(floor) || floor < 1) { gmSetMsg('1 이상의 층을 입력해 주세요. (예: 25)'); return false; }
+    floor = Math.min(9999, floor);
+    g.stage = floor;
+    if (floor > g.bestStage) g.bestStage = floor;
+    isBoss = false;
+    dead = false;
+    floorKills = 0;
+    heroHp = heroMaxHp();
+    cdEnd = { smash: 0, drain: 0, bolt: 0 };
+    wave = [];
+    Battle.heroDown(false);
+    save();
+    spawnMob(false);
+    renderHud(); renderGate(); renderPanel(); renderDots();
+    banner('👑 GM · 층 이동', floor + '층 · ' + gateOf(floor).rank + ' ' + gateOf(floor).name);
+    log('👑 <b>GM</b> · ' + floor + '층으로 이동했습니다. (' + gateOf(floor).rank + ' ' + gateOf(floor).name + ')');
+    gmSetMsg((why || '이동 완료') + ' · 현재 ' + floor + '층');
+    if (gm.uiOpen) renderGm();
+    return true;
+  }
+
+  function gmSummonBoss() {
+    if (dead) { dead = false; Battle.heroDown(false); }
+    heroHp = heroMaxHp();
+    floorKills = 0;
+    spawnMob(true);
+    renderGate(); renderBattle();
+    save();
+    banner('👑 GM · 보스 소환', g.stage + '층 · ' + gateOf(g.stage).boss.name);
+    log('👑 <b>GM</b> · ' + g.stage + '층 보스 「' + gateOf(g.stage).boss.name + '」 즉시 소환!');
+    gmSetMsg('보스 즉시 소환 · ' + g.stage + '층 ' + gateOf(g.stage).boss.name);
+    if (gm.uiOpen) renderGm();
+  }
+
+  function gmToggleInvincible() {
+    if (gmInvincible()) {
+      gm.invincibleUntil = 0;
+      gmSetMsg('무적 해제');
+    } else {
+      gm.invincibleUntil = Date.now() + GM_INVINCIBLE_MS;
+      gmSetMsg('무적 발동 · 60초 동안 피해를 받지 않습니다.');
+    }
+    gmInvWas = gmInvincible();
+    if (gm.uiOpen) renderGm();
+  }
+
+  function gmToggleAtk10() {
+    gm.atk10 = !gm.atk10;
+    heroHp = Math.min(heroHp, heroMaxHp());
+    renderHud(); renderBattle();
+    save();
+    gmSetMsg(gm.atk10 ? '공격력 10배 ON · 공격력 ' + fmt(atkPower()) : '공격력 10배 OFF');
+    if (gm.uiOpen) renderGm();
+  }
+
+  function gmResetSave() {
+    if (!gm.resetArmed) {
+      gm.resetArmed = true;
+      gm.passesArmed = false;
+      gmSetMsg('세이브 초기화: 한 번 더 누르면 저장 데이터가 삭제되고 1층부터 다시 시작합니다.');
+      renderGm();
+      return;
+    }
+    gm.resetArmed = false;
+    resetGame();
+    gmSetMsg('세이브 초기화 완료 · 1층부터 새로 시작합니다.');
+    renderGm();
+  }
+
+  function gmExitToNormal() {
+    if (!gm.passesArmed) {
+      gm.passesArmed = true;
+      gm.resetArmed = false;
+      gmSetMsg('일반 유저 모드로: 한 번 더 누르면 유료 패스 테스트(광고 제거·시즌·주간·첫 충전)를 모두 초기화하고 GM 콘솔을 닫습니다.');
+      renderGm();
+      return;
+    }
+    gm.passesArmed = false;
+    if (g.purchases) {
+      delete g.purchases.ad_free_pass;
+      delete g.purchases.hunter_pass;
+      delete g.purchases.weekly_pass;
+      delete g.purchases.first_pack;
+    }
+    g.weekly = { until: 0, days: 0, lastDay: '' };
+    gm.atk10 = false;
+    gm.invincibleUntil = 0;
+    gmInvWas = false;
+    gm.authed = false;
+    gm.uiOpen = false;
+    gm.authOpen = false;
+    var m = document.getElementById('gmConsoleModal'); if (m) m.hidden = true;
+    var a = document.getElementById('gmAuthModal'); if (a) a.hidden = true;
+    gmSyncFab();
+    heroHp = Math.min(heroHp, heroMaxHp());
+    save(); renderHud(); renderGate(); renderPanel(); renderDots(); renderBuff(); renderBattle();
+    banner('↩️ 일반 유저 모드', '유료 패스 테스트 초기화 완료');
+    log('↩️ <b>일반 유저 모드</b>로 돌아갔습니다. 유료 패스 테스트 상태를 초기화했습니다.');
+  }
+
+  function gmAction(act) {
+    if (!gm.authed) return false;
+    if (act === 'grant-gem') { gmGrant('gem'); return true; }
+    if (act === 'grant-gold') { gmGrant('gold'); return true; }
+    if (act === 'grant-ticket') { gmGrant('ticket'); return true; }
+    if (act === 'grant-charm') { gmGrant('charm'); return true; }
+    if (act === 'pass-adfree') { gmUnlockPass('adfree'); return true; }
+    if (act === 'pass-hunter') { gmUnlockPass('hunter'); return true; }
+    if (act === 'pass-weekly') { gmUnlockPass('weekly'); return true; }
+    if (act === 'pass-first') { gmUnlockPass('first'); return true; }
+    if (act === 'floor-10') return gmGotoStage(g.stage + 10, '+10층');
+    if (act === 'floor-50') return gmGotoStage(g.stage + 50, '+50층');
+    if (act === 'floor-go') {
+      var inp = document.getElementById('gmFloorInput');
+      var v = inp ? inp.value : '';
+      if (!gmGotoStage(v, '특정 층 이동')) renderGm();
+      return true;
+    }
+    if (act === 'boss-now') { gmSummonBoss(); return true; }
+    if (act === 'invincible') { gmToggleInvincible(); return true; }
+    if (act === 'atk10') { gmToggleAtk10(); return true; }
+    if (act === 'reset-save') { gmResetSave(); return true; }
+    if (act === 'exit-gm') { gmExitToNormal(); return true; }
+    return false;
+  }
+
+  /* ══════════════════════════════════════════════════════════
      12. 이벤트
      ══════════════════════════════════════════════════════════ */
   function anyModalOpen() {
+    if (gm.authOpen || gm.uiOpen) return true;
     return !document.getElementById('offModal').hidden || !document.getElementById('adOverlay').hidden ||
       !document.getElementById('promoModal').hidden;
   }
@@ -6767,6 +7217,41 @@
   });
   document.getElementById('promoClose').addEventListener('click', hidePromo);
   document.getElementById('promoX').addEventListener('click', hidePromo);
+
+  /* 👑 GM(관리자) 모드 — 로고 5연속 탭 · 비밀번호 · 콘솔 조작 배선 (숨김) */
+  (function () {
+    var ids = ['gmFab', 'gmAuthModal', 'gmConsoleModal'];
+    for (var gi = 0; gi < ids.length; gi++) {
+      var el = document.getElementById(ids[gi]);
+      if (el) el.hidden = true;
+    }
+  })();
+  (function () {
+    var brand = document.querySelector('.brand');
+    if (brand) brand.addEventListener('click', gmTap);
+  })();
+  (function () {
+    var ok = document.getElementById('gmAuthOk');
+    if (ok) ok.addEventListener('click', gmSubmitPin);
+    var cancel = document.getElementById('gmAuthCancel');
+    if (cancel) cancel.addEventListener('click', gmCloseAuth);
+    var pin = document.getElementById('gmPinInput');
+    if (pin) {
+      pin.addEventListener('input', gmPinDots);
+      pin.addEventListener('keydown', function (e) {
+        if (e && (e.key === 'Enter' || e.keyCode === 13)) gmSubmitPin();
+      });
+    }
+    var close = document.getElementById('gmClose');
+    if (close) close.addEventListener('click', gmCloseConsole);
+    var fab = document.getElementById('gmFab');
+    if (fab) fab.addEventListener('click', gmOpenConsole);
+    var body = document.getElementById('gmBody');
+    if (body) body.addEventListener('click', function (e) {
+      var b = closestAttr(e.target, 'data-gm');
+      if (b) gmAction(b.getAttribute('data-gm'));
+    });
+  })();
 
   document.getElementById('tabs').addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('button[data-t]') : null;
@@ -7049,6 +7534,7 @@
       }
       renderSkills(now);
       renderBuff();
+      gmTick();
     }
   }, 100);
 
@@ -7146,6 +7632,28 @@
         if (t === 'pass') return panelPass();
         return panelShop();
       }
+    },
+    /* 👑 GM 모드 검증용 핸들 (화면 없이도 진입·기능 확인) */
+    gm: {
+      state: function () { return gm; },
+      tap: gmTap,
+      submitPin: gmSubmitPin,
+      closeAuth: gmCloseAuth,
+      openConsole: gmOpenConsole,
+      closeConsole: gmCloseConsole,
+      action: gmAction,
+      grant: gmGrant,
+      unlockPass: gmUnlockPass,
+      gotoStage: gmGotoStage,
+      summonBoss: gmSummonBoss,
+      toggleInvincible: gmToggleInvincible,
+      toggleAtk10: gmToggleAtk10,
+      resetSave: gmResetSave,
+      exitToNormal: gmExitToNormal,
+      invincible: gmInvincible,
+      invLeft: gmInvLeft,
+      atk10: function () { return gm.atk10; },
+      render: renderGm
     }
   };
 })();
