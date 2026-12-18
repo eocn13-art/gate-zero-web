@@ -897,7 +897,7 @@
     background:linear-gradient(90deg,rgba(242,178,74,0),rgba(242,178,74,.55))}
   .cf-title::after{background:linear-gradient(90deg,rgba(242,178,74,.55),rgba(242,178,74,0))}
 
-  .synth-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:8px}
+  .synth-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:8px}
   .synth-tab{border:1px solid var(--line);border-radius:6px;padding:5px 0;cursor:pointer;
     font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;color:var(--muted);
     background:linear-gradient(180deg,#221A14,#120D0A)}
@@ -941,6 +941,37 @@
   .essence.on{border-color:rgba(242,178,74,.6);color:#FFE0AE;background:rgba(242,178,74,.1)}
   .essence img{width:16px;height:16px;object-fit:contain}
   .essence b{margin-left:auto;font-family:'JetBrains Mono',monospace;color:var(--gold)}
+
+  /* ══ v2.11.1 🔥 전설 장비 합성 카드 ═══════════════════════════ */
+  .lg-card{border-color:rgba(255,150,60,.46);
+    background:linear-gradient(180deg,#24160D,#0E0805);
+    box-shadow:inset 0 1px 0 rgba(255,214,170,.16),inset 0 0 28px rgba(255,110,40,.10),0 0 18px rgba(255,120,40,.10)}
+  .lg-card .cf-title{color:#FFE0B0;text-shadow:0 0 16px rgba(255,120,50,.55)}
+  .lg-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:7px}
+  .lg-slot{display:flex;align-items:center;justify-content:center;gap:4px;min-height:32px;padding:5px 2px;cursor:pointer;
+    font-family:inherit;font-size:9.5px;font-weight:800;color:var(--muted);border-radius:6px;border:1px solid var(--line);
+    background:linear-gradient(180deg,#221A14,#120D0A);box-shadow:inset 0 1px 0 rgba(255,220,180,.08)}
+  .lg-slot i{font-style:normal;font-size:11px;line-height:1}
+  .lg-slot.on{color:#1B0C03;border-color:#FFCF8C;background:linear-gradient(180deg,#FFD79A,#F2803C 65%,#C6321E);
+    box-shadow:0 0 10px rgba(255,140,60,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+  .lg-out-box{display:flex;align-items:center;gap:7px;padding:7px;border-radius:9px;margin-bottom:7px;
+    border:1px solid rgba(255,150,60,.32);background:rgba(0,0,0,.32)}
+  .lg-out-ico{width:40px;height:40px;flex-shrink:0;border-radius:8px;display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(255,201,77,.45);background:radial-gradient(circle at 50% 45%,rgba(255,150,70,.22),rgba(10,6,4,.9) 72%)}
+  .lg-out-ico .ico{width:30px;height:30px}
+  .lg-out-tx{flex:1;min-width:0}
+  .lg-out-tx b{display:block;font-size:10.5px;color:#FFE7C6;letter-spacing:-.01em}
+  .lg-kind{display:block;margin-top:2px;font-family:'JetBrains Mono',monospace;font-size:7.5px;color:#FFB978}
+  .lg-set{display:inline-block;margin-top:3px;font-style:normal;font-size:9px;font-weight:800;color:#FFD79A}
+  .lg-set small{font-size:7px;color:var(--muted);font-weight:700}
+  .lg-cand{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+  .lg-cand span{font-size:8px;padding:1px 5px;border-radius:4px;color:#E7D4BE;border:1px solid rgba(242,178,74,.28);background:rgba(242,178,74,.07)}
+  .lg-meta{flex-wrap:wrap;gap:4px 8px}
+  .lg-mats{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+  .lg-chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:4px;padding:2px 5px;
+    font-family:'JetBrains Mono',monospace;font-size:7.5px;color:#C9B6FF;border:1px solid rgba(167,139,250,.45);background:rgba(167,139,250,.08)}
+  .lg-note{margin-top:5px;font-size:8px;color:var(--muted);line-height:1.45}
+  .lg-go{margin-top:7px}
 
   /* ══ 장비 장착 + 스탯 ══════════════════════════════ */
   .equip-view{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:5px;align-items:center;
@@ -1225,6 +1256,85 @@
   .gd-set .gs-note b{color:#FFE0AE}
   .gd-set.mismatch .gs-note b{color:#FF9DB0}
   .gd-drow.set .dl{color:#FFB27A}
+
+  /* ══ v2.11.1 직업군 맞춤 세트 UI ══════════════════════════════ */
+  .eq-slot.set-mismatch{opacity:.92}
+  .eq-slot .eq-set.mismatch{color:#FF8FA3!important}
+  .bag-cell.b-other{opacity:.86;border-style:dashed}
+  .bag-cell .bc-set.mismatch{color:#FF8FA3!important}
+  .set-auto{display:flex;align-items:center;gap:8px;width:100%;margin:6px 0 2px;padding:8px 9px;cursor:pointer;
+    font-family:inherit;text-align:left;border-radius:10px;border:1px solid var(--line);
+    background:linear-gradient(180deg,#1E1712,#120E0B);color:#F0DFC9}
+  .set-auto.on{border-color:rgba(89,214,154,.55);background:linear-gradient(115deg,rgba(89,214,154,.14),#171210 64%);
+    box-shadow:0 0 12px rgba(89,214,154,.14)}
+  .set-auto:active{transform:scale(.99)}
+  .set-auto:disabled{opacity:.55;cursor:default}
+  .set-auto .sa-ico{font-size:15px;line-height:1;flex-shrink:0}
+  .set-auto .sa-tx{flex:1;min-width:0}
+  .set-auto .sa-tx b{display:block;font-size:10.5px;font-weight:900;letter-spacing:-.01em;color:#FFEBD2}
+  .set-auto .sa-tx small{display:block;margin-top:1px;font-size:8px;color:var(--muted);line-height:1.35}
+  .set-auto.on .sa-tx small{color:#9CEBCB}
+  .set-auto .sa-go{flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:900;color:#9CF0C8}
+  .set-auto:disabled .sa-go{color:var(--muted)}
+  .bag-filter{display:flex;gap:4px;margin-top:6px}
+  .bf-btn{flex:1;padding:5px 4px;border-radius:6px;border:1px solid var(--line);cursor:pointer;font-family:inherit;
+    font-size:8.5px;font-weight:800;color:var(--muted);background:linear-gradient(180deg,#221A14,#120D0A)}
+  .bf-btn b{font-family:'JetBrains Mono',monospace;font-size:8px;color:#FFD9B4}
+  .bf-btn.on{color:#1B0C03;border-color:var(--gold);background:linear-gradient(180deg,#FFD79A,var(--gold) 70%,#C8862A)}
+  .bf-btn.on b{color:#3A1B05}
+  .gd-btn.set-auto-mini{margin-top:7px;padding:7px 8px;font-size:10px;border-color:rgba(89,214,154,.5);color:#B8F1D5;
+    background:linear-gradient(180deg,rgba(89,214,154,.16),rgba(0,0,0,.25))}
+  .gd-warn{margin-top:8px;padding:7px 9px;border-radius:8px;border:1px solid rgba(255,92,122,.5);
+    background:rgba(255,60,90,.10);color:#FFB3C0;font-size:8.8px;line-height:1.45}
+  .gd-warn b{color:#FFD9DF}
+  .gd-btn.equip.warn{border-color:#FF8FA3;color:#3A060E;
+    background:linear-gradient(120deg,#FFB3C0,#FF6B8A 60%,#C42B48)}
+  .lg-force{display:flex;align-items:center;gap:6px;width:100%;margin:0 0 7px;padding:6px 7px;cursor:pointer;
+    text-align:left;font-family:inherit;border-radius:8px;border:1px dashed rgba(107,82,54,.7);
+    background:rgba(0,0,0,.28);color:var(--muted)}
+  .lg-force.on{border-style:solid;border-color:rgba(255,150,60,.62);color:#FFE0AE;background:rgba(255,140,60,.10)}
+  .lg-force .lf-box{flex-shrink:0;width:14px;height:14px;border-radius:4px;border:1px solid rgba(107,82,54,.9);
+    display:flex;align-items:center;justify-content:center;font-size:9px;color:transparent}
+  .lg-force.on .lf-box{border-color:rgba(255,150,60,.8);background:rgba(255,140,60,.25);color:#FFE0AE}
+  .lg-force .lf-tx{flex:1;min-width:0}
+  .lg-force .lf-tx b{display:block;font-size:9.5px;font-weight:900}
+  .lg-force .lf-tx small{display:block;font-size:7.5px;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lg-force.on .lf-tx small{color:#FFC59A}
+  .lg-force .lf-rune{flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--gold)}
+  .lg-noforce{margin:0 0 7px;padding:6px 7px;border-radius:8px;border:1px dashed rgba(107,82,54,.55);
+    background:rgba(0,0,0,.25);font-size:8px;color:var(--muted);line-height:1.4}
+  .lg-noforce b{color:#FFE0AE}
+
+  /* ══ v2.11.1 풀강화(+MAX) 시각 임팩트 — 황금·무지개 글로우 + 빛 흐름 + MAX 배지 ══ */
+  @keyframes maxBorder{0%,100%{filter:hue-rotate(0deg) brightness(1)}50%{filter:hue-rotate(45deg) brightness(1.3)}}
+  @keyframes maxSheen{0%{transform:translateX(-140%) skewX(-18deg)}55%,100%{transform:translateX(330%) skewX(-18deg)}}
+  @keyframes maxPulse{0%,100%{box-shadow:inset 0 0 14px rgba(255,201,77,.32),0 0 7px rgba(255,201,77,.38),0 0 16px rgba(255,140,60,.22)}
+    50%{box-shadow:inset 0 0 20px rgba(255,228,150,.58),0 0 13px rgba(255,214,90,.72),0 0 26px rgba(255,160,70,.46)}}
+  .eq-slot.maxed,.bag-cell.b-max,.gear.maxed{position:relative;border-color:#FFD76A;overflow:hidden;
+    animation:maxPulse 2.4s ease-in-out infinite}
+  .eq-slot.maxed::before,.bag-cell.b-max::before,.gear.maxed::before{content:'';position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:1;
+    padding:1.5px;background:linear-gradient(120deg,#FFE58A,#FF8A3C,#FF5C7A,#B49BFF,#3BE1FF,#35E3A5,#FFE58A);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+    animation:maxBorder 3.2s linear infinite;opacity:.95}
+  .eq-slot.maxed::after,.bag-cell.b-max::after,.gear.maxed::after{content:'';position:absolute;top:0;bottom:0;left:0;width:42%;pointer-events:none;z-index:2;
+    background:linear-gradient(105deg,transparent,rgba(255,246,205,.58),transparent);mix-blend-mode:screen;
+    animation:maxSheen 2.8s ease-in-out infinite}
+  .eq-slot.maxed .eq-ico,.bag-cell.b-max .ico,.gear.maxed .g-ic .ico{filter:drop-shadow(0 0 6px rgba(255,214,90,.95)) drop-shadow(0 0 12px rgba(255,160,70,.6))}
+  .eq-max,.bc-max{position:absolute;z-index:4;pointer-events:none;padding:1px 4px;border-radius:4px;
+    font-family:'JetBrains Mono',monospace;font-size:6.5px;font-weight:900;letter-spacing:.05em;color:#2A1400;
+    background:linear-gradient(90deg,#FFF5BC,#FFC94D 55%,#FF9A3C);box-shadow:0 0 9px rgba(255,201,77,.9);
+    text-shadow:0 1px 0 rgba(255,255,255,.45);animation:maxBorder 3.2s linear infinite}
+  .eq-max{top:2px;right:2px}
+  .bag-cell .bc-max{top:2px;left:50%;transform:translateX(-50%)}
+  .gem-cell.gear-cell.maxed{border-color:#FFD76A;box-shadow:inset 0 0 12px rgba(255,201,77,.45),0 0 12px rgba(255,201,77,.55);
+    animation:maxPulse 2.4s ease-in-out infinite}
+  .gear.maxed .owned.max-badge{color:#2A1400!important;background:linear-gradient(90deg,#FFF5BC,#FFC94D 55%,#FF9A3C)!important;
+    border-color:#FFE08A!important;box-shadow:0 0 10px rgba(255,201,77,.75);font-weight:900}
+  @media (prefers-reduced-motion: reduce){
+    .eq-slot.maxed,.bag-cell.b-max,.gear.maxed,.gem-cell.gear-cell.maxed,.eq-max,.bc-max{animation:none}
+    .eq-slot.maxed::before,.bag-cell.b-max::before,.gear.maxed::before,.eq-slot.maxed::after,.bag-cell.b-max::after,.gear.maxed::after{animation:none}
+  }
 
   /* 장비 상세 모달 */
   .gear-detail-card{position:relative;max-width:360px!important;max-height:88vh;overflow-y:auto;
@@ -1868,7 +1978,7 @@
      1. 기본 상수
      ══════════════════════════════════════════════════════════ */
   var SAVE_KEY = 'rpg_save_v1';          // 기존 저장 데이터와 호환 유지 (키 변경 금지)
-  var VERSION = '2.11.0';
+  var VERSION = '2.11.1';
 
   /* ── 진동(haptic) — 사용자가 화면을 한 번 만진 뒤에만 울린다.
      만지기 전에 호출하면 브라우저가 콘솔 에러를 남기므로 막아 둔다. */
@@ -1922,13 +2032,29 @@
   var SYNTH = [
     { tier: 1, from: '일반', to: '고급', need: 3, gold: 900,  rate: 1.00 },
     { tier: 2, from: '고급', to: '희귀', need: 3, gold: 2600, rate: 0.65 },
-    { tier: 3, from: '희귀', to: '영웅', need: 3, gold: 7200, rate: 0.40 }
+    { tier: 3, from: '희귀', to: '영웅', need: 3, gold: 7200, rate: 0.40 },
+    { tier: 4, from: '영웅', to: '전설', need: 3, gold: 20000, rate: 0.50 }   // v2.11.1 — 전설 룬석 승급 합성
   ];
+  var SYNTH_ROMAN = ['I', 'II', 'III', 'IV'];   // v2.11.1 — 합성 탭 라벨 (4단계)
   var SYNTH_ESSENCE = 0.15;              // 축복의 정수 1개당 성공률 +15%
   var RUNE_DROP = 0.12;                  // 일반 몬스터 처치 시 룬석 드롭 확률
   var RUNE_MAX = 4;                       // v2.7 — 4 = 전설 룬석 (보스 레이드 SS 보상)
   var RUNE_LABEL = { 1: '하급 룬석', 2: '중급 룬석', 3: '상급 룬석', 4: '전설 룬석' };
   var RUNE_ICO = { 1: 'ico_gem', 2: 'ico_ore', 3: 'ico_relic', 4: 'ico_gem' };
+
+  /* ── v2.11.1 전설 장비 합성 — 8슬롯 중 선택 · 영웅 장비 3개 + 상급 룬석 3개 + 골드 ──
+     · 보관함의 영웅 등급 미장착 · 미보호 장비 3개를 모아 원하는 부위의 전설을 100% 확정 제작
+     · 6세트 부위(무기·투구·갑옷·장갑·부츠·아티팩트)는 setChance 로 현재 직업 전용 세트 피스
+     · 악세사리(아티팩트·목걸이·반지)는 현재 직업 특화 전설 악세사리로 맞춤 생성 */
+  var LEGEND_SYNTH = {
+    need: 3,            // 소모할 영웅 등급 보관함 장비 수
+    gold: 12000,        // 골드 비용
+    runeTier: 3,        // 상급 룬석
+    runeNeed: 3,        // 상급 룬석 필요 개수
+    setChance: 0.40,    // 6세트 부위에서 현재 직업 전용 세트 피스가 나올 확률
+    setForceRune: 1,    // 세트 피스 확정 제작 시 추가로 쓰는 전설 룬석(4단계) 수
+    rate: 1.00          // 100% 확정
+  };
 
   /* ── 👑 GM(관리자) 모드 — 사장님 전용 숨겨진 콘솔 ─────────── */
   var GM_PIN = '1208';                   // 관리자 비밀번호 (사장님 생일 12월 8일)
@@ -2640,8 +2766,10 @@
     /* ── v2.5 장비 합성 — 룬석(등급별 재료) · 축복의 정수 · 선택 탭 ── */
     rune: { 1: 0, 2: 0, 3: 0, 4: 0 },
     essence: 0,            // 축복의 정수 (합성 성공률 +15%)
-    synthTab: 1,           // 합성 탭 I / II / III
+    synthTab: 1,           // 합성 탭 I ~ IV (v2.11.1 — IV 영웅→전설)
     synthEss: true,        // 정수 사용 스위치 (보유 시 자동 사용)
+    legendSlot: 'weapon',  // v2.11.1 전설 장비 합성 대상 부위 (8슬롯 중 선택)
+    legendSetForce: false, // v2.11.1 세트 피스 확정 제작 토글 (전설 룬석 1개 추가)
     /* ── v2.6 도감 · 동료 진화 · 무한의 탑 ── */
     dex: { mob: {}, boss: {}, gear: {}, done: {} },   // 도감 등록 (몬스터·보스·장비)
     tower: { floor: 1, best: 0, clears: 0 },           // 무한의 탑 진행/최고 기록
@@ -2815,6 +2943,8 @@
     if (typeof s.synthTab !== 'number' || !isFinite(s.synthTab)) s.synthTab = 1;
     s.synthTab = Math.max(1, Math.min(SYNTH.length, Math.round(s.synthTab)));
     s.synthEss = s.synthEss !== false;
+    if (SLOT_IDS.indexOf(s.legendSlot) < 0) s.legendSlot = 'weapon';   // v2.11.1 전설 장비 합성 대상 부위
+    s.legendSetForce = s.legendSetForce === true;                       // v2.11.1 세트 피스 확정 제작 토글
     /* v2.4 스킬 강화 — 기존 저장에는 없으므로 Lv.1 로 병합하고 범위를 보정한다 */
     if (!s.skill || typeof s.skill !== 'object') s.skill = { smash: 1, drain: 1, bolt: 1 };
     for (var sk2 = 0; sk2 < SKILL_IDS.length; sk2++) {
@@ -2944,6 +3074,30 @@
   }
   function classSetId() { return SET_BY_CLASS[(g && g.classId) || CLASS_DEFAULT] || 'flame'; }
   function isSetPiece(it) { return !!gearSetDef(it); }
+  /* v2.11.1 — 직업군 맞춤 판정 · 배지 텍스트 (세트 피스 + 직업 전용 악세사리)
+     · itemJobOwner: 이 장비의 주인 직업 (세트 → 세트의 직업, 악세사리 → job)
+     · itemJobMatch: 현재 직업과 일치하는지 (세트 효과·+10% 보너스 발동 조건)
+     · itemIsOtherJob: 타 직업 전용 여부 (경고·필터·자동 장착 보호에 사용) */
+  function itemJobOwner(it) {
+    var def = gearSetDef(it);
+    if (def && CLASSES[def.cls]) return CLASSES[def.cls];
+    if (it && it.job && CLASSES[it.job]) return CLASSES[it.job];
+    return null;
+  }
+  function itemJobMatch(it) {
+    var def = gearSetDef(it);
+    if (def) return def.cls === (g && g.classId);
+    if (it && it.job) return it.job === (g && g.classId);
+    return false;
+  }
+  function itemIsClassBound(it) {
+    return !!(gearSetDef(it) || (it && it.job && CLASSES[it.job]));
+  }
+  function itemIsOtherJob(it) { return itemIsClassBound(it) && !itemJobMatch(it); }
+  function setClassBadge(def) {
+    var c = def && CLASSES[def.cls];
+    return c ? (c.icon + ' ' + c.name + ' 세트') : '';
+  }
   /* 세트 피스 1개 생성 — 부위·세트가 정해지면 능력치도 고정(결정적) */
   function setPiece(slot, setId) {
     var def = GEAR_SETS[setId];
@@ -3321,7 +3475,7 @@
       banner('💰 골드 부족', '합성에 ' + fmt(gold) + ' 골드가 필요합니다');
       return false;
     }
-    var ess = synthUseEssence();
+    var ess = synthUseEssence() && sp.rate < 1;      // v2.11.1 — 이미 100% 확정인 단계는 정수를 소모하지 않는다
     var rate = synthRate(tier);
     g.rune[tier] = runeOf(tier) - need;
     g.gold -= gold;
@@ -3340,6 +3494,275 @@
     save();
     renderHud(); renderPanel(); renderDots();
     return ok;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     v2.11.1 — 전설 장비 합성 (8슬롯 선택 · 영웅 장비 3개 → 현재 직업 맞춤 전설)
+       · 보관함의 영웅 등급 미장착 · 미보호 장비 3개 + 상급 룬석 3개 + 골드로
+         선택한 부위의 전설 장비를 100% 확정 제작한다.
+       · 장착 중 · 세트 피스 · 강화(+) 장비는 재료에서 자동 제외한다.
+       · 6세트 부위(무기·투구·갑옷·장갑·부츠·아티팩트)는 40% 확률로 현재 직업 전용
+         세트 피스, 그 외에는 현재 직업 맞춤 전설(직업 무기 계열 · 직업 특화 악세사리)이 나온다.
+     ══════════════════════════════════════════════════════════ */
+  function legendSlot() {
+    return SLOT_IDS.indexOf(g.legendSlot) >= 0 ? g.legendSlot : 'weapon';
+  }
+  /* 전설 장비 합성 재료 풀 — 영웅 등급 · 보관함(미장착) · 세트/강화(+) 보호 제외 */
+  function legendSynthPool() {
+    var arr = bagList(), i, pool = { items: [], owned: 0, keptEquipped: 0, keptSet: 0, keptPlus: 0, bagCount: arr.length };
+    var equippedUid = {};
+    for (i = 0; i < SLOTS.length; i++) {
+      var cur = itemOf(SLOTS[i].id);
+      if (cur && cur.uid) equippedUid[cur.uid] = 1;
+    }
+    for (i = 0; i < arr.length; i++) {
+      var it = arr[i];
+      if (!it || !it.name || SLOT_IDS.indexOf(it.slot) < 0) continue;
+      if (gradeRank(it.grade) !== 3) continue;             // 영웅 등급만 재료
+      pool.owned++;
+      if (it.uid && equippedUid[it.uid]) { pool.keptEquipped++; continue; }   // 장착 장비 보호
+      if (gearSetDef(it)) { pool.keptSet++; continue; }                       // 세트 피스 보호
+      if (clampPlus(it.plus) > 0) { pool.keptPlus++; continue; }              // 강화(+) 장비 보호
+      pool.items.push(it);
+    }
+    return pool;
+  }
+  /* 현재 직업 맞춤 전설 후보 — UI 후보 표시용 (세트 피스 · 직업 무기 · 직업 특화 악세사리)
+     · forceSet=true 이면 세트 부위의 현재 직업 전용 세트 피스가 100% 확정으로 표시된다 */
+  function legendSynthCandidates(slot, forceSet) {
+    slot = SLOT_IDS.indexOf(slot) >= 0 ? slot : legendSlot();
+    var cls = heroClass(), setId = classSetId(), def = GEAR_SETS[setId];
+    var canSet = SET_SLOT_IDS.indexOf(slot) >= 0 && !!def && !!def.pieces[slot];
+    var forced = !!forceSet && canSet;
+    var out = { slot: slot, cls: cls.id, clsName: cls.name, clsIcon: cls.icon,
+                setName: canSet ? def.pieces[slot].name : '',
+                setIcon: canSet ? def.icon : '',
+                setShort: canSet ? (def.badge || def.short) : '',
+                canSet: canSet, forced: forced,
+                setChance: canSet ? (forced ? 1 : LEGEND_SYNTH.setChance) : 0,
+                names: [], kind: '' };
+    if (canSet) {
+      if (slot === 'weapon') { out.kind = (forced ? '세트 확정 · ' : '세트 · ') + cls.weaponType; out.names = WEAPON_TYPES[cls.weapon].names['전설'].slice(); }
+      else if (slot === 'artifact') { out.kind = (forced ? '세트 확정 · ' : '세트 · ') + '직업 악세사리'; out.names = (JOB_ACC_NAMES[cls.id][slot]['전설'] || []).slice(); }
+      else { out.kind = (forced ? '세트 확정 · ' : '세트 · ') + '일반 전설'; out.names = (GEAR_NAMES[slot]['전설'] || []).slice(); }
+    } else if (ACC_SLOT_IDS.indexOf(slot) >= 0) {
+      out.kind = '직업 특화 악세사리 100% · ' + (JOB_ACC_META[cls.id] ? JOB_ACC_META[cls.id].tag : '');
+      out.names = (JOB_ACC_NAMES[cls.id][slot]['전설'] || []).slice();
+    } else {
+      out.kind = '전설 · ' + cls.weaponType;
+      out.names = (slot === 'weapon' ? WEAPON_TYPES[cls.weapon].names['전설'] : GEAR_NAMES[slot]['전설']).slice();
+    }
+    return out;
+  }
+  /* 선택한 부위의 전설 1개 생성 — 현재 직업 맞춤 (세트 피스 포함)
+     · forceSet=true 이면 세트 6부위에서 현재 직업 전용 세트 피스를 100% 확정 생성 */
+  function rollLegendSlot(slot, forceSet) {
+    if (SLOT_IDS.indexOf(slot) < 0) slot = 'weapon';
+    var cls = heroClass(), setId = classSetId();
+    if (SET_SLOT_IDS.indexOf(slot) >= 0 && (forceSet || Math.random() < LEGEND_SYNTH.setChance)) {
+      var sp = setPiece(slot, setId);
+      if (sp) return sp;
+    }
+    if (ACC_SLOT_IDS.indexOf(slot) >= 0) {
+      var ja = rollJobAcc(slot, '전설');
+      if (ja) return ja;
+    }
+    if (slot === 'weapon') {
+      var wt = WEAPON_TYPES[cls.weapon] ? cls.weapon : 'sword';
+      var wn = WEAPON_TYPES[wt].names['전설'];
+      var gr = gradeOf('전설'), st = g.stage, sc = gr.scale;
+      var wi = { name: wn[Math.floor(Math.random() * wn.length)], grade: '전설', plus: 0, type: wt };
+      wi.atk = Math.round(gr.atk + st * sc + Math.random() * sc * 3);
+      if (wt === 'staff') wi.atk = Math.round(wi.atk * 1.02);
+      else if (wt === 'bow') wi.atk = Math.round(wi.atk * 0.96);
+      else if (wt === 'dagger') wi.atk = Math.round(wi.atk * 0.90);
+      return wi;
+    }
+    return rollGear(slot, '전설', { noSet: true });
+  }
+  function legendSynthPlan(slot, force) {
+    slot = SLOT_IDS.indexOf(slot) >= 0 ? slot : legendSlot();
+    var wantForce = (force === undefined) ? !!g.legendSetForce : !!force;
+    var canForce = SET_SLOT_IDS.indexOf(slot) >= 0;
+    var setForce = wantForce && canForce;
+    var pool = legendSynthPool();
+    var runes = runeOf(LEGEND_SYNTH.runeTier);
+    var rune4 = runeOf(4);
+    var gold = LEGEND_SYNTH.gold;
+    var use = pool.items.slice(0, LEGEND_SYNTH.need);
+    var lackMat = Math.max(0, LEGEND_SYNTH.need - pool.items.length);
+    var lackRune = Math.max(0, LEGEND_SYNTH.runeNeed - runes);
+    var forceNeed = setForce ? LEGEND_SYNTH.setForceRune : 0;
+    var lackForce = Math.max(0, forceNeed - rune4);
+    var lackGold = Math.max(0, gold - g.gold);
+    return { slot: slot, pool: pool, use: use, have: pool.items.length, need: LEGEND_SYNTH.need,
+             runeTier: LEGEND_SYNTH.runeTier, runes: runes, runeNeed: LEGEND_SYNTH.runeNeed,
+             rune4: rune4, canForce: canForce, setForce: setForce, forceNeed: forceNeed, lackForce: lackForce,
+             gold: gold, canGo: lackMat === 0 && lackRune === 0 && lackForce === 0 && lackGold === 0,
+             lackMat: lackMat, lackRune: lackRune, lackGold: lackGold,
+             candidates: legendSynthCandidates(slot, setForce) };
+  }
+  /* 전설 장비 합성 실행 — 영웅 장비 3개 · 상급 룬석 3개 · 골드를 차감하고 전설 1개를 만든다
+     · setForce(세트 확정)면 세트 6부위에서 전설 룬석 1개를 추가로 쓰고 직업 전용 세트 피스를 확정 생성 */
+  function legendSynthesize(slot, force) {
+    slot = SLOT_IDS.indexOf(slot) >= 0 ? slot : legendSlot();
+    g.legendSlot = slot;
+    var plan = legendSynthPlan(slot, force);
+    if (plan.lackMat > 0) {
+      log('🔥 전설 장비 합성 재료가 부족합니다 · 영웅 장비 ' + plan.have + '/' + plan.need + '개 (보관함 · 보호 대상 제외)');
+      banner('🔥 재료 부족', '영웅 장비 ' + plan.have + '/' + plan.need + '개');
+      return false;
+    }
+    if (plan.lackRune > 0) {
+      log('🔥 ' + RUNE_LABEL[LEGEND_SYNTH.runeTier] + '이(가) 부족합니다 · ' + plan.runes + '/' + plan.runeNeed + '개');
+      banner('🔷 룬석 부족', RUNE_LABEL[LEGEND_SYNTH.runeTier] + ' ' + plan.runes + '/' + plan.runeNeed);
+      return false;
+    }
+    if (plan.lackForce > 0) {
+      log('🔥 세트 확정 제작에는 ' + RUNE_LABEL[4] + '이(가) ' + plan.forceNeed + '개 필요합니다 · 보유 ' + plan.rune4 + '개');
+      banner('🔷 전설 룬석 부족', RUNE_LABEL[4] + ' ' + plan.rune4 + '/' + plan.forceNeed);
+      return false;
+    }
+    if (plan.lackGold > 0) {
+      log('🔥 합성 골드가 부족합니다 · 필요 💰' + fmt(plan.gold));
+      banner('💰 골드 부족', '전설 장비 합성에 ' + fmt(plan.gold) + ' 골드가 필요합니다');
+      return false;
+    }
+    /* 재료 3개 소모 — uid 로 정확히 찾아 제거 (장착 장비는 풀에 들어오지 않는다) */
+    var arr = bagList(), mark = {}, i;
+    for (i = 0; i < plan.use.length; i++) mark[plan.use[i].uid] = 1;
+    for (i = arr.length - 1; i >= 0; i--) if (arr[i] && mark[arr[i].uid]) arr.splice(i, 1);
+    g.gold -= plan.gold;
+    g.rune[LEGEND_SYNTH.runeTier] = Math.max(0, runeOf(LEGEND_SYNTH.runeTier) - plan.runeNeed);
+    if (plan.setForce) g.rune[4] = Math.max(0, runeOf(4) - plan.forceNeed);
+    var it = rollLegendSlot(slot, plan.setForce);
+    var r = applyGear(slot, it);
+    r.legend = true;
+    r.setForce = plan.setForce;
+    if (it.type) r.type = it.type;      // 무기 계열 (직업 무기 일치 검증용)
+    if (it.job) r.job = it.job;          // 직업 전용 악세사리 표식
+    if (it.set) r.set = it.set;          // 세트 피스 표식
+    var sd = gearSetDef(it);
+    banner('🔥 전설 장비 합성 성공 · ' + slotLabel(slot),
+      '[' + it.grade + '] ' + it.name + (sd ? ' · ' + sd.icon + ' ' + (sd.badge || sd.short) + ' 세트' : '') +
+      (r.equipped ? ' 장착!' : (r.stored ? ' 보관함' : ' (분해 +' + fmt(r.melt || 0) + ')')));
+    log('🔥 <b>전설 장비 합성 성공</b>' + (plan.setForce ? ' <b>(세트 확정)</b>' : '') + ' · ' + slotLabel(slot) + ' 「' + escapeHtml(it.name) + '」 [' + it.grade + ']' +
+      (sd ? ' · ' + sd.icon + ' ' + sd.name + ' 세트' : '') +
+      (it.job && CLASSES[it.job] ? ' · ' + CLASSES[it.job].name + ' 전용' : '') +
+      (r.equipped ? ' — 장착했습니다.' : (r.stored ? ' — 보관함에 넣었습니다.' : ' — 기존 장비가 더 강해 골드로 분해했습니다.')));
+    haptic([12, 34, 18]);
+    save(); renderHud(); renderPanel(); renderDots();
+    return r;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     v2.11.1 — 직업군 맞춤 세트 자동 장착 · 보관함 필터
+       · 보관함에서 현재 직업 전용 세트 피스 + 직업 맞춤 악세사리를 찾아
+         가장 높은 등급 → 강화(+) → 능력치 순으로 부위별 1개씩 한 번에 장착한다.
+       · 타 직업 전용 세트/악세사리는 자동 장착 대상에서 제외(보호)된다.
+     ══════════════════════════════════════════════════════════ */
+  var bagFilter = 'all';          // 'all' | 'myjob' — 보관함 '내 직업 세트만' 필터
+  function bagFilterMode() { return bagFilter === 'myjob' ? 'myjob' : 'all'; }
+  function setBagFilter(mode) { bagFilter = (mode === 'myjob') ? 'myjob' : 'all'; return bagFilter; }
+  /* 현재 직업 전용(class-matched) 보관함 장비 목록 — 세트 피스 + 직업 맞춤 악세사리 */
+  function setAutoCandidates() {
+    var arr = bagList(), i, out = {}, n = 0;
+    for (i = 0; i < arr.length; i++) {
+      var it = arr[i];
+      if (!it || !it.name || SLOT_IDS.indexOf(it.slot) < 0) continue;
+      if (!itemJobMatch(it)) continue;          // 현재 직업 전용 세트/악세사리만
+      if (!out[it.slot]) out[it.slot] = [];
+      out[it.slot].push(it);
+      n++;
+    }
+    return { bySlot: out, count: n, total: arr.length };
+  }
+  /* 후보 중 최선 1개 — 등급 → 강화(+) → 능력치 점수 순 */
+  function bestClassGear(list) {
+    var best = null, i, a, b, ra, rb, pa, pb;
+    for (i = 0; i < list.length; i++) {
+      a = list[i];
+      if (!best) { best = a; continue; }
+      b = best;
+      ra = gradeRank(a.grade); rb = gradeRank(b.grade);
+      if (ra !== rb) { if (ra > rb) best = a; continue; }
+      pa = clampPlus(a.plus); pb = clampPlus(b.plus);
+      if (pa !== pb) { if (pa > pb) best = a; continue; }
+      if (itemScore(a.slot, a) > itemScore(b.slot, b)) best = a;
+    }
+    return best;
+  }
+  /* 후보가 현재 장착보다 나은지 — 현재가 직업 불일치/일반 장비면 무조건 교체,
+     이미 직업 맞춤이면 등급 → 강화 → 능력치 순으로 비교해 하향 교체를 막는다 */
+  function classGearBetter(cand, cur, slot) {
+    if (!cur || !cur.name) return true;
+    if (!itemJobMatch(cur)) return true;
+    slot = slot || cand.slot;
+    var ra = gradeRank(cand.grade), rb = gradeRank(cur.grade);
+    if (ra !== rb) return ra > rb;
+    var pa = clampPlus(cand.plus), pb = clampPlus(cur.plus);
+    if (pa !== pb) return pa > pb;
+    return itemScore(slot, cand) > itemScore(slot, cur);
+  }
+  function setAutoEquipPlan() {
+    var cand = setAutoCandidates(), out = [], i;
+    for (i = 0; i < SLOT_IDS.length; i++) {
+      var sl = SLOT_IDS[i], list = cand.bySlot[sl];
+      if (!list || !list.length) continue;
+      var best = bestClassGear(list);
+      var cur = itemOf(sl);
+      var hasCur = !!(cur && cur.name);
+      out.push({ slot: sl, uid: best.uid, name: best.name, grade: best.grade, plus: clampPlus(best.plus),
+                 curName: hasCur ? cur.name : '', curMatch: hasCur ? itemJobMatch(cur) : false,
+                 equip: classGearBetter(best, hasCur ? cur : null, sl),
+                 curScore: hasCur ? itemScore(sl, cur) : -1, bestScore: itemScore(sl, best) });
+    }
+    return out;
+  }
+  /* [✨ 내 직업 세트 자동 장착] — 보관함의 내 직업 전용 세트·악세사리를 한 번에 장착 */
+  function setAutoEquip() {
+    var plan = setAutoEquipPlan(), arr = bagList(), n = 0, kept = 0, names = [], slotsDone = [], i;
+    for (i = 0; i < plan.length; i++) {
+      var step = plan[i];
+      if (!step.equip) { kept++; continue; }
+      var idx = bagIndex(step.uid);
+      if (idx < 0) continue;
+      var cand = arr[idx], slot = cand.slot, cur = itemOf(slot);
+      var oldName = (cur && cur.name) ? cur.name : '';
+      arr.splice(idx, 1);
+      var next = cloneData(cand);
+      delete next.uid; delete next.slot;
+      next.plus = clampPlus(next.plus);
+      if (slot === 'weapon' && (!next.type || !WEAPON_TYPES[next.type])) next.type = weaponTypeByName(next.name);
+      if (oldName) bagPush(slot, cur);
+      setItem(slot, next);
+      dexGear(next);
+      n++; names.push(next.name); slotsDone.push(slot);
+    }
+    var cls = heroClass();
+    if (!n) {
+      log('✨ <b>내 직업 세트 자동 장착</b> · ' + cls.icon + ' ' + cls.name + ' 전용 보관함 장비가 없습니다' + (kept ? ' (더 강한 장착 ' + kept + '부위 유지)' : ''));
+      banner('✨ 내 직업 세트 자동 장착', '보관함에 ' + cls.name + ' 전용 세트/악세사리 없음');
+      return { equipped: 0, kept: kept, slots: [], names: [] };
+    }
+    heroHp = Math.min(heroHp, heroMaxHp());
+    save(); renderHud(); renderPanel(); renderDots();
+    log('✨ <b>내 직업 세트 자동 장착</b> · ' + cls.icon + ' ' + cls.name + ' 전용 ' + n + '부위 장착 — ' +
+      escapeHtml(names.join(', ')) + (kept ? ' · 더 강한 장착 ' + kept + '부위 유지' : '') + ' · ' + setBonusText());
+    banner('✨ 내 직업 세트 자동 장착 · ' + n + '부위',
+      names.slice(0, 2).join(' · ') + (names.length > 2 ? ' 외 ' + (names.length - 2) : '') + ' · ' + setBonusText());
+    haptic([10, 28, 14]);
+    return { equipped: n, kept: kept, slots: slotsDone, names: names };
+  }
+  /* v2.11.1 장비 탭 상단 — [✨ 내 직업 세트 자동 장착] 바 */
+  function setAutoEquipBarHtml() {
+    var cls = heroClass(), plan = setAutoEquipPlan(), ready = 0, keep = 0, i;
+    for (i = 0; i < plan.length; i++) { if (plan[i].equip) ready++; else keep++; }
+    return '<button type="button" class="set-auto' + (ready ? ' on' : '') + '" data-set-auto="1"' + (ready ? '' : ' disabled') + '>' +
+      '<span class="sa-ico">✨</span>' +
+      '<span class="sa-tx"><b>내 직업 세트 자동 장착</b>' +
+      '<small>' + cls.icon + ' ' + cls.name + ' 전용 · 보관함에서 ' + ready + '부위 장착 가능' + (keep ? ' · ' + keep + '부위 유지' : '') + '</small></span>' +
+      '<span class="sa-go">' + (ready ? '자동 장착 ›' : '준비된 장비 없음') + '</span></button>';
   }
   /* 마법(스킬 위력) — 스킬 피해 배율 합계를 수치로 보여준다 */
   function magicPower() {
@@ -3360,7 +3783,8 @@
   function skillMult(id) { return skillMultAt(id, skillLv(id)); }
   function skillCd(id) { return skillCdAt(id, skillLv(id)); }
   function skillMaxed(id) { return skillLv(id) >= SKILL_MAX; }
-  function skillGoldCost(id) { return Math.round(400 * Math.pow(1.62, skillLv(id) - 1)); }
+  /* v2.11.1 — 스킬 강화 골드 부담 완화: 기존 400 기준 대비 -30% (성장 배율 1.62 유지) */
+  function skillGoldCost(id) { return Math.round(280 * Math.pow(1.62, skillLv(id) - 1)); }
   function skillGemCost(id) { return Math.max(4, Math.round(8 * Math.pow(1.42, skillLv(id) - 1))); }
   function skillDmgText(id) { return (Math.round(skillMult(id) * 100) / 100).toFixed(2) + '배'; }
   function skillCdText(id) { return (skillCd(id) / 1000).toFixed(1) + '초'; }
@@ -3794,11 +4218,18 @@
         '<span class="' + (act ? 'gt-ok">✓ 활성'
           : (match ? 'gt-no">✗ ' + (t - n) + '피스 부족' : 'gt-no">✗ 직업 불일치')) + '</span></div>';
     }
+    h += '<div class="gd-job' + (match ? ' on' : '') + '"><span class="gd-job-ico">' + (owner ? owner.icon : '✨') + '</span><span>' +
+      '<b>' + (owner ? owner.icon + ' ' + owner.name + ' 세트' : '세트') + '</b> · ' +
+      (match ? '현재 직업 ' + heroClass().icon + ' ' + heroClass().name + ' 과 일치 — 세트 효과 발동 대상'
+        : '타 직업 전용 — 현재 직업 ' + heroClass().icon + ' ' + heroClass().name + ' 과 불일치 ⚠') + '</span></div>';
     h += '<div class="gs-note">' + (match
       ? '<b>직업 일치 시너지</b> · ' + owner.icon + ' ' + owner.name + ' 전용 세트 — 세트 효과가 그대로 발동합니다'
       : '<b>직업 불일치</b> · ' + (owner ? owner.icon + ' ' + owner.name : '') + ' 전용 세트 — 현재 직업 ' +
         heroClass().icon + ' ' + heroClass().name + ' 에서는 세트 효과가 발동하지 않습니다 (장비 능력치만 적용)') +
       '</div>';
+    if (match) {
+      h += '<button type="button" class="gd-btn set-auto-mini" data-gd-act="set-auto">✨ 내 직업 세트 자동 장착</button>';
+    }
     h += '</div>';
     return h;
   }
@@ -3974,8 +4405,21 @@
       h += setCompareRowHtml(slot, it, hasCur ? cur : null);    // v2.10 세트 피스 증감
       h += '</div>';
 
-      /* 비교 결과 바로 아래 — 한 번의 탭으로 바로 교체 착용 */
-      h += '<button type="button" class="gd-btn equip" data-gd-act="equip">⚔ 이 장비로 교체 착용</button>';
+      /* 비교 결과 바로 아래 — 한 번의 탭으로 바로 교체 착용
+         · v2.11.1: 타 직업 전용 세트/악세사리는 경고 + 한 번 더 누르기 확인을 거친다 */
+      var selOther = itemIsOtherJob(it);
+      if (selOther) {
+        var ownCls = itemJobOwner(it);
+        var needConfirm = !!(gearDetail && gearDetail.confirmUid === d.uid);
+        h += '<div class="gd-warn">⚠ <b>타 직업 전용 장비</b> · ' + (ownCls ? ownCls.icon + ' ' + ownCls.name : '다른 직업') +
+          ' 전용입니다. 현재 직업 ' + cls.icon + ' ' + cls.name + '에게는 ' +
+          (gearSetDef(it) ? '세트 효과가 발동하지 않습니다.' : '직업 전용 +10% 보너스가 발동하지 않습니다.') +
+          (needConfirm ? '<br><b>한 번 더 누르면 그래도 장착합니다.</b>' : '<br>[교체 착용]을 누르면 한 번 더 확인합니다.') + '</div>';
+        h += '<button type="button" class="gd-btn equip warn" data-gd-act="equip">' +
+          (needConfirm ? '⚠ 그래도 타 직업 장비 장착' : '⚠ 타 직업 장비 · 교체 착용') + '</button>';
+      } else {
+        h += '<button type="button" class="gd-btn equip" data-gd-act="equip">⚔ 이 장비로 교체 착용</button>';
+      }
       h += '</div>';  // .gd-cmp
     }
 
@@ -4033,8 +4477,26 @@
     if (a === 'equip') {
       if (!d.uid) return;
       var slot = d.slot;
+      var bagIt = findBag(d.uid);
+      if (bagIt && itemIsOtherJob(bagIt) && (!gearDetail || gearDetail.confirmUid !== d.uid)) {
+        gearDetail.confirmUid = d.uid;
+        renderGearDetail();
+        log('⚠️ <b>타 직업 전용 장비</b> · ' + escapeHtml(bagIt.name) + ' — 현재 직업과 불일치해 세트 효과·전용 보너스가 발동하지 않습니다. 한 번 더 누르면 장착합니다.');
+        return;
+      }
       if (equipFromBag(d.uid)) {
         gearDetail = { slot: slot, uid: null };   // 교체 후에는 장착 중인 그 장비의 상세로 갱신
+        renderGearDetail();
+      }
+      return;
+    }
+    if (a === 'set-auto') {
+      var autoRes = setAutoEquip();
+      if (autoRes && autoRes.equipped) {
+        if (d.uid && findBag(d.uid)) { renderGearDetail(); }
+        else if (gearDetail && itemOf(gearDetail.slot)) { gearDetail = { slot: gearDetail.slot, uid: null }; renderGearDetail(); }
+        else closeGearDetail();
+      } else {
         renderGearDetail();
       }
       return;
@@ -5001,6 +5463,20 @@
     var WAVE_SC = { 1: 1.0, 2: 0.9, 3: 0.72, 4: 0.64, 5: 0.58 };   // 무리가 커질수록 개체는 작게
 
     var pet = { on: false, biteAt: -9, evo: 0, species: 'luke', fxAt: -9, fxKind: '' };
+
+    /* v2.11.1 — 풀강화(+MAX) 오라·스파크 임팩트
+       · 장착 중인 장비 중 하나라도 +ENH_MAX 면 켜진다 (무기 풀강화면 더 선명하게)
+       · 상태 객체·파티클 배열을 새로 만들지 않고 time 기반으로 그려 가법게 유지 */
+    var maxAuraStats = { frames: 0, rings: 0, sparks: 0 };
+    function maxEquipInfo() {
+      var cnt = 0, weaponMax = false, i;
+      for (i = 0; i < SLOT_IDS.length; i++) {
+        var sl0 = SLOT_IDS[i], it0 = g ? g[sl0] : null;
+        if (!it0 || !it0.name) continue;
+        if (clampPlus(it0.plus) >= ENH_MAX) { cnt++; if (sl0 === 'weapon') weaponMax = true; }
+      }
+      return { count: cnt, weaponMax: weaponMax, any: cnt > 0 };
+    }
 
     var fx = [], parts = [], texts = [], coins = [];
     var shakeAmt = 0, flashAmt = 0, gateFade = 0;
@@ -6745,6 +7221,70 @@
       }
     }
 
+    /* v2.11.1 — 풀강화(+MAX) 히어로 오라 링: 발밑 직업색·황금빛 글로우 + 회전 링 */
+    function drawMaxAura(x, gy, h) {
+      var mi = maxEquipInfo();
+      if (!mi.any) return;
+      var CS = clsSpec();
+      var col = CS.color || '#FFB347';
+      var gold = '#FFD76A';
+      var pulse = 0.78 + 0.22 * Math.sin(time * 3.4);
+      var r = h * (0.34 + 0.02 * Math.sin(time * 2.2));
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      var g1 = ctx.createRadialGradient(x, gy - h * 0.22, h * 0.04, x, gy - h * 0.22, r * 1.25);
+      g1.addColorStop(0, A(gold, 0.20 * pulse));
+      g1.addColorStop(0.45, A(col, 0.14 * pulse));
+      g1.addColorStop(1, A(col, 0));
+      ctx.fillStyle = g1;
+      ctx.beginPath(); ctx.ellipse(x, gy - h * 0.22, r * 1.05, r * 0.8, 0, 0, D2R); ctx.fill();
+      var rot = time * 0.9;
+      ctx.lineWidth = Math.max(1.4, h * 0.018);
+      ctx.strokeStyle = A(gold, 0.85 * pulse);
+      ctx.shadowColor = gold; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.ellipse(x, gy - 2, h * 0.30, h * 0.085, 0, rot, rot + Math.PI * 1.25); ctx.stroke();
+      ctx.strokeStyle = A(col, 0.85 * pulse); ctx.shadowColor = col;
+      ctx.beginPath(); ctx.ellipse(x, gy - 2, h * 0.30, h * 0.085, 0, rot + Math.PI, rot + Math.PI * 2.1); ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = Math.max(1, h * 0.012);
+      ctx.strokeStyle = A(mi.weaponMax ? '#FFFFFF' : gold, 0.35 + 0.25 * Math.sin(time * 4.1));
+      ctx.beginPath(); ctx.arc(x, gy - h * 0.42, h * 0.26, -Math.PI * 0.75 + rot * 0.4, -Math.PI * 0.25 + rot * 0.4); ctx.stroke();
+      ctx.restore();
+      maxAuraStats.frames++;
+      maxAuraStats.rings += 2;
+    }
+    /* v2.11.1 — 풀강화(+MAX) 반짝이는 스파크 파티클 (time 기반 · 4~10개로 가법게) */
+    function drawMaxSparks(x, gy, h) {
+      var mi = maxEquipInfo();
+      if (!mi.any) return;
+      var CS = clsSpec();
+      var col = CS.color || '#FFB347';
+      var n = reduced ? 4 : Math.min(10, 5 + mi.count);
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (var i = 0; i < n; i++) {
+        var ph = (time * (0.35 + (i % 3) * 0.08) + i * 0.37) % 1;
+        var ang = i * 2.399 + time * 0.6;
+        var rad = h * (0.16 + 0.2 * (i % 4) / 3) * (0.6 + ph * 0.6);
+        var px = x + Math.cos(ang) * rad;
+        var py = gy - h * 0.12 - ph * h * 0.62 + Math.sin(time * 2 + i) * h * 0.02;
+        var a = Math.sin(ph * Math.PI) * (0.55 + 0.35 * Math.sin(time * 5 + i * 1.7));
+        if (a <= 0.02) continue;
+        var sp = Math.max(1.2, h * (i % 3 === 0 ? 0.022 : 0.014));
+        ctx.fillStyle = (i % 2 === 0) ? A('#FFE9A8', a) : A(col, a);
+        ctx.shadowColor = (i % 2 === 0) ? '#FFD76A' : col;
+        ctx.shadowBlur = 6;
+        ctx.beginPath();
+        ctx.moveTo(px, py - sp * 2.1); ctx.lineTo(px + sp * 0.6, py - sp * 0.6);
+        ctx.lineTo(px + sp * 2.1, py); ctx.lineTo(px + sp * 0.6, py + sp * 0.6);
+        ctx.lineTo(px, py + sp * 2.1); ctx.lineTo(px - sp * 0.6, py + sp * 0.6);
+        ctx.lineTo(px - sp * 2.1, py); ctx.lineTo(px - sp * 0.6, py - sp * 0.6);
+        ctx.closePath(); ctx.fill();
+        maxAuraStats.sparks++;
+      }
+      ctx.restore();
+    }
+
     function drawHeroEntity() {
       var h = heroH(), gy = heroY();
       var d = heroDash();
@@ -6773,6 +7313,7 @@
         ctx.restore();
       }
 
+      drawMaxAura(x, gy, h);     // v2.11.1 풀강화 오라 링 (히어로 뒤)
       if (hero.down > 0.01) {
         ctx.save();
         ctx.translate(x, gy);
@@ -6783,6 +7324,7 @@
       } else {
         drawHero(x, gy, h, hero.flash, { swing: swing, run: (time - hero.atkAt) < 0.35, lift: leap });
       }
+      drawMaxSparks(x, gy, h);   // v2.11.1 풀강화 반짝임 스파크 (히어로 앞)
     }
 
     /* ── 몬스터 ───────────────────────────────────────────── */
@@ -10327,7 +10869,13 @@
                  /* v2.9 직업 검증용 */
                  heroClass: heroCls, heroSprite: clsArtKey(),
                  orbs: fk.orb || 0, meteors: fk.meteor || 0, arrows: fk.arrow || 0, xslash: fk.xslash || 0,
-                 flames: (function () { var n = 0; for (var pi = 0; pi < parts.length; pi++) if (parts[pi].k === 'flame') n++; return n; })()
+                 flames: (function () { var n = 0; for (var pi = 0; pi < parts.length; pi++) if (parts[pi].k === 'flame') n++; return n; })(),
+                 /* v2.11.1 풀강화(+MAX) 오라·스파크 검증용 */
+                 maxEquip: (function () {
+                   var mi = maxEquipInfo();
+                   return { count: mi.count, weaponMax: mi.weaponMax, any: mi.any, cls: heroCls, color: clsSpec().color,
+                            auraFrames: maxAuraStats.frames, rings: maxAuraStats.rings, sparks: maxAuraStats.sparks };
+                 })()
         };
       },
       /* v2.8 연출 직접 호출 (검증 · GM 데모용) */
@@ -11265,29 +11813,36 @@
     var jdef = (it && it.job && CLASSES[it.job]) ? CLASSES[it.job] : null;
     var jmeta = jdef ? JOB_ACC_META[it.job] : null;
     var match = !!(jdef && accIsMatch(it));
-    return '<div class="eq-slot' + (p > 0 ? ' up' : '') + (sdef ? ' setp' : '') +
-      (jdef ? ' accp' + (match ? ' acc-match' : '') : '') + '" data-eq-slot="' + slot +
+    var setMatch = !!(sdef && itemJobMatch(it));
+    var maxed = !!(it && it.name) && p >= ENH_MAX;      // v2.11.1 풀강화(+MAX) 임팩트
+    return '<div class="eq-slot' + (p > 0 ? ' up' : '') + (sdef ? ' setp' + (setMatch ? '' : ' set-mismatch') : '') +
+      (jdef ? ' accp' + (match ? ' acc-match' : ' acc-mismatch') : '') + (maxed ? ' maxed' : '') + '" data-eq-slot="' + slot +
       '" role="button" tabindex="0" aria-label="' + sd.label + ' ' + escapeHtml(it.name || '') + ' 상세 스탯 보기">' +
+      (maxed ? '<span class="eq-max">MAX</span>' : '') +
       '<i class="ico eq-ico art-' + gearIcon(slot, it) + '"></i>' +
       '<span class="eq-lb">' + sd.label + '</span>' +
       '<span class="eq-nm">' + escapeHtml(it.name || '-') + '</span>' +
-      (sdef ? '<span class="eq-set" style="color:' + sdef.color + '">' + sdef.icon + ' ' + (sdef.badge || '세트') + '</span>' : '') +
-      (jdef ? '<span class="eq-set" style="color:' + (match ? '#9CF0C8' : (jmeta ? jmeta.color : jdef.color)) + '">' +
-        (jmeta ? jmeta.icon : jdef.icon) + ' ' + jdef.name + (match ? ' +10%' : '') + '</span>' : '') +
+      (sdef ? '<span class="eq-set' + (setMatch ? '' : ' mismatch') + '" style="color:' + (setMatch ? sdef.color : '#FF8FA3') + '">' + sdef.icon + ' ' + (sdef.badge || '세트') + ' · ' + setClassBadge(sdef) + (setMatch ? '' : ' ⚠ 불일치') + '</span>' : '') +
+      (jdef ? '<span class="eq-set' + (match ? '' : ' mismatch') + '" style="color:' + (match ? '#9CF0C8' : (jmeta ? jmeta.color : jdef.color)) + '">' +
+        (jmeta ? jmeta.icon : jdef.icon) + ' ' + jdef.name + (match ? ' +10%' : ' 전용 ⚠ 불일치') + '</span>' : '') +
       '<span class="eq-pl">+' + p + '</span></div>';
   }
-  /* v2.9.1 장비 보관함(인벤토리) 한 칸 — 누르면 상세 스탯·비교 창이 열린다 */
+  /* v2.9.1 장비 보관함(인벤토리) 한 칸 — 누르면 상세 스탯·비교 창이 열린다
+     · v2.11.1: 세트/악세사리에 직업 배지(예: 🔮 법사 세트)와 타 직업 불일치 ⚠ 표시 */
   function bagCellHtml(it) {
     var slot = it.slot, p = clampPlus(it.plus);
     var wt = (slot === 'weapon' && it.type && WEAPON_TYPES[it.type]) ? WEAPON_TYPES[it.type] : null;
     var sdef = gearSetDef(it);
     var jdef = (it.job && CLASSES[it.job]) ? CLASSES[it.job] : null;
     var jmeta = jdef ? JOB_ACC_META[it.job] : null;
-    return '<button type="button" class="bag-cell b-' + it.grade + (sdef ? ' b-set' : '') + ((jdef || ACC_SLOT_IDS.indexOf(slot) >= 0) ? ' b-acc' : '') + '" data-bag="' + escapeHtml(it.uid) + '" aria-label="' + slotLabel(slot) + ' ' + escapeHtml(it.name) + ' 상세 보기">' +
+    var other = itemIsOtherJob(it);
+    var maxed = p >= ENH_MAX;                             // v2.11.1 풀강화(+MAX) 임팩트
+    return '<button type="button" class="bag-cell b-' + it.grade + (sdef ? ' b-set' : '') + ((jdef || ACC_SLOT_IDS.indexOf(slot) >= 0) ? ' b-acc' : '') + (other ? ' b-other' : '') + (maxed ? ' b-max' : '') + '" data-bag="' + escapeHtml(it.uid) + '" aria-label="' + slotLabel(slot) + ' ' + escapeHtml(it.name) + (other ? ' 타 직업 전용' : '') + (maxed ? ' 최대 강화' : '') + ' 상세 보기">' +
+      (maxed ? '<span class="bc-max">MAX</span>' : '') +
       '<i class="ico art-' + gearIcon(slot, it) + '"></i>' +
       '<span class="bc-slot">' + slotLabel(slot) + '</span>' +
-      (sdef ? '<span class="bc-type bc-set" style="color:' + sdef.color + '">' + sdef.icon + ' ' + (sdef.badge || '세트') + '</span>'
-        : (jdef ? '<span class="bc-type bc-set" style="color:' + (jmeta ? jmeta.color : jdef.color) + '">' + (jmeta ? jmeta.icon : jdef.icon) + ' ' + jdef.name + '</span>'
+      (sdef ? '<span class="bc-type bc-set' + (other ? ' mismatch' : '') + '" style="color:' + (other ? '#FF8FA3' : sdef.color) + '">' + sdef.icon + ' ' + (sdef.badge || '세트') + ' · ' + setClassBadge(sdef) + (other ? ' ⚠' : '') + '</span>'
+        : (jdef ? '<span class="bc-type bc-set' + (other ? ' mismatch' : '') + '" style="color:' + (other ? '#FF8FA3' : (jmeta ? jmeta.color : jdef.color)) + '">' + (jmeta ? jmeta.icon : jdef.icon) + ' ' + jdef.name + ' 전용' + (other ? ' ⚠' : '') + '</span>'
         : (wt ? '<span class="bc-type">' + wt.label + '</span>' : ''))) +
       '<span class="bc-grade g-' + it.grade + '" title="' + it.grade + '"></span>' +
       '<span class="bc-plus">+' + p + '</span></button>';
@@ -11317,6 +11872,82 @@
       '<span>' + label + '</span><b>' + val + '</b></div>';
   }
 
+  /* v2.11.1 전설 장비 합성 카드 — 8슬롯 선택 · 재료/비용/직업 맞춤 후보 미리보기 */
+  function legendSynthCardHtml() {
+    var plan = legendSynthPlan(legendSlot()), c = plan.candidates, i, h = '';
+    h += '<div class="cf lg-card" id="legendSynthCard"><div class="cf-title">🔥 전설 장비 합성</div>';
+    /* 부위 선택 — 8슬롯 */
+    h += '<div class="lg-slots">';
+    for (i = 0; i < SLOTS.length; i++) {
+      var sl = SLOTS[i];
+      h += '<button type="button" class="lg-slot' + (sl.id === plan.slot ? ' on' : '') + '" data-lg-slot="' + sl.id + '" aria-pressed="' + (sl.id === plan.slot ? 'true' : 'false') + '">' +
+        '<i>' + sl.icon + '</i><span>' + sl.label + '</span></button>';
+    }
+    h += '</div>';
+    /* v2.11.1 — 현재 직업 전용 세트 피스 확정 제작 토글 (세트 6부위) */
+    if (plan.canForce) {
+      h += '<button type="button" class="lg-force' + (plan.setForce ? ' on' : '') + '" data-lg-force="1" aria-pressed="' + (plan.setForce ? 'true' : 'false') + '">' +
+        '<span class="lf-box">✓</span>' +
+        '<span class="lf-tx"><b>✨ 세트 피스 확정 제작</b>' +
+        '<small>' + c.setIcon + ' ' + escapeHtml(c.setName) + ' — ' + heroClass().icon + ' ' + heroClass().name + ' 전용 · 전설 룬석 ' + LEGEND_SYNTH.setForceRune + '개 추가</small></span>' +
+        '<b class="lf-rune">🔷 ' + fmt(plan.rune4) + ' / ' + plan.forceNeed + '</b></button>';
+    } else {
+      h += '<div class="lg-noforce">🔮 ' + slotLabel(plan.slot) + ' 부위는 악세사리 — <b>' + heroClass().icon + ' ' + heroClass().name + ' 직업 특화 전설 100%</b>로 맞춤 제작됩니다 (세트 피스 없음)</div>';
+    }
+    /* 결과 미리보기 — 현재 직업 맞춤 전설 후보 */
+    h += '<div class="lg-out-box">' +
+      '<div class="lg-out-ico"><i class="ico art-' + gearIcon(plan.slot, null) + '"></i></div>' +
+      '<div class="lg-out-tx">' +
+        '<b>' + c.clsIcon + ' ' + c.clsName + ' 맞춤 전설 · ' + slotLabel(plan.slot) + '</b>' +
+        '<span class="lg-kind">' + escapeHtml(c.kind) + (c.setChance && !c.forced ? ' · 세트 ' + Math.round(c.setChance * 100) + '%' : '') + '</span>' +
+        (c.setName ? '<em class="lg-set">' + c.setIcon + ' ' + escapeHtml(c.setName) + ' <small>' + (c.forced ? '세트 확정 100%' : '세트 ' + Math.round(LEGEND_SYNTH.setChance * 100) + '%') + '</small></em>' : '') +
+        '<div class="lg-cand">' + c.names.map(function (n) { return '<span>' + escapeHtml(n) + '</span>'; }).join('') + '</div>' +
+      '</div></div>';
+    /* 재료 3칸 → 결과 */
+    h += '<div class="synth-body lg-body">';
+    h += '<div class="synth-mat-col">';
+    for (i = 0; i < plan.need; i++) {
+      var mit = plan.use[i];
+      h += '<div class="synth-slot' + (mit ? ' ok' : '') + '"' + (mit ? ' title="' + escapeHtml('[' + mit.grade + '] ' + slotLabel(mit.slot) + ' ' + mit.name) + '"' : '') + '>' +
+        (mit ? '<i class="ico art-' + gearIcon(mit.slot, mit) + '"></i><span class="n">+' + clampPlus(mit.plus) + '</span>' : '') + '</div>';
+    }
+    h += '</div>';
+    h += '<div class="synth-arrow">▶</div>';
+    h += '<div class="synth-out lg-result"><b>' + (plan.setForce ? '세트' : '전설') + '</b><span class="synth-best">' + (plan.setForce ? '확정 100%' : '확정 100%') + '</span></div>';
+    h += '</div>';
+    /* 보유/필요 — 재료 · 룬석 · 골드 */
+    h += '<div class="synth-meta lg-meta">' +
+      '<span class="' + (plan.have >= plan.need ? 'hi' : '') + '">영웅 장비 <b>' + plan.have + '</b> / ' + plan.need + '</span>' +
+      '<span class="' + (plan.runes >= plan.runeNeed ? 'hi' : '') + '">' + RUNE_LABEL[plan.runeTier] + ' <b>' + fmt(plan.runes) + '</b> / ' + plan.runeNeed + '</span>' +
+      (plan.setForce ? '<span class="' + (plan.rune4 >= plan.forceNeed ? 'hi' : '') + '">' + RUNE_LABEL[4] + ' <b>' + fmt(plan.rune4) + '</b> / ' + plan.forceNeed + '</span>' : '') +
+      '<span class="' + (g.gold >= plan.gold ? 'hi' : '') + '">골드 <b>' + fmt(g.gold) + '</b> / ' + fmt(plan.gold) + '</span>' +
+      '</div>';
+    /* 소모될 재료 목록 / 보호 현황 */
+    if (plan.use.length) {
+      h += '<div class="lg-mats">';
+      for (i = 0; i < plan.use.length; i++) {
+        var u = plan.use[i];
+        h += '<span class="lg-chip c-' + u.grade + '">[' + u.grade + '] ' + slotLabel(u.slot) + ' · ' + escapeHtml(u.name) + '</span>';
+      }
+      h += '</div>';
+    }
+    var kept = plan.pool.keptEquipped + plan.pool.keptSet + plan.pool.keptPlus;
+    h += '<div class="lg-note">보관함 영웅 장비 ' + plan.pool.owned + '개 · ' +
+      (kept ? '보호 제외 ' + kept + '개 (장착 ' + plan.pool.keptEquipped + ' · 세트 ' + plan.pool.keptSet + ' · 강화(+) ' + plan.pool.keptPlus + ')' : '보호 제외 0개') + '</div>';
+    h += '<button type="button" class="synth-go lg-go" data-lg-go="1"' + (plan.canGo ? '' : ' disabled') + '>' +
+      (plan.canGo ? (plan.setForce ? '🔥 전설 세트 합성 · 💰 ' + fmt(plan.gold) : '🔥 전설 장비 합성 · 💰 ' + fmt(plan.gold))
+        : (plan.lackMat > 0 ? '영웅 장비 부족 · ' + plan.have + '/' + plan.need + ' (보관함)'
+          : (plan.lackRune > 0 ? RUNE_LABEL[plan.runeTier] + ' 부족 · ' + fmt(plan.runes) + '/' + plan.runeNeed
+            : (plan.lackForce > 0 ? RUNE_LABEL[4] + ' 부족 · ' + fmt(plan.rune4) + '/' + plan.forceNeed
+              : '골드 부족 · 💰 ' + fmt(plan.gold))))) +
+      '</button>';
+    h += '<div class="hint">영웅 등급 보관함 장비 ' + plan.need + '개 + ' + RUNE_LABEL[plan.runeTier] + ' ' + plan.runeNeed + '개 + 💰' + fmt(plan.gold) +
+      ' → 선택한 부위의 <b>현재 직업 맞춤 전설</b> 100% 확정 · 세트 6부위는 ' + Math.round(LEGEND_SYNTH.setChance * 100) +
+      '%로 직업 전용 세트 피스, [✨ 세트 피스 확정 제작]을 켜면 전설 룬석 ' + LEGEND_SYNTH.setForceRune + '개로 100% 확정 · 장착 중 · 세트 · 강화(+) 장비는 재료에서 자동 제외</div>';
+    h += '</div>';
+    return h;
+  }
+
   /* 장비 3슬롯 · 합성 · 강화 · 소환 · 천장 */
   function panelGear() {
     var i, h = '';
@@ -11329,6 +11960,7 @@
     h += '<div class="panel-head"><span class="panel-title">장비 · 합성</span>' +
       '<span class="panel-sub">전투력 ' + fmt(combatPower()) + ' · 🎴 ' + fmt(g.ticket || 0) + '</span></div>';
     h += setSummaryBarHtml();      // v2.10 직업별 세트 효과 요약
+    h += setAutoEquipBarHtml();    // v2.11.1 ✨ 내 직업 세트 자동 장착
 
     /* ── 1. 장비 합성 (룬석 3개 + 골드 → 상위 등급) ── */
     h += '<div class="cf"><div class="cf-title">장비 합성</div>';
@@ -11336,7 +11968,7 @@
     for (i = 0; i < SYNTH.length; i++) {
       var stx = SYNTH[i];
       h += '<button type="button" class="synth-tab' + (stx.tier === tier ? ' on' : '') + '" data-synth="' + stx.tier + '">' +
-        ['I', 'II', 'III'][i] + '<small>' + stx.from + ' → ' + stx.to + '</small></button>';
+        SYNTH_ROMAN[i] + '<small>' + stx.from + ' → ' + stx.to + '</small></button>';
     }
     h += '</div>';
 
@@ -11367,6 +11999,9 @@
       '</button>';
     h += '</div>';
 
+    /* ── 1-B. v2.11.1 🔥 전설 장비 합성 (8슬롯 선택 · 영웅 장비 3개 → 직업 맞춤 전설) ── */
+    h += legendSynthCardHtml();
+
     /* ── 2. 장비 장착 + 능력치 표 ── */
     h += '<div class="cf"><div class="cf-title">장비 장착</div>';
     /* v2.11 8슬롯 — 좌 4(무기·투구·갑옷·장갑) / 우 4(부츠·아티팩트·목걸이·반지) */
@@ -11395,7 +12030,7 @@
       '<span class="c">' + fmt(g.essence || 0) + '</span></div>';
     for (i = 0; i < SLOTS.length; i++) {
       var gsl = SLOTS[i].id, git = itemOf(gsl);
-      h += '<div class="gem-cell filled gear-cell" data-gear="' + gsl + '" role="button" tabindex="0" title="' + escapeHtml(git.name || '') + ' 상세 스탯 보기">' +
+      h += '<div class="gem-cell filled gear-cell' + (plusOf(gsl) >= ENH_MAX ? ' maxed' : '') + '" data-gear="' + gsl + '" role="button" tabindex="0" title="' + escapeHtml(git.name || '') + ' 상세 스탯 보기">' +
         '<i class="ico art-' + gearIcon(gsl, git) + '"></i>' +
         '<span class="c">+' + plusOf(gsl) + '</span></div>';
     }
@@ -11404,13 +12039,28 @@
 
     /* ── v2.9.1 장비 인벤토리 · 보관함 (미장착 장비 — 눌러서 비교 · 교체) ── */
     /* v2.10.1 깨진 항목(null · 이름/부위 없음)은 그리지 않는다 — 분해 후 렌더가 깨지지 않게 */
-    var bagRaw = bagList(), bagArr = [];
+    var bagRaw = bagList(), bagArr = [], bagShown = [], hiddenOther = 0, otherTotal = 0;
     for (i = 0; i < bagRaw.length; i++) {
       if (bagRaw[i] && bagRaw[i].name && bagRaw[i].slot) bagArr.push(bagRaw[i]);
+    }
+    for (i = 0; i < bagArr.length; i++) if (itemIsOtherJob(bagArr[i])) otherTotal++;
+    for (i = 0; i < bagArr.length; i++) {
+      if (bagFilterMode() === 'myjob' && itemIsOtherJob(bagArr[i])) { hiddenOther++; continue; }
+      bagShown.push(bagArr[i]);
     }
     h += '<div class="cf"><div class="cf-title">장비 인벤토리 · 보관함</div>';
     h += '<div class="sect sect-row" style="margin-top:0"><span>미장착 장비 <b>' + bagArr.length + '</b> / ' + BAG_MAX + '</span>' +
       '<span style="font-size:8px;color:var(--muted);letter-spacing:0">눌러서 현재 장비와 비교 · 교체 착용</span></div>';
+    /* v2.11.1 — 보관함 필터: 전체 / 내 직업 세트만 (타 직업 전용 숨김) */
+    var myClsF = heroClass();
+    h += '<div class="bag-filter">' +
+      '<button type="button" class="bf-btn' + (bagFilterMode() !== 'myjob' ? ' on' : '') + '" data-bag-filter="all">전체 <b>' + bagArr.length + '</b></button>' +
+      '<button type="button" class="bf-btn' + (bagFilterMode() === 'myjob' ? ' on' : '') + '" data-bag-filter="myjob">' +
+        myClsF.icon + ' 내 직업 세트만' +
+        (bagFilterMode() === 'myjob'
+          ? (hiddenOther ? ' <b>타 직업 ' + hiddenOther + '개 숨김</b>' : ' <b>전부 내 직업</b>')
+          : (otherTotal ? ' <b>타 직업 ' + otherTotal + '개 제외</b>' : '')) +
+      '</button></div>';
     /* v2.10.1 장비 일괄 분해 — 등급 프리셋으로 한 번에 정리 */
     h += '<div class="bag-tools"><button type="button" class="bulk-open" data-bm-open="1"' + (bagArr.length ? '' : ' disabled') + '>' +
       '<span class="bo-ico">♻️</span> 일괄 분해' +
@@ -11418,8 +12068,11 @@
     h += '<div class="bag-grid">';
     if (!bagArr.length) {
       h += '<div class="bag-empty">보관 중인 장비가 없습니다.<br>소환 · 합성에서 나온 미장착 장비가 여기에 쌓입니다.</div>';
+    } else if (!bagShown.length) {
+      h += '<div class="bag-empty">' + myClsF.icon + ' 내 직업(' + myClsF.name + ') 전용 세트·악세사리가 보관함에 없습니다.<br>' +
+        '타 직업 전용 ' + hiddenOther + '개는 숨겨져 있습니다(자동 장착·보호 대상). [전체]를 누르면 모두 보입니다.</div>';
     } else {
-      for (i = 0; i < bagArr.length; i++) h += bagCellHtml(bagArr[i]);
+      for (i = 0; i < bagShown.length; i++) h += bagCellHtml(bagShown[i]);
     }
     h += '</div></div>';
 
@@ -11436,7 +12089,7 @@
       var cost = enhCost(sl.id), maxed = p >= ENH_MAX;
       var useBless = blessOn() && p >= BLESS_FROM && !maxed;
       var rate2 = Math.min(0.99, enhRate(sl.id) + (useBless ? BLESS_RATE : 0));
-      h += '<div class="gear" data-gear="' + sl.id + '" role="button" tabindex="0" aria-label="' + sl.label + ' 상세 스탯 보기"><div class="g-ic"><i class="ico art-' + gearIcon(sl.id, it) + '"></i></div>' +
+      h += '<div class="gear' + (maxed ? ' maxed' : '') + '" data-gear="' + sl.id + '" role="button" tabindex="0" aria-label="' + sl.label + ' 상세 스탯 보기"><div class="g-ic"><i class="ico art-' + gearIcon(sl.id, it) + '"></i></div>' +
         '<div class="g-tx"><div class="g-slot">' + sl.label.toUpperCase() + ' · +' + p + '/' + ENH_MAX + ' <span class="g-go">상세 ›</span></div>' +
         '<div class="g-nm">' + escapeHtml(it.name || '-') +
         ' <span class="grade g-' + it.grade + '">' + it.grade + '</span>' +
@@ -11448,7 +12101,7 @@
         '<div class="g-pips">' + pipHtml(p, ENH_MAX) + '</div></div>' +
         '<div class="enh">' +
         (maxed
-          ? '<span class="owned">MAX</span>'
+          ? '<span class="owned max-badge">👑 MAX</span>'
           : '<button type="button" class="btn gold" data-enh="' + sl.id + '"' + (g.gold < cost ? ' disabled' : '') + '>💰 ' + fmt(cost) + '</button>' +
             '<small>성공 ' + Math.round(rate2 * 100) + '%' + (useBless ? ' <em style="font-style:normal;color:var(--gold)">+15</em>' : '') + '</small>') +
         '</div></div>';
@@ -11497,7 +12150,8 @@
     h += '<div class="hint">👆 장착 슬롯 · 보석 인벤토리 · 보관함 · 강화 목록 · 소환 결과의 장비를 누르면 상세 스탯과 비교 창이 열립니다<br>' +
       '세트: 직업별 전용 6피스(무기·투구·갑옷·장갑·부츠·아티팩트) · 2·4·6세트 효과는 그 직업이 착용할 때만 발동<br>' +
       '악세사리(아티팩트·목걸이·반지): 직업별 특화 60종 + 일반 20종 · 악세사리 소환 시 55%로 현재 직업 전용이 등장하며 직업 일치 시 모든 능력치 +10% + 직업 추가 옵션<br>' +
-      '합성: 룬석 3개 + 골드 → 상위 등급 장비 확정 제작 (I 100% · II 65% · III 40%, 축복의 정수 +15%)<br>' +
+      '합성: 룬석 3개 + 골드 → 상위 등급 장비 제작 (I 100% · II 65% · III 40% · IV 영웅→전설 50%, 축복의 정수 +15%)<br>' +
+      '🔥 전설 장비 합성: 보관함 영웅 장비 3개 + 상급 룬석 3개 + 💰12,000 → 선택한 8슬롯 부위의 현재 직업 맞춤 전설 100% 확정 (세트 부위 40% 직업 전용 세트 · 장착 중/세트/강화(+) 자동 제외)<br>' +
       '룬석: 몬스터 처치 12% · 보스 확정 2개 · 층이 높을수록 상위 룬석<br>' +
       '등급: 일반 55% · 고급 28% · 희귀 12% · 영웅 4.5% · 전설 0.5%<br>' +
       '강화: +0 96% → +' + ENH_MAX + ' 30% · 실패해도 단계는 내려가지 않습니다<br>' +
@@ -12255,15 +12909,16 @@
     return it;
   }
 
-  /* 슬롯별 장비 1개 생성 — 등급이 높을수록, 층이 높을수록 강해진다 */
-  function rollGear(slot, forceGrade) {
+  /* 슬롯별 장비 1개 생성 — 등급이 높을수록, 층이 높을수록 강해진다
+     · opts.noSet (v2.11.1): 전설 세트 피스 확률(18%)을 건너뛰고 일반 전설만 만든다 */
+  function rollGear(slot, forceGrade, opts) {
     var gr = forceGrade ? gradeOf(forceGrade) : null;
     if (!gr) gr = pickGrade(false);
     var st = g.stage, sc = gr.scale, it, names, name;
     /* v2.9 — 무기 4계열(대검 · 마법 지팡이 · 장궁 · 쌍단검) 중 하나 + 3계열 이상의 부위별 새 장비 */
     if (SLOT_IDS.indexOf(slot) < 0) slot = 'weapon';
     /* v2.10 — 전설 등급이면 일정 확률로 현재 직업 전용 세트 피스 등장 (세트는 6부위 유지) */
-    if (gr.g === '전설' && SET_SLOT_IDS.indexOf(slot) >= 0 && Math.random() < SET_DROP_CHANCE) return setPiece(slot, classSetId());
+    if (gr.g === '전설' && SET_SLOT_IDS.indexOf(slot) >= 0 && !(opts && opts.noSet) && Math.random() < SET_DROP_CHANCE) return setPiece(slot, classSetId());
     /* v2.11 — 악세사리 3부위(아티팩트 · 목걸이 · 반지)는 일정 확률로 현재 직업 전용 특화 악세사리 등장 */
     if (ACC_SLOT_IDS.indexOf(slot) >= 0) {
       if (Math.random() < JOB_ACC_CHANCE) return rollJobAcc(slot, gr.g);
@@ -12558,6 +13213,7 @@
       '<button type="button" class="gm-btn" data-gm="rune1" data-gm-grant="rune1">🔷 하급 룬석 +30 <small>합성 I</small></button>' +
       '<button type="button" class="gm-btn" data-gm="rune2" data-gm-grant="rune2">🔷 중급 룬석 +30 <small>합성 II</small></button>' +
       '<button type="button" class="gm-btn" data-gm="rune3" data-gm-grant="rune3">🔷 상급 룬석 +30 <small>합성 III</small></button>' +
+      '<button type="button" class="gm-btn" data-gm="rune4" data-gm-grant="rune4">🔷 전설 룬석 +30 <small>합성 IV · 전설</small></button>' +
       '<button type="button" class="gm-btn" data-gm="essence" data-gm-grant="essence">🔮 축복의 정수 +10 <small>성공률 +15%</small></button>' +
       '</div>' +
       '<div class="hint" style="margin-top:5px">재화 버튼은 <b>꾹 누르고 있으면</b> 누르는 즉시 1회 지급된 뒤 0.26초부터 계속 연속 지급됩니다. 손을 떼면 멈춥니다.</div>';
@@ -12625,6 +13281,14 @@
       '</div>' +
       '<div class="hint" style="margin-top:5px">세트 효과는 세트의 직업과 현재 직업이 일치할 때만 발동합니다(2·4·6피스). 지금: ' +
         escapeHtml(setBonusText() || '장착된 세트 없음') + '</div>';
+
+    h += '<div class="gm-sect">05-D · 전설 장비 합성 테스트 (v2.11.1)</div><div class="gm-grid">' +
+      '<button type="button" class="gm-btn gold" data-gm="legend-kit">🧪 전설 합성 테스트 세트 <small>영웅 장비 3 + 상급 룬석 3 + 전설 룬석 1 + 💰12,000</small></button>' +
+      '<button type="button" class="gm-btn" data-gm="hero-weapon">⚔️ 영웅 무기 3개 <small>보관함 지급</small></button>' +
+      '<button type="button" class="gm-btn" data-gm="hero-armor">🛡️ 영웅 방어구 3개 <small>투구 · 갑옷 · 부츠</small></button>' +
+      '<button type="button" class="gm-btn" data-gm="hero-acc">📿 영웅 악세사리 3개 <small>아티팩트 · 목걸이 · 반지</small></button>' +
+      '</div>' +
+      '<div class="hint" style="margin-top:5px">테스트 세트: 보관함에 영웅 장비 3개(무기·투구·갑옷) + 상급 룬석 3개 + 전설 룬석 1개 + 골드 12,000을 한 번에 지급합니다. GM 콘솔을 닫고 장비 탭 맨 위 <b>[🔥 전설 장비 합성]</b>에서 원하는 부위를 골라 합성하세요. 8슬롯(무기·투구·갑옷·장갑·부츠·아티팩트·목걸이·반지) 전부 지원 · [✨ 세트 피스 확정 제작]을 켜면 전설 룬석 1개로 현재 직업 전용 세트 피스를 100% 확정 생성 · 장착 중·세트·강화(+) 장비는 자동 제외됩니다.</div>';
 
     h += '<div class="gm-sect">06 · 헌터 닉네임</div>' +
       '<div class="gm-row"><input class="input" id="gmNameInput" maxlength="8" value="' + escapeHtml(g.heroName) + '" placeholder="닉네임 (예: ' + HERO_NAME_DEFAULT + ')">' +
@@ -12767,7 +13431,7 @@
   var GM_HOLD_SWALLOW_MS = 450;
   var gmHold = { active: false, kind: '', count: 0, timer: 0, swallow: false, swallowTimer: 0, startedAt: 0, nextAt: 0, btn: null };
   var GM_GRANT_KIND = { 'grant-gem': 'gem', 'grant-gold': 'gold', 'grant-ticket': 'ticket', 'grant-charm': 'charm',
-                        'rune1': 'rune1', 'rune2': 'rune2', 'rune3': 'rune3', 'essence': 'essence' };
+                        'rune1': 'rune1', 'rune2': 'rune2', 'rune3': 'rune3', 'rune4': 'rune4', 'essence': 'essence' };
 
   function gmGrantKind(act) {
     return Object.prototype.hasOwnProperty.call(GM_GRANT_KIND, act || '') ? GM_GRANT_KIND[act] : '';
@@ -12781,6 +13445,7 @@
     if (kind === 'rune1') return '🔷 하급 룬석 +30';
     if (kind === 'rune2') return '🔷 중급 룬석 +30';
     if (kind === 'rune3') return '🔷 상급 룬석 +30';
+    if (kind === 'rune4') return '🔷 전설 룬석 +30';
     if (kind === 'essence') return '🔮 축복의 정수 +10';
     return '';
   }
@@ -12796,6 +13461,7 @@
     else if (kind === 'rune1') addRune(1, 30);
     else if (kind === 'rune2') addRune(2, 30);
     else if (kind === 'rune3') addRune(3, 30);
+    else if (kind === 'rune4') addRune(4, 30);
     else if (kind === 'essence') g.essence = (g.essence || 0) + 10;
     return label;
   }
@@ -13173,6 +13839,45 @@
     return true;
   }
 
+  /* v2.11.1 GM — 전설 장비 합성 테스트용 영웅 장비 지급 · 테스트 키트 */
+  function gmGrantHeroGears(slots, perSlot) {
+    if (!gm.authed) return 0;
+    var list = (slots && slots.length) ? slots : ['weapon'], i, r, it, n = 0, uid;
+    perSlot = Math.max(1, Math.min(5, perSlot || 1));
+    for (r = 0; r < perSlot; r++) {
+      for (i = 0; i < list.length; i++) {
+        var sl = SLOT_IDS.indexOf(list[i]) >= 0 ? list[i] : 'weapon';
+        it = rollGear(sl, '영웅', { noSet: true });
+        uid = bagPush(sl, it);
+        if (uid) n++;
+      }
+    }
+    return n;
+  }
+  function gmGrantHeroGear(slots) {
+    if (!gm.authed) return false;
+    var list = (slots && slots.length) ? slots : ['weapon'];
+    var n = gmGrantHeroGears(list, 1);
+    if (!n) { gmSetMsg('보관함이 가득 차 영웅 장비를 넣지 못했습니다.'); if (gm.uiOpen) renderGm(); return false; }
+    save(); renderHud(); renderPanel();
+    gmSetMsg('영웅 장비 ' + n + '개 보관함 지급 · ' + list.map(function (s) { return slotLabel(s); }).join(' · '));
+    banner('👑 GM · 영웅 장비 지급', n + '개 → 보관함');
+    if (gm.uiOpen) renderGm();
+    return true;
+  }
+  function gmLegendKit() {
+    if (!gm.authed) return false;
+    var n = gmGrantHeroGears(['weapon', 'helmet', 'armor'], 1);
+    addRune(LEGEND_SYNTH.runeTier, LEGEND_SYNTH.runeNeed);
+    addRune(4, LEGEND_SYNTH.setForceRune);
+    g.gold += LEGEND_SYNTH.gold;
+    save(); renderHud(); renderPanel();
+    gmSetMsg('전설 합성 테스트 세트 지급 · 영웅 장비 ' + n + '개 + ' + RUNE_LABEL[LEGEND_SYNTH.runeTier] + ' ' + LEGEND_SYNTH.runeNeed + '개 + ' + RUNE_LABEL[4] + ' ' + LEGEND_SYNTH.setForceRune + '개 + 💰' + fmt(LEGEND_SYNTH.gold) + ' — 장비 탭 [🔥 전설 장비 합성]에서 합성하세요.');
+    banner('👑 GM · 전설 합성 테스트 세트', '영웅 장비 ' + n + ' + 상급 룬석 ' + LEGEND_SYNTH.runeNeed + ' + 전설 룬석 ' + LEGEND_SYNTH.setForceRune + ' + 💰' + fmt(LEGEND_SYNTH.gold));
+    if (gm.uiOpen) renderGm();
+    return true;
+  }
+
   function gmResetSave() {
     if (!gm.resetArmed) {
       gm.resetArmed = true;
@@ -13259,6 +13964,11 @@
     if (act === 'set-current') { gmGrantSet(classSetId()); return true; }
     if (act === 'set-off') { gmReleaseSet(); return true; }
     if (act.indexOf('set-') === 0 && GEAR_SETS[act.slice(4)]) { gmGrantSet(act.slice(4)); return true; }
+    /* v2.11.1 GM — 전설 장비 합성 테스트 */
+    if (act === 'legend-kit') { gmLegendKit(); return true; }
+    if (act === 'hero-weapon') return gmGrantHeroGear(['weapon', 'weapon', 'weapon']);
+    if (act === 'hero-armor') return gmGrantHeroGear(['helmet', 'armor', 'boots']);
+    if (act === 'hero-acc') return gmGrantHeroGear(['artifact', 'necklace', 'ring']);
     if (act === 'reset-save') { gmResetSave(); return true; }
     if (act === 'exit-gm') { gmExitToNormal(); return true; }
     return false;
@@ -13500,6 +14210,29 @@
     }
     var synGo = closestAttr(e.target, 'data-synth-go');
     if (synGo) { synthesize(parseInt(synGo.getAttribute('data-synth-go'), 10)); return; }
+    /* v2.11.1 전설 장비 합성 — 부위 선택 · 합성 실행 */
+    var lgSlotEl = closestAttr(e.target, 'data-lg-slot');
+    if (lgSlotEl) {
+      var lgs = lgSlotEl.getAttribute('data-lg-slot');
+      if (SLOT_IDS.indexOf(lgs) >= 0) { g.legendSlot = lgs; save(); renderPanel(); }
+      return;
+    }
+    var lgGoEl = closestAttr(e.target, 'data-lg-go');
+    if (lgGoEl) { legendSynthesize(legendSlot()); return; }
+    var lgForceEl = closestAttr(e.target, 'data-lg-force');
+    if (lgForceEl) {
+      g.legendSetForce = !g.legendSetForce;
+      save(); renderPanel();
+      log(g.legendSetForce
+        ? '✨ <b>세트 피스 확정 제작</b> ON · 세트 6부위 합성 시 ' + RUNE_LABEL[4] + ' ' + LEGEND_SYNTH.setForceRune + '개를 추가로 쓰고 ' + heroClass().icon + ' ' + heroClass().name + ' 전용 세트 피스를 100% 확정 생성합니다.'
+        : '✨ 세트 피스 확정 제작을 껐습니다 · 세트 부위는 ' + Math.round(LEGEND_SYNTH.setChance * 100) + '% 확률로 나옵니다.');
+      return;
+    }
+    /* v2.11.1 — ✨ 내 직업 세트 자동 장착 · 보관함 필터 */
+    var setAutoEl = closestAttr(e.target, 'data-set-auto');
+    if (setAutoEl) { setAutoEquip(); return; }
+    var bagFilterEl = closestAttr(e.target, 'data-bag-filter');
+    if (bagFilterEl) { setBagFilter(bagFilterEl.getAttribute('data-bag-filter')); renderPanel(); return; }
     var ess = closestAttr(e.target, 'data-essence');
     if (ess) {
       g.synthEss = !(g.synthEss !== false);
@@ -13879,6 +14612,26 @@
       synthCanGo: synthCanGo,
       runeOf: runeOf,
       addRune: addRune,
+      /* v2.11.1 전설 장비 합성 (8슬롯 선택 · 직업 맞춤 전설) */
+      legendSynth: legendSynthesize,
+      legendSynthPlan: legendSynthPlan,
+      legendSynthPool: legendSynthPool,
+      legendSynthCandidates: legendSynthCandidates,
+      legendSynthCardHtml: legendSynthCardHtml,
+      legendSynthSpec: function () { return LEGEND_SYNTH; },
+      rollLegendSlot: rollLegendSlot,
+      legendSlot: legendSlot,
+      synthCount: function () { return SYNTH.length; },
+      synthSpec: synthSpec,
+      /* v2.11.1 직업군 맞춤 세트 자동 장착 · 보관함 필터 */
+      setAutoEquip: setAutoEquip,
+      setAutoEquipPlan: setAutoEquipPlan,
+      setAutoCandidates: setAutoCandidates,
+      itemJobMatch: itemJobMatch,
+      itemIsOtherJob: itemIsOtherJob,
+      itemJobOwner: itemJobOwner,
+      bagFilter: bagFilterMode,
+      setBagFilter: setBagFilter,
       magicPower: magicPower,
       useSkill: useSkill,
       skillLv: skillLv,
@@ -14178,6 +14931,8 @@
       toggleAtk10: gmToggleAtk10,
       setGrant: gmGrantSet,
       releaseSet: gmReleaseSet,
+      grantHeroGear: gmGrantHeroGear,
+      legendKit: gmLegendKit,
       enhanceAll: gmEnhanceAll,
       skillAll: gmSkillAll,
       resetSave: gmResetSave,
