@@ -1041,6 +1041,148 @@
   .eq-slot .eq-ico{width:30px;height:30px;background-size:contain;background-repeat:no-repeat;background-position:center;
     filter:drop-shadow(0 2px 5px rgba(0,0,0,.9))}
 
+  /* ══ v2.9.1 장비 상세 스탯 모달 · 비교 착용 · 보관함(인벤토리) ═══════ */
+  .eq-slot[data-eq-slot]{cursor:pointer}
+  .eq-slot[data-eq-slot]:active{transform:scale(.97)}
+  .eq-tip{margin-top:5px;text-align:center;font-size:8.5px;color:var(--muted);
+    font-family:'Pretendard',sans-serif;letter-spacing:.01em}
+  .gear[data-gear]{cursor:pointer}
+  .gear[data-gear]:active{background:rgba(255,180,120,.06)}
+  .gear .g-go{margin-left:4px;font-size:7.5px;color:var(--gold);opacity:.85;letter-spacing:0;white-space:nowrap}
+  .gem-cell.gear-cell{cursor:pointer}
+  .gem-cell.gear-cell:active{transform:scale(.94)}
+  .bag-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px}
+  .bag-cell{position:relative;aspect-ratio:1/1;border-radius:8px;padding:0;cursor:pointer;overflow:hidden;
+    border:1px solid rgba(61,47,36,.95);display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 38%,rgba(255,150,80,.12),transparent 72%),
+      linear-gradient(180deg,#181210,#0A0706);
+    box-shadow:inset 0 0 9px rgba(0,0,0,.9);font-family:inherit;color:var(--ink)}
+  .bag-cell:active{transform:scale(.95)}
+  .bag-cell .ico{width:66%;height:66%;filter:drop-shadow(0 2px 4px rgba(0,0,0,.85))}
+  .bag-cell.b-고급{border-color:rgba(53,227,165,.55)}
+  .bag-cell.b-희귀{border-color:rgba(59,225,255,.55)}
+  .bag-cell.b-영웅{border-color:rgba(167,139,250,.62);box-shadow:inset 0 0 12px rgba(167,139,250,.16)}
+  .bag-cell.b-전설{border-color:rgba(255,201,77,.72);box-shadow:inset 0 0 14px rgba(255,201,77,.22),0 0 10px rgba(255,201,77,.14)}
+  .bag-cell .bc-slot{position:absolute;left:3px;top:2px;font-size:6.5px;font-weight:800;color:#FFD9B4;
+    text-shadow:0 1px 2px #000;letter-spacing:.02em}
+  .bag-cell .bc-type{position:absolute;left:3px;bottom:2px;font-size:6px;font-weight:800;color:var(--muted);
+    text-shadow:0 1px 2px #000}
+  .bag-cell .bc-plus{position:absolute;right:3px;bottom:2px;font-family:'JetBrains Mono',monospace;
+    font-size:8px;font-weight:900;color:var(--gold);text-shadow:0 1px 2px #000}
+  .bag-cell .bc-grade{position:absolute;right:3px;top:2px;width:5px;height:5px;border-radius:50%;
+    background:currentColor;box-shadow:0 0 5px currentColor}
+  .bag-empty{grid-column:1 / -1;padding:12px 8px;text-align:center;font-size:9px;color:var(--muted);
+    border:1px dashed rgba(107,82,54,.55);border-radius:8px;background:rgba(0,0,0,.3)}
+  .result-list .r.clickable{cursor:pointer}
+  .result-list .r.clickable:active{opacity:.7}
+  .result-list .r .r-go{font-style:normal;color:var(--gold);font-size:8px;margin-left:3px}
+
+  /* 장비 상세 모달 */
+  .gear-detail-card{position:relative;max-width:360px!important;max-height:88vh;overflow-y:auto;
+    text-align:left;padding:13px 13px 12px;border-color:rgba(242,178,74,.45)!important;
+    background:linear-gradient(180deg,#1D1510,#0B0806)!important;
+    box-shadow:0 0 40px rgba(255,140,60,.16),0 24px 60px rgba(0,0,0,.72)!important}
+  .gd-head{display:flex;align-items:center;gap:10px;padding-right:24px}
+  .gd-ico{width:58px;height:58px;flex-shrink:0;border-radius:11px;display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(154,167,194,.6);
+    background:radial-gradient(circle at 50% 42%,rgba(255,150,70,.22),rgba(10,6,4,.9) 74%);
+    box-shadow:inset 0 0 14px rgba(0,0,0,.9)}
+  .gd-ico .ico{width:44px;height:44px}
+  .gd-ico.b-일반{border-color:#9AA7C2}
+  .gd-ico.b-고급{border-color:#35E3A5}
+  .gd-ico.b-희귀{border-color:#3BE1FF;box-shadow:inset 0 0 14px rgba(0,0,0,.9),0 0 12px rgba(59,225,255,.28)}
+  .gd-ico.b-영웅{border-color:#A78BFA;box-shadow:inset 0 0 14px rgba(0,0,0,.9),0 0 12px rgba(167,139,250,.3)}
+  .gd-ico.b-전설{border-color:#FFC94D;box-shadow:inset 0 0 14px rgba(0,0,0,.9),0 0 14px rgba(255,201,77,.36)}
+  .gd-id{flex:1;min-width:0}
+  .gd-name{font-family:'Black Han Sans',sans-serif;font-size:16px;letter-spacing:.02em;color:#FFF1DE;line-height:1.2;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gd-tags{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:4px}
+  .gd-slot{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:800;color:#FFD9B4;
+    border:1px solid rgba(255,150,80,.35);background:rgba(255,140,60,.1);border-radius:4px;padding:1px 5px}
+  .gd-plus{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:900;color:var(--gold)}
+  .gd-on{font-size:8px;font-weight:900;color:#9CF0C8;border:1px solid rgba(89,214,154,.5);
+    background:rgba(89,214,154,.12);border-radius:4px;padding:1px 5px}
+  .gd-off{font-size:8px;font-weight:900;color:#FFD9B4;border:1px solid rgba(255,150,80,.35);
+    background:rgba(255,140,60,.08);border-radius:4px;padding:1px 5px}
+  .gd-sect{display:flex;align-items:center;gap:6px;margin:11px 0 5px;font-size:9px;letter-spacing:.15em;
+    color:var(--gold);font-family:'JetBrains Mono',monospace;font-weight:800}
+  .gd-sect::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(242,178,74,.45),rgba(242,178,74,0))}
+  .gd-sect small{font-size:7.5px;letter-spacing:.02em;color:var(--muted);font-weight:700}
+  .gd-stats{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .gd-stat{display:flex;align-items:center;gap:5px;padding:5px 7px;border-radius:6px;font-size:9.5px;color:#D8C6B2;
+    background:linear-gradient(90deg,rgba(255,180,120,.07),rgba(0,0,0,.35));border:1px solid rgba(61,47,36,.8)}
+  .gd-stat .ico{width:14px;height:14px;flex-shrink:0;opacity:.9}
+  .gd-stat b{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#FFEBD2}
+  .gd-job{display:flex;align-items:flex-start;gap:6px;margin-top:6px;padding:6px 8px;border-radius:7px;font-size:8.8px;
+    line-height:1.5;color:var(--muted);border:1px dashed rgba(107,82,54,.6);background:rgba(0,0,0,.3)}
+  .gd-job.on{border-style:solid;border-color:rgba(89,214,154,.45);background:rgba(89,214,154,.08);color:#B8F1D5}
+  .gd-job b{color:#FFE0A8}
+  .gd-job.on b{color:#9CF0C8}
+  .gd-job .gd-job-ico{font-size:12px;line-height:1.2;flex-shrink:0}
+
+  /* 비교 카드 — 현재 장착(왼쪽) vs 선택 장비(오른쪽) */
+  .gd-cmp{border-radius:10px;border:1px solid rgba(242,178,74,.34);padding:8px 8px 9px;
+    background:linear-gradient(180deg,rgba(242,178,74,.07),rgba(0,0,0,.28))}
+  .gd-cmp-title{text-align:center;font-family:'Black Han Sans',sans-serif;font-size:11.5px;letter-spacing:.06em;
+    color:#FFE7C6;margin-bottom:6px}
+  .gd-cmp-cols{display:grid;grid-template-columns:1fr 20px 1fr;gap:4px;align-items:stretch}
+  .gd-cmp-col{min-width:0;text-align:center;border-radius:8px;padding:6px 4px 7px;
+    border:1px solid rgba(61,47,36,.9);background:linear-gradient(180deg,#171210,#0B0806)}
+  .gd-cmp-col.sel{border-color:rgba(242,178,74,.6);background:linear-gradient(180deg,rgba(242,178,74,.13),#0B0806);
+    box-shadow:inset 0 0 0 1px rgba(242,178,74,.14)}
+  .gd-cmp-tag{font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:.1em;color:var(--muted);font-weight:800}
+  .gd-cmp-col.sel .gd-cmp-tag{color:var(--gold)}
+  .gd-cmp-ico{width:40px;height:40px;margin:4px auto 2px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+    background:rgba(255,150,70,.08);border:1px solid rgba(107,82,54,.6)}
+  .gd-cmp-ico .ico{width:30px;height:30px}
+  .gd-cmp-nm{font-size:9.5px;font-weight:900;color:#FFF0DC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gd-cmp-sub{font-family:'JetBrains Mono',monospace;font-size:7.5px;color:var(--muted);margin-top:2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gd-cmp-stats{margin-top:5px;display:flex;flex-direction:column;gap:2px}
+  .gd-cmp-stats div{display:flex;justify-content:space-between;gap:3px;padding:2px 4px;border-radius:4px;
+    background:rgba(0,0,0,.32);font-size:8px;color:var(--muted)}
+  .gd-cmp-stats b{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:#FFEBD2;white-space:nowrap}
+  .gd-cmp-empty{display:flex;align-items:center;justify-content:center;min-height:74px;margin-top:4px;
+    font-size:9px;font-weight:800;color:var(--muted);border:1px dashed rgba(107,82,54,.6);border-radius:7px}
+  .gd-cmp-vs{display:flex;align-items:center;justify-content:center;font-family:'Black Han Sans',sans-serif;
+    font-size:10px;color:var(--gold);opacity:.9}
+  .gd-deltas{margin-top:7px;display:flex;flex-direction:column;gap:3px}
+  .gd-drow{display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:5px;background:rgba(0,0,0,.3);
+    font-size:8.8px;color:#D8C6B2}
+  .gd-drow .dl{width:62px;flex-shrink:0;color:#E7D6C2;font-weight:700}
+  .gd-drow em{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:8.5px;color:#B9A692;min-width:30px;text-align:right}
+  .gd-drow i{font-style:normal;font-size:7.5px;color:var(--muted)}
+  .gd-drow b{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:900;white-space:nowrap}
+  .gd-drow b.up{color:#5EE6A8}
+  .gd-drow b.down{color:#FF6B6B}
+  .gd-drow b.same{color:var(--muted);font-weight:700;font-size:8.5px}
+  .gd-drow.cp{margin-top:2px;border:1px solid rgba(242,178,74,.3);background:rgba(242,178,74,.08)}
+  .gd-drow.cp .dl{color:#FFE0A8}
+  .gd-btn{width:100%;border-radius:9px;padding:10px 8px;font-size:11.5px;font-weight:900;cursor:pointer;font-family:inherit;
+    border:1px solid var(--line-hi);background:linear-gradient(180deg,#2A2018,#171009);color:#F0DFC9;
+    box-shadow:inset 0 1px 0 rgba(255,220,180,.14)}
+  .gd-btn:active{transform:scale(.985)}
+  .gd-btn:disabled{opacity:.45;filter:saturate(.5);cursor:default}
+  .gd-btn.equip{margin-top:8px;border-color:#FFCF8C;color:#210B02;
+    background:linear-gradient(120deg,#FFD79A,#F2803C 60%,#C6321E);
+    box-shadow:0 6px 16px rgba(220,90,35,.32),inset 0 1px 0 rgba(255,255,255,.4)}
+  .gd-btn.enh{border-color:rgba(242,178,74,.65);color:#FFE3AE;
+    background:linear-gradient(180deg,rgba(242,178,74,.28),rgba(120,70,10,.42));box-shadow:inset 0 1px 0 rgba(255,235,190,.3)}
+  .gd-actions{display:flex;flex-direction:column;gap:5px;margin-top:9px}
+  .gd-row{display:flex;gap:5px}
+  .gd-row .gd-btn{flex:1}
+  .gd-btn.ghost{background:transparent;color:var(--muted);border-color:var(--line);font-weight:700;font-size:10.5px;padding:9px}
+  .gd-btn.melt{border-color:rgba(255,120,110,.4);color:#FFB3AB;background:linear-gradient(180deg,rgba(255,90,78,.14),rgba(60,10,10,.3));
+    font-size:10px;padding:9px 6px}
+  .gd-next{border-radius:8px;border:1px dashed rgba(107,82,54,.6);background:rgba(0,0,0,.3);padding:7px 8px;font-size:8.8px;
+    line-height:1.55;color:var(--muted)}
+  .gd-next b{color:#FFEBD2;font-family:'JetBrains Mono',monospace;font-size:9px}
+  .gd-next .up{color:#5EE6A8}
+  .gd-next .gd-next-gold{margin-top:3px;padding-top:4px;border-top:1px dashed rgba(107,82,54,.55);
+    display:flex;flex-wrap:wrap;gap:8px;color:var(--muted)}
+  .gd-next .gd-next-gold b{color:var(--gold)}
+  .gd-next.max{text-align:center;color:var(--gold);font-weight:800}
+
   /* ── 게이트/강화 기존 컴포넌트 색 보정 ───────────── */
   .gear .g-ic{background:rgba(255,170,110,.08);border:1px solid rgba(107,82,54,.6)}
   .gear .g-nm .plus{color:var(--gold)}
@@ -1507,6 +1649,13 @@
   </div>
 </div>
 
+<!-- v2.9.1 장비 상세 스탯 · 비교 착용 모달 -->
+<div class="modal" id="gearDetailModal" hidden>
+  <div class="modal-card gear-detail-card" id="gearDetailCard" role="dialog" aria-modal="true" aria-label="장비 상세 스탯">
+    <div id="gearDetailBody"></div>
+  </div>
+</div>
+
 <script>
 /* 게임 원화(배경 4종 + 스프라이트 12종) — tools/build-art.py 가 base64 로 채운다 */
 /* ART-ASSETS:BEGIN */
@@ -1558,7 +1707,7 @@
      1. 기본 상수
      ══════════════════════════════════════════════════════════ */
   var SAVE_KEY = 'rpg_save_v1';          // 기존 저장 데이터와 호환 유지 (키 변경 금지)
-  var VERSION = '2.9.0';
+  var VERSION = '2.9.1';
 
   /* ── 진동(haptic) — 사용자가 화면을 한 번 만진 뒤에만 울린다.
      만지기 전에 호출하면 브라우저가 콘솔 에러를 남기므로 막아 둔다. */
@@ -1582,6 +1731,7 @@
   var AD_PER_DAY = 5;                    // 하루 보상형 광고 횟수
   var PET_UNLOCK_GEM = 150;
   var ENH_MAX = 15;                      // 장비 강화 최대 단계 (+0 ~ +15)
+  var BAG_MAX = 30;                      // v2.9.1 장비 보관함(인벤토리) 최대 칸 수
   var SKILL_MAX = 10;                    // 스킬 강화 최대 레벨 (Lv.1 ~ Lv.10)
   var SKILL_DMG = 0.12;                  // 스킬 레벨당 피해 배율 +12%
   var SKILL_CD = 0.035;                  // 스킬 레벨당 쿨타임 -3.5%
@@ -2035,7 +2185,10 @@
     tower: { floor: 1, best: 0, clears: 0 },           // 무한의 탑 진행/최고 기록
     autoUlt: true,                                     // 자동 사냥 시 궁극기 자동 발동
     /* ── v2.7 일일 보스 레이드 — 오늘(KST) 입장·기록 + 역대 최고 기록 ── */
-    raid: { date: '', used: 0, adUsed: 0, todayBest: 0, todayRank: '', best: 0, bestRank: '', runs: 0 }
+    raid: { date: '', used: 0, adUsed: 0, todayBest: 0, todayRank: '', best: 0, bestRank: '', runs: 0 },
+    /* ── v2.9.1 장비 보관함(인벤토리) — 미장착 장비 목록 · uid 발급용 번호 ── */
+    bag: [],
+    bagSeq: 0
   };
   var NUM_FIELDS = ['lv','xp','gold','gem','stage','bestStage','atkLv','hpLv','critLv','luckLv',
                     'kills','bossKills','gachaCount','lastSeen','adUsedToday','buffUntil',
@@ -2101,6 +2254,33 @@
       if (sl === 'weapon' && (!it.type || !WEAPON_TYPES[it.type])) it.type = weaponTypeByName(it.name);
     }
     if (CLASS_IDS.indexOf(s.classId) < 0) s.classId = CLASS_DEFAULT;   // v2.9 직업 저장 호환
+    /* v2.9.1 장비 보관함(인벤토리) — 기존 저장에는 없으므로 빈 배열로 병합하고 깨진 항목은 버린다 */
+    if (!Array.isArray(s.bag)) s.bag = [];
+    var bagClean = [];
+    for (var bq = 0; bq < s.bag.length && bagClean.length < BAG_MAX; bq++) {
+      var bit = s.bag[bq];
+      if (!bit || typeof bit !== 'object') continue;
+      if (SLOT_IDS.indexOf(bit.slot) < 0 || typeof bit.name !== 'string' || !bit.name) continue;
+      if (!gradeOf(bit.grade)) bit.grade = '일반';
+      bit.name = String(bit.name).slice(0, 40);
+      var bf = SLOT_FIELDS[bit.slot];
+      for (var bfi = 0; bfi < bf.length; bfi++) {
+        var bk = bf[bfi];
+        if (typeof bit[bk] !== 'number' || !isFinite(bit[bk]) || bit[bk] < 0) bit[bk] = 0;
+      }
+      bit.plus = clampPlus(bit.plus);
+      if (bit.slot === 'weapon' && (!bit.type || !WEAPON_TYPES[bit.type])) bit.type = weaponTypeByName(bit.name);
+      if (typeof bit.uid !== 'string' || !bit.uid) bit.uid = 'b' + (bagClean.length + 1);
+      bagClean.push(bit);
+    }
+    var bagSeen = {};
+    for (var bu = 0; bu < bagClean.length; bu++) {
+      if (bagSeen[bagClean[bu].uid]) bagClean[bu].uid = bagClean[bu].uid + '_' + bu;
+      bagSeen[bagClean[bu].uid] = 1;
+    }
+    s.bag = bagClean;
+    if (typeof s.bagSeq !== 'number' || !isFinite(s.bagSeq) || s.bagSeq < 0) s.bagSeq = bagClean.length;
+    s.bagSeq = Math.max(Math.round(s.bagSeq), bagClean.length);
     if (!s.daily || typeof s.daily !== 'object') s.daily = cloneData(defaultSave.daily);
     if (!s.attend || typeof s.attend !== 'object') s.attend = cloneData(defaultSave.attend);
     if (typeof s.attend.idx !== 'number' || !isFinite(s.attend.idx)) s.attend.idx = 0;
@@ -2353,17 +2533,19 @@
     if (slot === 'weapon' && weaponAffinity(it)) sc *= 1.12;
     return sc + clampPlus(it.plus) * 2;
   }
-  function enhCost(slot) {
-    var p = plusOf(slot);
+  function enhCostAt(slot, p) {
+    p = clampPlus(p);
     var mult = slot === 'armor' ? 0.9 : slot === 'artifact' ? 1.15 :
                slot === 'helmet' ? 0.85 : slot === 'gloves' ? 0.95 : slot === 'boots' ? 0.85 : 1;
     return Math.round(140 * Math.pow(1.58, p) * mult);
   }
-  function enhRate(slot) {
-    var p = plusOf(slot);
+  function enhRateAt(p) {
+    p = clampPlus(p);
     if (p >= ENH_MAX) return 0;
     return Math.max(0.3, 0.96 - p * 0.045);
   }
+  function enhCost(slot) { return enhCostAt(slot, plusOf(slot)); }
+  function enhRate(slot) { return enhRateAt(plusOf(slot)); }
 
   /* ── v2.5 장비 합성 — 룬석 보유량 · 성공률 · 비용 ─────────── */
   function runeOf(tier) {
@@ -2417,9 +2599,9 @@
     if (ok) {
       var slot = randSlot();
       var r = applyGear(slot, rollGear(slot, sp.to));
-      banner('⚒️ 합성 성공 · ' + sp.to, r.name + (r.equipped ? ' 장착!' : ' (분해 +' + fmt(r.melt || 0) + ')'));
+      banner('⚒️ 합성 성공 · ' + sp.to, r.name + (r.equipped ? ' 장착!' : (r.stored ? ' 보관' : ' (분해 +' + fmt(r.melt || 0) + ')')));
       log('⚒️ <b>장비 합성 성공</b> · ' + sp.to + ' 「' + r.name + '」 ' +
-        (r.equipped ? '장착했습니다.' : '기존 장비가 더 강해 골드로 분해했습니다.'));
+        (r.equipped ? '장착했습니다.' : (r.stored ? '보관함에 넣었습니다.' : '기존 장비가 더 강해 골드로 분해했습니다.')));
     } else {
       banner('💥 합성 실패', '재료 ' + need + '개가 흩어졌습니다');
       log('💥 <b>합성 실패</b> · ' + sp.from + ' → ' + sp.to + ' (재료 ' + need + '개 소멸)');
@@ -2467,6 +2649,402 @@
         '% · 골드 +' + (Math.round(slotGoldAt(slot, it, p) * 10) / 10) + '%';
     }
     return '공격력 +' + slotAtkAt('weapon', it, p);
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     v2.9.1 — 장비 상세 스탯 모달 · 보관함(인벤토리) · 비교 교체 착용
+     ══════════════════════════════════════════════════════════ */
+  var gearDetail = null;        // { slot: 'weapon', uid: 'b3' | null }  (uid 있으면 보관함 장비)
+
+  function bagList() {
+    if (!Array.isArray(g.bag)) g.bag = [];
+    return g.bag;
+  }
+  function bagIndex(uid) {
+    var arr = bagList();
+    for (var i = 0; i < arr.length; i++) if (arr[i] && arr[i].uid === uid) return i;
+    return -1;
+  }
+  function findBag(uid) {
+    var i = bagIndex(uid);
+    return i >= 0 ? bagList()[i] : null;
+  }
+  function bagPush(slot, it) {
+    if (!it || !it.name) return null;
+    var arr = bagList();
+    if (arr.length >= BAG_MAX) return null;               // 가득 차면 null → 호출부가 분해 처리
+    var copy = cloneData(it);
+    copy.slot = slot;
+    copy.plus = clampPlus(copy.plus);
+    delete copy.uid;
+    g.bagSeq = (g.bagSeq || 0) + 1;
+    copy.uid = 'b' + g.bagSeq;
+    arr.push(copy);
+    return copy.uid;
+  }
+  function meltValueOf(it) {
+    var gr = gradeOf(it && it.grade) || GRADES[0];
+    return gr.melt;
+  }
+
+  /* 보관함 장비를 같은 부위 현재 장착 장비와 교체 착용 — 기존 장비는 보관함으로 돌아간다 */
+  function equipFromBag(uid) {
+    var idx = bagIndex(uid);
+    if (idx < 0) return false;
+    var arr = bagList();
+    var cand = arr[idx];
+    var slot = cand.slot;
+    if (SLOT_IDS.indexOf(slot) < 0) return false;
+    var cur = itemOf(slot);
+    var oldName = (cur && cur.name) ? cur.name : '';
+    arr.splice(idx, 1);
+    var next = cloneData(cand);
+    delete next.uid;
+    delete next.slot;
+    next.plus = clampPlus(next.plus);
+    if (slot === 'weapon' && (!next.type || !WEAPON_TYPES[next.type])) next.type = weaponTypeByName(next.name);
+    if (oldName) bagPush(slot, cur);
+    setItem(slot, next);
+    dexGear(next);
+    heroHp = Math.min(heroHp, heroMaxHp());
+    save(); renderHud(); renderPanel();
+    log('🛡️ <b>장비 교체 착용</b> · ' + slotLabel(slot) + ' 「' + escapeHtml(next.name) + '」 +' + clampPlus(next.plus) +
+      (oldName ? ' (이전 「' + escapeHtml(oldName) + '」은 보관함으로)' : ''));
+    banner('🛡️ 장비 교체 · ' + slotLabel(slot), '[' + next.grade + '] ' + next.name + ' +' + clampPlus(next.plus));
+    haptic([8, 24, 12]);
+    return true;
+  }
+
+  /* 보관함 장비 분해 — 등급별 골드 환급 */
+  function meltBagItem(uid) {
+    var idx = bagIndex(uid);
+    if (idx < 0) return false;
+    var arr = bagList();
+    var it = arr[idx];
+    var val = meltValueOf(it);
+    arr.splice(idx, 1);
+    g.gold += val;
+    save(); renderHud(); renderPanel();
+    log('♻️ <b>장비 분해</b> · [' + it.grade + '] ' + escapeHtml(it.name) + ' → 💰' + fmt(val));
+    banner('♻️ 장비 분해', '[' + it.grade + '] ' + it.name + ' · 💰+' + fmt(val));
+    return true;
+  }
+
+  /* 보관함 장비 강화 — 장착 장비의 enhance() 와 같은 규칙(실패해도 하락 없음 · +7부터 축복 부적) */
+  function enhanceBag(uid) {
+    var it = findBag(uid);
+    if (!it) return false;
+    var slot = it.slot, p = clampPlus(it.plus);
+    if (p >= ENH_MAX) { log(slotLabel(slot) + '는 이미 +' + ENH_MAX + ' 최대 강화입니다.'); return false; }
+    var cost = enhCostAt(slot, p);
+    if (g.gold < cost) { log('골드가 부족합니다. (필요 💰' + fmt(cost) + ')'); return false; }
+    var blessWant = blessOn() && p >= BLESS_FROM;
+    var useCharm = blessWant && (g.charm || 0) > 0;
+    var blessUse = blessWant && (useCharm || g.gem >= BLESS_GEM);
+    var rate = enhRateAt(p) + (blessUse ? BLESS_RATE : 0);
+    if (rate > 0.99) rate = 0.99;
+    g.gold -= cost;
+    if (blessUse) { if (useCharm) g.charm -= 1; else g.gem -= BLESS_GEM; }
+    if (Math.random() < rate) {
+      it.plus = p + 1;
+      log('✨ <b>강화 성공</b> · ' + slotLabel(slot) + ' 「' + escapeHtml(it.name) + '」 +' + (p + 1) + ' · ' + statTextAt(slot, it, p + 1));
+      banner('✨ 강화 성공 +' + (p + 1), slotLabel(slot) + ' · ' + it.name);
+    } else {
+      log('💥 강화 실패 · ' + slotLabel(slot) + ' +' + p + ' 유지 (골드 -' + fmt(cost) + ')');
+      banner('💥 강화 실패', '+' + p + ' 유지 · 골드 -' + fmt(cost));
+    }
+    save(); renderHud(); renderPanel();
+    return true;
+  }
+
+  /* ── 장비 능력치 분해 ───────────────────────────────────── */
+  function gdRound(v) { return Math.round(v * 10) / 10; }
+  function gdNumText(v) {
+    var n = Math.round(v * 10) / 10;
+    return (Math.abs(n - Math.round(n)) < 1e-9) ? String(Math.round(n)) : n.toFixed(1);
+  }
+  function gdVal(v, unit) { return '+' + gdNumText(v) + (unit || ''); }
+  /* 해당 장비가 주는 모든 스탯 (강화 단계 반영) */
+  function gearStatRows(slot, it, p) {
+    p = clampPlus(p);
+    it = it || {};
+    var rows = [];
+    if (slot === 'weapon') {
+      rows.push({ key: 'atk', label: '공격력', ico: 'ico_sword', val: slotAtkAt('weapon', it, p), unit: '' });
+    } else if (slot === 'gloves') {
+      rows.push({ key: 'atk', label: '공격력', ico: 'ico_sword', val: slotAtkAt('gloves', it, p), unit: '' });
+      rows.push({ key: 'crit', label: '치명타', ico: 'ico_gem', val: gdRound(slotCritAt('gloves', it, p)), unit: '%' });
+    } else if (slot === 'helmet' || slot === 'armor' || slot === 'boots') {
+      rows.push({ key: 'def', label: '방어력', ico: 'ico_shield', val: slotDefAt(slot, it, p), unit: '' });
+      rows.push({ key: 'hp', label: '생명력', ico: 'ico_essence', val: slotHpAt(slot, it, p), unit: '' });
+    } else if (slot === 'artifact') {
+      rows.push({ key: 'crit', label: '치명타', ico: 'ico_gem', val: gdRound(slotCritAt('artifact', it, p)), unit: '%' });
+      rows.push({ key: 'gold', label: '골드 획득', ico: 'ico_essence', val: gdRound(slotGoldAt('artifact', it, p)), unit: '%' });
+    }
+    return rows;
+  }
+  function gearStatMap(slot, it, p) {
+    var map = { atk: 0, hp: 0, def: 0, crit: 0, gold: 0 };
+    if (!it || !it.name) return map;
+    var rows = gearStatRows(slot, it, p);
+    for (var i = 0; i < rows.length; i++) map[rows[i].key] = rows[i].val;
+    return map;
+  }
+  var GD_STAT_LABEL = { atk: '공격력', hp: '생명력', def: '방어력', crit: '치명타', gold: '골드 획득' };
+  var GD_STAT_UNIT = { atk: '', hp: '', def: '', crit: '%p', gold: '%' };
+
+  /* 장비 한 칸을 끼웠을 때의 캐릭터 스탯 — 잠깐 슬롯을 바꿔 계산하고 되돌린다 */
+  function withSlotItem(slot, it, fn) {
+    var prev = g[slot];
+    g[slot] = it;
+    var out;
+    try { out = fn(); } finally { g[slot] = prev; }
+    return out;
+  }
+  function atkPowerIf(slot, it) { return withSlotItem(slot, it, atkPower); }
+  function heroMaxHpIf(slot, it) { return withSlotItem(slot, it, heroMaxHp); }
+  function critChanceIf(slot, it) { return withSlotItem(slot, it, critChance); }
+  function gearDefIf(slot, it) { return withSlotItem(slot, it, function () { return Math.round(gearDef()); }); }
+  function combatPowerIf(slot, it) { return withSlotItem(slot, it, combatPower); }
+  function skillPowerIf(slot, it) {
+    var cls = heroClass();
+    return Math.round(atkPowerIf(slot, it) * skillMult('smash') * (1 + (cls.skillBonus || 0)));
+  }
+
+  /* ── 장비 상세 모달 제어 ────────────────────────────────── */
+  function gearDetailItem() {
+    if (!gearDetail) return null;
+    if (gearDetail.uid) {
+      var bit = findBag(gearDetail.uid);
+      if (bit) return { slot: bit.slot, item: bit, equipped: false, uid: bit.uid };
+      return null;
+    }
+    var it = itemOf(gearDetail.slot);
+    if (it && it.name) return { slot: gearDetail.slot, item: it, equipped: true, uid: null };
+    return null;
+  }
+  function openGearDetail(slot, uid) {
+    if (SLOT_IDS.indexOf(slot) < 0) return false;
+    if (uid) {
+      var bit = findBag(uid);
+      if (!bit) return false;
+      slot = bit.slot;
+      gearDetail = { slot: slot, uid: uid };
+    } else {
+      var it = itemOf(slot);
+      if (!it || !it.name) return false;
+      gearDetail = { slot: slot, uid: null };
+    }
+    renderGearDetail();
+    var m = document.getElementById('gearDetailModal');
+    if (m) m.hidden = false;
+    return true;
+  }
+  function closeGearDetail() {
+    gearDetail = null;
+    var m = document.getElementById('gearDetailModal');
+    if (m) m.hidden = true;
+  }
+  function renderGearDetail() {
+    var el = document.getElementById('gearDetailBody');
+    if (!el) return;
+    el.innerHTML = gearDetailHtml();
+  }
+  function gdDeltaHtml(d, unit) {
+    var n = Math.round(d * 10) / 10;
+    if (Math.abs(n) < 1e-9) return '<b class="same">– 변동 없음</b>';
+    var sign = n > 0 ? '▲ +' : '▼ -';
+    return '<b class="' + (n > 0 ? 'up' : 'down') + '">' + sign + gdNumText(Math.abs(n)) + (unit || '') + '</b>';
+  }
+  function gearDetailHtml() {
+    var d = gearDetailItem();
+    if (!d) return '';
+    var slot = d.slot, it = d.item, p = clampPlus(it.plus), sd = slotDef(slot);
+    var cls = heroClass();
+    var wt = null;
+    if (slot === 'weapon') wt = WEAPON_TYPES[it.type] || WEAPON_TYPES[weaponTypeByName(it.name)] || WEAPON_TYPES.sword;
+    var rows = gearStatRows(slot, it, p);
+    var ownMap = gearStatMap(slot, it, p);
+    var h = '';
+
+    /* ── 헤더: 아이콘 + 이름 + 등급 배지 + 부위/무기 계열 + 강화 단계 ── */
+    h += '<div class="gd-head">' +
+      '<div class="gd-ico b-' + it.grade + '"><i class="ico art-' + gearIcon(slot, it) + '"></i></div>' +
+      '<div class="gd-id">' +
+        '<div class="gd-name">' + escapeHtml(it.name) + '</div>' +
+        '<div class="gd-tags">' +
+          '<span class="grade g-' + it.grade + '">' + it.grade + '</span>' +
+          '<span class="gd-slot">' + sd.label + (wt ? ' · ' + wt.label : '') + '</span>' +
+          '<span class="gd-plus">+' + p + ' / +' + ENH_MAX + '</span>' +
+          (d.equipped ? '<span class="gd-on">✓ 장착 중</span>' : '<span class="gd-off">미장착</span>') +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="promo-x" data-gd-close="1" aria-label="닫기">✕</button>' +
+    '</div>';
+
+    /* ── 현재 능력치 ── */
+    h += '<div class="gd-sect">현재 능력치 <small>+' + p + '강 적용</small></div>';
+    h += '<div class="gd-stats">';
+    for (var ri = 0; ri < rows.length; ri++) {
+      h += '<div class="gd-stat"><i class="ico art-' + rows[ri].ico + '"></i><span>' + rows[ri].label + '</span>' +
+        '<b>' + gdVal(rows[ri].val, rows[ri].unit) + '</b></div>';
+    }
+    h += '</div>';
+
+    /* ── 직업 전용 보너스 안내 ── */
+    if (slot === 'weapon' && wt) {
+      var ownerId = null;
+      for (var ci = 0; ci < CLASS_IDS.length; ci++) if (CLASSES[CLASS_IDS[ci]].weapon === wt.id) ownerId = CLASS_IDS[ci];
+      var owner = ownerId ? CLASSES[ownerId] : null;
+      if (weaponAffinity(it)) {
+        var baseAtk = Math.round((it.atk || 0) * (1 + 0.06 * p)) + p * 2;
+        h += '<div class="gd-job on"><span class="gd-job-ico">' + cls.icon + '</span><span>' +
+          '<b>+10% 전용 보너스 적용 중</b> · ' + wt.label + ' 계열 = ' + cls.name + '(' + cls.title + ') 주 무기' +
+          ' · 기본 ' + fmt(baseAtk) + ' → <b>' + fmt(slotAtkAt('weapon', it, p)) + '</b></span></div>';
+      } else {
+        h += '<div class="gd-job"><span class="gd-job-ico">' + (owner ? owner.icon : '⚔️') + '</span><span>' +
+          '<b>' + (owner ? owner.name : '') + ' 직업 전용 +10%</b> · ' + wt.label + ' 계열은 ' + (owner ? owner.name + '(' + owner.title + ')' : '다른 직업') + ' 주 무기' +
+          ' — 현재 직업 ' + cls.icon + ' ' + cls.name + '(' + cls.weaponType + ')에는 적용되지 않습니다</span></div>';
+      }
+    } else {
+      h += '<div class="gd-job"><span class="gd-job-ico">⚔️</span><span>' +
+        '<b>직업 전용 보너스는 무기 계열 일치 시 +10%</b> · 현재 직업 ' + cls.icon + ' ' + cls.name + ' 주 무기: <b>' + cls.weaponType + '</b> (장비 자체는 직업 보너스 없음)</span></div>';
+    }
+
+    /* ── 비교 카드: 현재 장착(왼쪽) vs 선택 장비(오른쪽) — 미장착 장비를 열었을 때 ── */
+    if (!d.equipped) {
+      var cur = itemOf(slot);
+      var hasCur = !!(cur && cur.name);
+      var curP = hasCur ? clampPlus(cur.plus) : 0;
+      var curRows = hasCur ? gearStatRows(slot, cur, curP) : [];
+      var curMap = hasCur ? gearStatMap(slot, cur, curP) : { atk: 0, hp: 0, def: 0, crit: 0, gold: 0 };
+      var curItemForCalc = hasCur ? cur : {};
+
+      h += '<div class="gd-sect">현재 장착 장비와 비교 <small>같은 부위 · ' + sd.label + '</small></div>';
+      h += '<div class="gd-cmp">';
+      h += '<div class="gd-cmp-title">⚖️ ' + (hasCur ? '현재 장착' : '빈 슬롯') + ' vs 선택 장비</div>';
+      h += '<div class="gd-cmp-cols">';
+      /* 왼쪽: 현재 장착 중인 같은 부위 장비 */
+      h += '<div class="gd-cmp-col cur"><div class="gd-cmp-tag">현재 장착</div>';
+      if (hasCur) {
+        h += '<div class="gd-cmp-ico"><i class="ico art-' + gearIcon(slot, cur) + '"></i></div>' +
+          '<div class="gd-cmp-nm">' + escapeHtml(cur.name) + '</div>' +
+          '<div class="gd-cmp-sub"><span class="g-' + cur.grade + '">' + cur.grade + '</span> · +' + curP + '</div>' +
+          '<div class="gd-cmp-stats">';
+        for (var cj = 0; cj < curRows.length; cj++) {
+          h += '<div><span>' + curRows[cj].label + '</span><b>' + gdVal(curRows[cj].val, curRows[cj].unit) + '</b></div>';
+        }
+        h += '</div>';
+      } else {
+        h += '<div class="gd-cmp-empty">비어 있음</div>';
+      }
+      h += '</div>';
+      h += '<div class="gd-cmp-vs">VS</div>';
+      /* 오른쪽: 선택한 장비 */
+      h += '<div class="gd-cmp-col sel"><div class="gd-cmp-tag">선택 장비</div>' +
+        '<div class="gd-cmp-ico"><i class="ico art-' + gearIcon(slot, it) + '"></i></div>' +
+        '<div class="gd-cmp-nm">' + escapeHtml(it.name) + '</div>' +
+        '<div class="gd-cmp-sub"><span class="g-' + it.grade + '">' + it.grade + '</span> · +' + p + '</div>' +
+        '<div class="gd-cmp-stats">';
+      for (var sj = 0; sj < rows.length; sj++) {
+        h += '<div><span>' + rows[sj].label + '</span><b>' + gdVal(rows[sj].val, rows[sj].unit) + '</b></div>';
+      }
+      h += '</div></div>';
+      h += '</div>';   // .gd-cmp-cols
+
+      /* 변동 수치 — ▲ +값 (초록) / ▼ -값 (빨강) */
+      var keys = [];
+      for (var ki = 0; ki < rows.length; ki++) if (keys.indexOf(rows[ki].key) < 0) keys.push(rows[ki].key);
+      for (var kk = 0; kk < curRows.length; kk++) if (keys.indexOf(curRows[kk].key) < 0) keys.push(curRows[kk].key);
+      h += '<div class="gd-deltas">';
+      for (var di = 0; di < keys.length; di++) {
+        var dk = keys[di], cv = curMap[dk] || 0, sv = ownMap[dk] || 0, dv = Math.round((sv - cv) * 10) / 10;
+        var du = GD_STAT_UNIT[dk] || '';
+        h += '<div class="gd-drow"><span class="dl">' + GD_STAT_LABEL[dk] + '</span>' +
+          '<em>' + (hasCur ? gdVal(cv, du) : '—') + '</em><i>→</i><em>' + gdVal(sv, du) + '</em>' + gdDeltaHtml(dv, du) + '</div>';
+      }
+      var curSkill = skillPowerIf(slot, curItemForCalc), selSkill = skillPowerIf(slot, it);
+      h += '<div class="gd-drow"><span class="dl">스킬 피해</span>' +
+        '<em>' + fmt(curSkill) + '</em><i>→</i><em>' + fmt(selSkill) + '</em>' + gdDeltaHtml(selSkill - curSkill, '') + '</div>';
+      var curCp = combatPowerIf(slot, curItemForCalc), selCp = combatPowerIf(slot, it);
+      h += '<div class="gd-drow cp"><span class="dl">전투력(CP)</span>' +
+        '<em>' + fmt(curCp) + '</em><i>→</i><em>' + fmt(selCp) + '</em>' + gdDeltaHtml(selCp - curCp, '') + '</div>';
+      h += '</div>';
+
+      /* 비교 결과 바로 아래 — 한 번의 탭으로 바로 교체 착용 */
+      h += '<button type="button" class="gd-btn equip" data-gd-act="equip">⚔ 이 장비로 교체 착용</button>';
+      h += '</div>';  // .gd-cmp
+    }
+
+    /* ── 다음 강화(+N+1) 미리보기 · 필요 골드 ── */
+    var cost = enhCostAt(slot, p);
+    h += '<div class="gd-sect">다음 강화 미리보기 <small>+' + p + ' → +' + Math.min(ENH_MAX, p + 1) + '</small></div>';
+    if (p >= ENH_MAX) {
+      h += '<div class="gd-next max">✦ +' + ENH_MAX + ' 최대 강화 완료 — 추가 상승 없음</div>';
+    } else {
+      var nextMap = gearStatMap(slot, it, p + 1);
+      h += '<div class="gd-next">';
+      for (var ni = 0; ni < rows.length; ni++) {
+        var nk = rows[ni].key, nUnit = GD_STAT_UNIT[nk] || '';
+        var nNow = ownMap[nk] || 0, nNext = nextMap[nk] || 0, nDiff = Math.round((nNext - nNow) * 10) / 10;
+        if (nDiff > 0) {
+          h += '<div>+' + (p + 1) + '강 → ' + GD_STAT_LABEL[nk] + ' <b>' + gdVal(nNow, nUnit) + '</b> → <b>' + gdVal(nNext, nUnit) + '</b> ' +
+            '<span class="up">(▲ +' + gdNumText(nDiff) + nUnit + ')</span></div>';
+        }
+      }
+      var blessWant2 = blessOn() && p >= BLESS_FROM;
+      var canBless2 = blessWant2 && ((g.charm || 0) > 0 || g.gem >= BLESS_GEM);
+      var rateNext = Math.min(0.99, enhRateAt(p) + (canBless2 ? BLESS_RATE : 0));
+      h += '<div class="gd-next-gold"><span>필요 골드 <b>💰 ' + fmt(cost) + '</b></span>' +
+        '<span>성공률 <b>' + Math.round(rateNext * 100) + '%</b>' +
+        (canBless2 ? ' <span style="color:var(--gold)">축복 부적 +' + Math.round(BLESS_RATE * 100) + '%</span>' : '') + '</span></div>';
+      h += '</div>';
+    }
+
+    /* ── 버튼: [강화하기] · [분해] · [닫기] ── */
+    h += '<div class="gd-actions">';
+    if (p < ENH_MAX) {
+      var canEnh = g.gold >= cost;
+      h += '<button type="button" class="gd-btn enh" data-gd-act="enhance"' + (canEnh ? '' : ' disabled') + '>✦ 강화하기 · 💰 ' + fmt(cost) +
+        (canEnh ? '' : ' (골드 부족)') + '</button>';
+    }
+    h += '<div class="gd-row">';
+    if (!d.equipped) {
+      h += '<button type="button" class="gd-btn melt" data-gd-act="melt">♻️ 분해 +💰' + fmt(meltValueOf(it)) + '</button>';
+    }
+    h += '<button type="button" class="gd-btn ghost" data-gd-close="1">닫기</button>';
+    h += '</div></div>';
+    return h;
+  }
+
+  /* 모달 안 버튼 클릭 — 교체 착용 · 강화 · 분해 · 닫기 */
+  function gearDetailClick(e) {
+    var modal = document.getElementById('gearDetailModal');
+    if (e && e.target === modal) { closeGearDetail(); return; }
+    if (closestAttr(e.target, 'data-gd-close')) { closeGearDetail(); return; }
+    var act = closestAttr(e.target, 'data-gd-act');
+    if (!act) return;
+    var a = act.getAttribute('data-gd-act');
+    var d = gearDetailItem();
+    if (!d) { closeGearDetail(); return; }
+    if (a === 'equip') {
+      if (!d.uid) return;
+      var slot = d.slot;
+      if (equipFromBag(d.uid)) {
+        gearDetail = { slot: slot, uid: null };   // 교체 후에는 장착 중인 그 장비의 상세로 갱신
+        renderGearDetail();
+      }
+      return;
+    }
+    if (a === 'enhance') {
+      if (d.uid) enhanceBag(d.uid); else enhance(d.slot);
+      renderGearDetail();
+      return;
+    }
+    if (a === 'melt') {
+      if (d.uid && meltBagItem(d.uid)) closeGearDetail();
+      return;
+    }
   }
 
   function heroMaxHp() {
@@ -9366,11 +9944,22 @@
 
   function eqSlotHtml(slot) {
     var it = itemOf(slot), p = plusOf(slot), sd = slotDef(slot);
-    return '<div class="eq-slot' + (p > 0 ? ' up' : '') + '" data-eq-slot="' + slot + '">' +
+    return '<div class="eq-slot' + (p > 0 ? ' up' : '') + '" data-eq-slot="' + slot + '" role="button" tabindex="0" aria-label="' + sd.label + ' ' + escapeHtml(it.name || '') + ' 상세 스탯 보기">' +
       '<i class="ico eq-ico art-' + gearIcon(slot, it) + '"></i>' +
       '<span class="eq-lb">' + sd.label + '</span>' +
       '<span class="eq-nm">' + escapeHtml(it.name || '-') + '</span>' +
       '<span class="eq-pl">+' + p + '</span></div>';
+  }
+  /* v2.9.1 장비 보관함(인벤토리) 한 칸 — 누르면 상세 스탯·비교 창이 열린다 */
+  function bagCellHtml(it) {
+    var slot = it.slot, p = clampPlus(it.plus);
+    var wt = (slot === 'weapon' && it.type && WEAPON_TYPES[it.type]) ? WEAPON_TYPES[it.type] : null;
+    return '<button type="button" class="bag-cell b-' + it.grade + '" data-bag="' + escapeHtml(it.uid) + '" aria-label="' + slotLabel(slot) + ' ' + escapeHtml(it.name) + ' 상세 보기">' +
+      '<i class="ico art-' + gearIcon(slot, it) + '"></i>' +
+      '<span class="bc-slot">' + slotLabel(slot) + '</span>' +
+      (wt ? '<span class="bc-type">' + wt.label + '</span>' : '') +
+      '<span class="bc-grade g-' + it.grade + '" title="' + it.grade + '"></span>' +
+      '<span class="bc-plus">+' + p + '</span></button>';
   }
   function statRowHtml(ico, label, val) {
     return '<div class="stat-row"><i class="ico art-' + ico + '" style="width:15px;height:15px"></i>' +
@@ -9439,6 +10028,7 @@
       statRowHtml('ico_gem', '마법', fmt(magicPower())) +
       statRowHtml('ico_shield', '방어', fmt(Math.round(gearDef()))) +
       '</div>';
+    h += '<div class="eq-tip">👆 장비를 누르면 상세 스탯 · 비교 창이 열립니다</div>';
 
     /* ── 3. 보석 · 강화석 인벤토리 그리드 ── */
     h += '<div class="sect">보석 · 강화석 인벤토리</div>';
@@ -9451,10 +10041,25 @@
     h += '<div class="gem-cell filled"><i class="ico art-ico_essence"></i>' +
       '<span class="c">' + fmt(g.essence || 0) + '</span></div>';
     for (i = 0; i < SLOTS.length; i++) {
-      h += '<div class="gem-cell filled"><i class="ico art-' + gearIcon(SLOTS[i].id, itemOf(SLOTS[i].id)) + '"></i>' +
-        '<span class="c">+' + plusOf(SLOTS[i].id) + '</span></div>';
+      var gsl = SLOTS[i].id, git = itemOf(gsl);
+      h += '<div class="gem-cell filled gear-cell" data-gear="' + gsl + '" role="button" tabindex="0" title="' + escapeHtml(git.name || '') + ' 상세 스탯 보기">' +
+        '<i class="ico art-' + gearIcon(gsl, git) + '"></i>' +
+        '<span class="c">+' + plusOf(gsl) + '</span></div>';
     }
     for (i = 0; i < 12; i++) h += '<div class="gem-cell"></div>';
+    h += '</div></div>';
+
+    /* ── v2.9.1 장비 인벤토리 · 보관함 (미장착 장비 — 눌러서 비교 · 교체) ── */
+    var bagArr = bagList();
+    h += '<div class="cf"><div class="cf-title">장비 인벤토리 · 보관함</div>';
+    h += '<div class="sect sect-row" style="margin-top:0"><span>미장착 장비 <b>' + bagArr.length + '</b> / ' + BAG_MAX + '</span>' +
+      '<span style="font-size:8px;color:var(--muted);letter-spacing:0">눌러서 현재 장비와 비교 · 교체 착용</span></div>';
+    h += '<div class="bag-grid">';
+    if (!bagArr.length) {
+      h += '<div class="bag-empty">보관 중인 장비가 없습니다.<br>소환 · 합성에서 나온 미장착 장비가 여기에 쌓입니다.</div>';
+    } else {
+      for (i = 0; i < bagArr.length; i++) h += bagCellHtml(bagArr[i]);
+    }
     h += '</div></div>';
 
     /* ── 4. 장비 강화 (+0 ~ +15) ── */
@@ -9470,8 +10075,8 @@
       var cost = enhCost(sl.id), maxed = p >= ENH_MAX;
       var useBless = blessOn() && p >= BLESS_FROM && !maxed;
       var rate2 = Math.min(0.99, enhRate(sl.id) + (useBless ? BLESS_RATE : 0));
-      h += '<div class="gear"><div class="g-ic"><i class="ico art-' + gearIcon(sl.id, it) + '"></i></div>' +
-        '<div class="g-tx"><div class="g-slot">' + sl.label.toUpperCase() + ' · +' + p + '/' + ENH_MAX + '</div>' +
+      h += '<div class="gear" data-gear="' + sl.id + '" role="button" tabindex="0" aria-label="' + sl.label + ' 상세 스탯 보기"><div class="g-ic"><i class="ico art-' + gearIcon(sl.id, it) + '"></i></div>' +
+        '<div class="g-tx"><div class="g-slot">' + sl.label.toUpperCase() + ' · +' + p + '/' + ENH_MAX + ' <span class="g-go">상세 ›</span></div>' +
         '<div class="g-nm">' + escapeHtml(it.name || '-') +
         ' <span class="grade g-' + it.grade + '">' + it.grade + '</span>' +
         ' <span class="plus">+' + p + '</span></div>' +
@@ -9514,13 +10119,17 @@
       '<div class="pity-bar"><i style="width:' + Math.round(((g.pity || 0) / PITY_MAX) * 100) + '%"></i></div></div>';
 
     if (lastRolls && lastRolls.length) {
-      var rows = lastRolls.slice(0, 10).map(function (r) {
-        return '<div class="r"><b class="g-' + r.grade + '">[' + r.grade + '] ' + escapeHtml(r.name) + '</b>' +
-          '<span style="color:var(--muted)">' + slotLabel(r.slot) + ' · ' + (r.equipped ? '장착' : '분해 +' + fmt(r.melt || 0)) + '</span></div>';
+      var rows = lastRolls.slice(0, 10).map(function (r, ri) {
+        var canOpen = !!(r.equipped || (r.uid && findBag(r.uid)));
+        var stateTxt = r.equipped ? '장착' : (r.stored ? '보관' : '분해 +' + fmt(r.melt || 0));
+        return '<div class="r' + (canOpen ? ' clickable' : '') + '"' + (canOpen ? ' data-roll="' + ri + '" role="button" tabindex="0"' : '') + '>' +
+          '<b class="g-' + r.grade + '">[' + r.grade + '] ' + escapeHtml(r.name) + '</b>' +
+          '<span style="color:var(--muted)">' + slotLabel(r.slot) + ' · ' + stateTxt + (canOpen ? ' <em class="r-go">상세 ›</em>' : '') + '</span></div>';
       }).join('');
       h += '<div class="result-list">' + rows + '</div>';
     }
-    h += '<div class="hint">합성: 룬석 3개 + 골드 → 상위 등급 장비 확정 제작 (I 100% · II 65% · III 40%, 축복의 정수 +15%)<br>' +
+    h += '<div class="hint">👆 장착 슬롯 · 보석 인벤토리 · 보관함 · 강화 목록 · 소환 결과의 장비를 누르면 상세 스탯과 비교 창이 열립니다<br>' +
+      '합성: 룬석 3개 + 골드 → 상위 등급 장비 확정 제작 (I 100% · II 65% · III 40%, 축복의 정수 +15%)<br>' +
       '룬석: 몬스터 처치 12% · 보스 확정 2개 · 층이 높을수록 상위 룬석<br>' +
       '등급: 일반 55% · 고급 28% · 희귀 12% · 영웅 4.5% · 전설 0.5%<br>' +
       '강화: +0 96% → +' + ENH_MAX + ' 30% · 실패해도 단계는 내려가지 않습니다<br>' +
@@ -10012,7 +10621,7 @@
       var slot = randSlot();
       var it = rollGear(slot, spec.gear);
       var r = applyGear(slot, it);
-      parts.push((r.equipped ? '장착 ' : '분해 ') + '[' + it.grade + '] ' + it.name);
+      parts.push((r.equipped ? '장착 ' : (r.stored ? '보관 ' : '분해 ')) + '[' + it.grade + '] ' + it.name);
     }
     if (spec.xp) { g.xp += spec.xp; levelUps(); parts.push('XP+' + fmt(spec.xp)); }
     log(label + ' · ' + parts.join(' · '));
@@ -10261,19 +10870,31 @@
     return it;
   }
 
-  /* 지금 장비보다 강하면 장착, 아니면 분해(골드 환급) */
+  /* 지금 장비보다 강하면 장착(기존 장비는 보관함으로), 아니면 보관함에 저장
+     · 보관함이 가득 찼을 때만 예전처럼 분해해서 골드로 환급한다 (v2.9.1) */
   function applyGear(slot, it) {
     var cur = itemOf(slot);
     dexGear(it);                       // v2.6 장비 도감 자동 등록
-    var res = { slot: slot, name: it.name, grade: it.grade, main: mainStatText(slot, it) };
+    var res = { slot: slot, name: it.name, grade: it.grade, main: mainStatText(slot, it), plus: clampPlus(it.plus) };
     if (!cur || !cur.name || itemScore(slot, it) > itemScore(slot, cur)) {
+      if (cur && cur.name) {
+        var oldUid = bagPush(slot, cur);          // 기존 장착 장비는 버리지 않고 보관함으로
+        if (oldUid) res.oldUid = oldUid;
+      }
       setItem(slot, it);
       res.equipped = true;
     } else {
-      var gr = gradeOf(it.grade) || GRADES[0];
-      g.gold += gr.melt;
-      res.equipped = false;
-      res.melt = gr.melt;
+      var uid = bagPush(slot, it);
+      if (uid) {
+        res.equipped = false;
+        res.stored = true;
+        res.uid = uid;
+      } else {
+        var gr = gradeOf(it.grade) || GRADES[0];
+        g.gold += gr.melt;
+        res.equipped = false;
+        res.melt = gr.melt;
+      }
     }
     return res;
   }
@@ -10326,17 +10947,24 @@
       g.gachaCount += 1;
       bumpDaily('gacha', 1);
     }
-    var equipped = null, top = lastRolls[0], pityHit = false;
-    for (i = 0; i < lastRolls.length; i++) if (lastRolls[i].pityHit) pityHit = true;
+    var equipped = null, top = lastRolls[0], pityHit = false, storedN = 0, meltedN = 0;
+    for (i = 0; i < lastRolls.length; i++) {
+      if (lastRolls[i].pityHit) pityHit = true;
+      if (!lastRolls[i].equipped && lastRolls[i].stored) storedN++;
+      if (!lastRolls[i].equipped && !lastRolls[i].stored) meltedN++;
+    }
     for (i = 0; i < lastRolls.length; i++) {
       rr = lastRolls[i];
       if (rr.equipped && !equipped) equipped = rr;
       if (gradeRank(rr.grade) > gradeRank(top.grade)) top = rr;
     }
     if (equipped) {
-      log('✨ <b>[' + equipped.grade + '] ' + equipped.name + '</b> · ' + slotLabel(equipped.slot) + ' 장착 · ' + equipped.main);
+      log('✨ <b>[' + equipped.grade + '] ' + equipped.name + '</b> · ' + slotLabel(equipped.slot) + ' 장착 · ' + equipped.main +
+        (storedN ? ' · 보관함 ' + storedN + '개' : ''));
     } else {
-      log('🎴 소환 완료 · 최고 등급 [' + top.grade + '] ' + top.name + ' (' + slotLabel(top.slot) + ') — 기존 장비가 더 강해 분해');
+      log('🎴 소환 완료 · 최고 등급 [' + top.grade + '] ' + top.name + ' (' + slotLabel(top.slot) + ') — ' +
+        (storedN ? '보관함에 ' + storedN + '개 보관' : '기존 장비가 더 강해 분해') +
+        (storedN && meltedN ? ' · 보관함 가득 ' + meltedN + '개 분해' : ''));
     }
     if (pityHit) {
       log('🌟 <b>소환 천장 도달</b> · ' + PITY_MAX + '회째 전설 확정! 「' + top.name + '」');
@@ -11124,7 +11752,8 @@
      ══════════════════════════════════════════════════════════ */
   function anyModalOpen() {
     if (gm.authOpen || gm.uiOpen) return true;
-    return !document.getElementById('offModal').hidden || !document.getElementById('adOverlay').hidden ||
+    var gdm = document.getElementById('gearDetailModal');
+    return (gdm && !gdm.hidden) || !document.getElementById('offModal').hidden || !document.getElementById('adOverlay').hidden ||
       !document.getElementById('promoModal').hidden || !document.getElementById('raidModal').hidden ||
       !document.getElementById('raidResultModal').hidden;
   }
@@ -11176,6 +11805,9 @@
   if (raidModalEl) raidModalEl.addEventListener('click', raidModalClick);
   var raidResultEl = document.getElementById('raidResultModal');
   if (raidResultEl) raidResultEl.addEventListener('click', raidModalClick);
+  /* v2.9.1 장비 상세 모달 — 닫기 · 교체 착용 · 강화 · 분해 */
+  var gearDetailEl = document.getElementById('gearDetailModal');
+  if (gearDetailEl) gearDetailEl.addEventListener('click', gearDetailClick);
   document.getElementById('buffBtn').addEventListener('click', activateBuff);
 
   /* v2.3 — 상단 첫 충전 특가 배지 · 첫 보스 기념 팝업 */
@@ -11335,6 +11967,35 @@
 
     var enhAll = closestAttr(e.target, 'data-enh-all');
     if (enhAll) { enhanceAll(); return; }
+
+    /* v2.9.1 장비 상세 스탯 — 장착 슬롯 · 강화 목록 · 보석 인벤토리 · 보관함 · 소환 결과 */
+    var eqSlotEl = closestAttr(e.target, 'data-eq-slot');
+    if (eqSlotEl) { openGearDetail(eqSlotEl.getAttribute('data-eq-slot')); return; }
+
+    var gdGearEl = closestAttr(e.target, 'data-gear');
+    if (gdGearEl) { openGearDetail(gdGearEl.getAttribute('data-gear')); return; }
+
+    var gdBagEl = closestAttr(e.target, 'data-bag');
+    if (gdBagEl) {
+      var bagUidClick = gdBagEl.getAttribute('data-bag');
+      var bagItemClick = findBag(bagUidClick);
+      if (bagItemClick) openGearDetail(bagItemClick.slot, bagUidClick);
+      return;
+    }
+
+    var rollEl = closestAttr(e.target, 'data-roll');
+    if (rollEl) {
+      var rollIdx = parseInt(rollEl.getAttribute('data-roll'), 10);
+      var rollRes = (lastRolls && lastRolls[rollIdx]) ? lastRolls[rollIdx] : null;
+      if (rollRes) {
+        if (rollRes.equipped) openGearDetail(rollRes.slot);
+        else if (rollRes.uid) {
+          var rollBag = findBag(rollRes.uid);
+          if (rollBag) openGearDetail(rollBag.slot, rollBag.uid);
+        }
+      }
+      return;
+    }
 
     var sug = closestAttr(e.target, 'data-skup-gold');
     if (sug) { skillUp(sug.getAttribute('data-skup-gold'), false); return; }
@@ -11538,6 +12199,7 @@
     raidRun = { dmg: 0, maxHp: 0, startAt: 0, endAt: 0, boss: '' };
     lastRaidResult = null;
     hideRaidModal(); hideRaidResult();
+    closeGearDetail();
     ult.g = 0;
     cutIn(false);
     Battle.setPetEvo(0);
@@ -11810,7 +12472,33 @@
       rollGear: rollGear,
       applyGear: applyGear,
       gachaOne: gachaOne,
-      randSlot: randSlot
+      randSlot: randSlot,
+      /* v2.9.1 장비 상세 스탯 · 보관함(인벤토리) · 비교 교체 착용 */
+      openGearDetail: openGearDetail,
+      closeGearDetail: closeGearDetail,
+      gearDetail: function () { return gearDetail; },
+      gearDetailHtml: function () { renderGearDetail(); return document.getElementById('gearDetailBody').innerHTML; },
+      gearDetailItem: gearDetailItem,
+      gearDetailClick: gearDetailClick,
+      gearStatRows: gearStatRows,
+      gearStatMap: gearStatMap,
+      equipFromBag: equipFromBag,
+      enhanceBag: enhanceBag,
+      meltBagItem: meltBagItem,
+      bagList: function () { return bagList(); },
+      bagPush: bagPush,
+      findBag: findBag,
+      enhCostAt: enhCostAt,
+      enhRateAt: enhRateAt,
+      atkPowerIf: atkPowerIf,
+      heroMaxHpIf: heroMaxHpIf,
+      critChanceIf: critChanceIf,
+      gearDefIf: gearDefIf,
+      combatPowerIf: combatPowerIf,
+      skillPowerIf: skillPowerIf,
+      meltValueOf: meltValueOf,
+      bagMax: function () { return BAG_MAX; },
+      anyModalOpen: anyModalOpen
     },
     /* 👑 GM 모드 검증용 핸들 (화면 없이도 진입·기능 확인) */
     gm: {
