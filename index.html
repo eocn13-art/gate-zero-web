@@ -1073,6 +1073,75 @@
     background:currentColor;box-shadow:0 0 5px currentColor}
   .bag-empty{grid-column:1 / -1;padding:12px 8px;text-align:center;font-size:9px;color:var(--muted);
     border:1px dashed rgba(107,82,54,.55);border-radius:8px;background:rgba(0,0,0,.3)}
+
+  /* ══ v2.10.1 장비 일괄 분해 ═══════════════════════════════ */
+  .bag-tools{display:flex;gap:5px;margin-top:6px}
+  .bulk-open{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:8px;padding:8px 7px;
+    cursor:pointer;font-family:inherit;font-size:10px;font-weight:900;letter-spacing:-.01em;
+    border:1px solid rgba(255,120,110,.42);color:#FFB3AB;
+    background:linear-gradient(180deg,rgba(255,90,78,.15),rgba(50,10,10,.36));
+    box-shadow:inset 0 1px 0 rgba(255,180,170,.16)}
+  .bulk-open:active{transform:scale(.985)}
+  .bulk-open:disabled{opacity:.42;filter:saturate(.4);cursor:default}
+  .bulk-open .bo-ico{font-size:12px;line-height:1}
+  .bulk-open b{font-family:'JetBrains Mono',monospace;font-size:9px;color:#FFD9B4;font-weight:900}
+  .bulk-card{max-width:386px!important;max-height:88vh;overflow-y:auto;text-align:left;padding:13px 13px 12px;
+    border-color:rgba(255,120,110,.42)!important;background:linear-gradient(180deg,#1D1410,#0B0706)!important;
+    box-shadow:0 0 40px rgba(255,90,78,.14),0 24px 60px rgba(0,0,0,.72)!important}
+  .bm-head{display:flex;align-items:center;gap:9px}
+  .bm-ico{width:42px;height:42px;flex-shrink:0;border-radius:11px;display:flex;align-items:center;justify-content:center;
+    font-size:20px;border:1px solid rgba(255,120,110,.5);
+    background:radial-gradient(circle at 50% 42%,rgba(255,110,90,.24),rgba(10,5,4,.9) 74%)}
+  .bm-t{flex:1;min-width:0}
+  .bm-t h3{margin:0;font-family:'Black Han Sans',sans-serif;font-size:15px;letter-spacing:.02em;color:#FFF1DE;line-height:1.2}
+  .bm-t p{margin:2px 0 0;font-size:8.5px;color:var(--muted);line-height:1.45}
+  .bm-x{flex-shrink:0;width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:rgba(0,0,0,.35);
+    color:var(--muted);font-size:11px;font-family:inherit;cursor:pointer;line-height:1}
+  .bm-presets{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .bm-preset{position:relative;text-align:left;cursor:pointer;font-family:inherit;border-radius:9px;padding:7px 7px 8px;
+    border:1px solid rgba(61,47,36,.95);background:linear-gradient(180deg,#1A1411,#0B0806);color:#D8C6B2}
+  .bm-preset b{display:block;font-size:10.5px;font-weight:900;color:#FFEBD2;letter-spacing:-.01em}
+  .bm-preset span{display:block;margin-top:2px;font-size:7.5px;color:var(--muted);line-height:1.35}
+  .bm-preset em{display:block;margin-top:3px;font-style:normal;font-family:'JetBrains Mono',monospace;
+    font-size:8px;font-weight:900;color:#FFD9B4}
+  .bm-preset.on{border-color:rgba(255,150,80,.72);background:linear-gradient(180deg,rgba(255,140,60,.18),#0B0806);
+    box-shadow:inset 0 0 0 1px rgba(255,150,80,.26),0 0 12px rgba(255,120,60,.14)}
+  .bm-preset.on b{color:#FFD79A}
+  .bm-preset.on em{color:#FFE3AE}
+  .bm-guards{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+  .bm-guard{display:flex;align-items:center;gap:6px;width:100%;text-align:left;cursor:pointer;font-family:inherit;
+    border-radius:8px;padding:6px 8px;font-size:9px;font-weight:700;color:var(--muted);
+    border:1px dashed rgba(107,82,54,.7);background:rgba(0,0,0,.3)}
+  .bm-guard .bx{flex-shrink:0;width:13px;height:13px;border-radius:4px;display:flex;align-items:center;justify-content:center;
+    font-size:9px;color:transparent;border:1px solid rgba(107,82,54,.9)}
+  .bm-guard.on{color:#B8F1D5;border-style:solid;border-color:rgba(89,214,154,.45);background:rgba(89,214,154,.08)}
+  .bm-guard.on .bx{border-color:rgba(89,214,154,.7);background:rgba(89,214,154,.18);color:#9CF0C8}
+  .bm-guard b{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:8.5px;color:#FFE0AE}
+  .bm-sum{margin-top:8px;border-radius:10px;padding:8px 9px;border:1px solid rgba(242,178,74,.38);
+    background:linear-gradient(180deg,rgba(242,178,74,.09),rgba(0,0,0,.32))}
+  .bm-sum-row{display:flex;align-items:baseline;gap:6px;font-size:10px;color:#E7D4BE}
+  .bm-sum-row b{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:900;color:#FFD79A}
+  .bm-sum-row .bm-gold{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:900;color:var(--gold)}
+  .bm-note{margin-top:4px;font-size:8px;color:var(--muted);line-height:1.45}
+  .bm-note em{font-style:normal;color:#9CF0C8}
+  .bm-list{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+  .bm-chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:4px;padding:2px 5px;
+    font-size:7.5px;font-weight:800;color:#D8C6B2;border:1px solid rgba(61,47,36,.9);background:rgba(0,0,0,.42)}
+  .bm-chip.c-고급{color:#7CE7C2;border-color:rgba(53,227,165,.4)}
+  .bm-chip.c-희귀{color:#8FE9FF;border-color:rgba(59,225,255,.4)}
+  .bm-chip.c-영웅{color:#C9B6FF;border-color:rgba(167,139,250,.45)}
+  .bm-chip.c-전설{color:#FFD79A;border-color:rgba(255,201,77,.45)}
+  .bm-empty{margin-top:6px;padding:10px 8px;text-align:center;font-size:9px;line-height:1.55;color:var(--muted);
+    border:1px dashed rgba(107,82,54,.6);border-radius:8px}
+  .bm-go{display:block;width:100%;margin-top:9px;border-radius:9px;padding:11px 8px;cursor:pointer;font-family:inherit;
+    font-size:11.5px;font-weight:900;border:1px solid rgba(255,120,110,.6);color:#FFE0DA;
+    background:linear-gradient(120deg,rgba(255,90,78,.62),rgba(150,30,22,.82));
+    box-shadow:0 6px 16px rgba(180,40,30,.28),inset 0 1px 0 rgba(255,220,210,.28)}
+  .bm-go:active{transform:scale(.985)}
+  .bm-go:disabled{opacity:.42;filter:saturate(.35);cursor:default;box-shadow:none}
+  .bm-close{display:block;width:100%;margin-top:5px;border-radius:9px;padding:9px;cursor:pointer;font-family:inherit;
+    font-size:10.5px;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--muted)}
+  @media (max-width:359px){.bm-presets{grid-template-columns:1fr}}
   .result-list .r.clickable{cursor:pointer}
   .result-list .r.clickable:active{opacity:.7}
   .result-list .r .r-go{font-style:normal;color:var(--gold);font-size:8px;margin-left:3px}
@@ -1698,6 +1767,13 @@
   </div>
 </div>
 
+<!-- v2.10.1 장비 일괄 분해 모달 -->
+<div class="modal" id="bulkMeltModal" hidden>
+  <div class="modal-card bulk-card" id="bulkMeltCard" role="dialog" aria-modal="true" aria-label="장비 일괄 분해">
+    <div id="bulkMeltBody"></div>
+  </div>
+</div>
+
 <script>
 /* 게임 원화(배경 4종 + 스프라이트 12종) — tools/build-art.py 가 base64 로 채운다 */
 /* ART-ASSETS:BEGIN */
@@ -1749,7 +1825,7 @@
      1. 기본 상수
      ══════════════════════════════════════════════════════════ */
   var SAVE_KEY = 'rpg_save_v1';          // 기존 저장 데이터와 호환 유지 (키 변경 금지)
-  var VERSION = '2.10.0';
+  var VERSION = '2.10.1';
 
   /* ── 진동(haptic) — 사용자가 화면을 한 번 만진 뒤에만 울린다.
      만지기 전에 호출하면 브라우저가 콘솔 에러를 남기므로 막아 둔다. */
@@ -2974,6 +3050,174 @@
     log('♻️ <b>장비 분해</b> · [' + it.grade + '] ' + escapeHtml(it.name) + ' → 💰' + fmt(val));
     banner('♻️ 장비 분해', '[' + it.grade + '] ' + it.name + ' · 💰+' + fmt(val));
     return true;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     v2.10.1 — 장비 일괄 분해 (등급 프리셋 · 실시간 미리보기 · 확인 1회)
+       · 대상은 보관함(미장착) 장비뿐이다. 장착 중인 장비는 어떤 경우에도 제외한다.
+       · 등급 프리셋 4종 + 세트 피스 / 강화(+) 장비 보호를 겹쳐서 대상을 좁힌다.
+     ══════════════════════════════════════════════════════════ */
+  var BULK_MELT_PRESETS = [
+    { id: 'high', label: '고급 이하', desc: '일반 · 고급', maxGrade: 1 },
+    { id: 'rare', label: '희귀 이하', desc: '일반 ~ 희귀', maxGrade: 2 },
+    { id: 'hero', label: '전설 제외', desc: '영웅 이하 전부', maxGrade: 3 },
+    { id: 'nosets', label: '세트 제외', desc: '등급 무관 · 세트 피스만 남김', maxGrade: 4 }
+  ];
+  var BULK_MELT_DEFAULT = 'rare';
+  var BULK_MELT_PREVIEW_MAX = 14;
+  var bulkMelt = { preset: BULK_MELT_DEFAULT, protectSet: true, protectPlus: true };
+
+  function bulkMeltPreset(id) {
+    var want = id || bulkMelt.preset, i;
+    for (i = 0; i < BULK_MELT_PRESETS.length; i++) if (BULK_MELT_PRESETS[i].id === want) return BULK_MELT_PRESETS[i];
+    for (i = 0; i < BULK_MELT_PRESETS.length; i++) if (BULK_MELT_PRESETS[i].id === BULK_MELT_DEFAULT) return BULK_MELT_PRESETS[i];
+    return BULK_MELT_PRESETS[BULK_MELT_PRESETS.length - 1];
+  }
+
+  /* 분해 계획 — 대상 항목 · 총 환급 골드 · 보호로 남는 개수 */
+  function bulkMeltPlan(presetId, protectSet, protectPlus) {
+    var ps = bulkMeltPreset(presetId);
+    var keepSet = (protectSet === undefined || protectSet === null) ? !!bulkMelt.protectSet : !!protectSet;
+    var keepPlus = (protectPlus === undefined || protectPlus === null) ? !!bulkMelt.protectPlus : !!protectPlus;
+    var arr = bagList(), i;
+    var plan = { presetId: ps.id, maxGrade: ps.maxGrade, items: [], count: 0, gold: 0,
+                 bagCount: arr.length, keptGrade: 0, keptSet: 0, keptPlus: 0, keptTotal: 0, equipped: 0 };
+    /* 장착 중인 장비의 uid — 보관함에 같은 uid 가 섞여 있어도 절대 분해하지 않는다 */
+    var equippedUid = {};
+    for (i = 0; i < SLOTS.length; i++) {
+      var cur = itemOf(SLOTS[i].id);
+      if (cur && cur.name) plan.equipped++;
+      if (cur && cur.uid) equippedUid[cur.uid] = 1;
+    }
+    for (i = 0; i < arr.length; i++) {
+      var it = arr[i];
+      if (!it || !it.name) { plan.keptGrade++; continue; }              // 깨진 항목은 건드리지 않는다
+      if (it.uid && equippedUid[it.uid]) { plan.keptGrade++; continue; } // 장착 장비 보호
+      if (keepSet && gearSetDef(it)) { plan.keptSet++; continue; }
+      if (keepPlus && clampPlus(it.plus) > 0) { plan.keptPlus++; continue; }
+      if (gradeRank(it.grade) > ps.maxGrade) { plan.keptGrade++; continue; }
+      plan.items.push(it);
+      plan.gold += meltValueOf(it);
+    }
+    plan.count = plan.items.length;
+    plan.keptTotal = plan.keptGrade + plan.keptSet + plan.keptPlus;
+    return plan;
+  }
+
+  /* 일괄 분해 실행 — 한 번의 확인으로 대상 전부 분해하고 골드를 합산 지급 */
+  function bulkMeltApply() {
+    var plan = bulkMeltPlan();
+    if (!plan.count) { log('♻️ 일괄 분해할 장비가 없습니다.'); return 0; }
+    var arr = bagList(), mark = {}, i, gold = 0, n = 0;
+    for (i = 0; i < plan.items.length; i++) if (plan.items[i] && plan.items[i].uid) mark[plan.items[i].uid] = 1;
+    for (i = arr.length - 1; i >= 0; i--) {
+      var it = arr[i];
+      if (!it || !mark[it.uid]) continue;
+      gold += meltValueOf(it);
+      arr.splice(i, 1);
+      n++;
+    }
+    if (!n) return 0;
+    g.gold += gold;
+    save(); renderHud(); renderPanel();
+    log('♻️ <b>장비 일괄 분해</b> · ' + n + '개 → 💰' + fmt(gold));
+    banner('♻️ 장비 ' + n + '개 일괄 분해', '+💰' + fmt(gold) + ' 골드');
+    haptic([10, 26, 10]);
+    renderBulkMelt();                     // 남은 보관함 기준으로 미리보기 갱신
+    return n;
+  }
+
+  /* ── 일괄 분해 모달 본문 ───────────────────────────────── */
+  function bulkMeltBodyHtml() {
+    var plan = bulkMeltPlan(), i, h = '';
+    h += '<div class="bm-head"><div class="bm-ico">♻️</div>' +
+      '<div class="bm-t"><h3>장비 일괄 분해</h3>' +
+      '<p>보관함의 미장착 장비만 분해합니다 · 장착 중인 장비는 자동 제외</p></div>' +
+      '<button type="button" class="bm-x" data-bm-close="1" aria-label="닫기">✕</button></div>';
+
+    h += '<div class="gd-sect">분해 기준 <small>등급 프리셋</small></div>';
+    h += '<div class="bm-presets">';
+    for (i = 0; i < BULK_MELT_PRESETS.length; i++) {
+      var ps = BULK_MELT_PRESETS[i];
+      var pp = bulkMeltPlan(ps.id, bulkMelt.protectSet, bulkMelt.protectPlus);
+      h += '<button type="button" class="bm-preset' + (ps.id === plan.presetId ? ' on' : '') + '" data-bm-preset="' + ps.id + '">' +
+        '<b>' + ps.label + '</b><span>' + ps.desc + '</span>' +
+        '<em>' + pp.count + '개 · 💰' + fmt(pp.gold) + '</em></button>';
+    }
+    h += '</div>';
+
+    h += '<div class="bm-guards">' +
+      '<button type="button" class="bm-guard' + (bulkMelt.protectSet ? ' on' : '') + '" data-bm-guard="set">' +
+        '<span class="bx">✓</span><span>세트 피스 보호</span><b>' + plan.keptSet + '개 유지</b></button>' +
+      '<button type="button" class="bm-guard' + (bulkMelt.protectPlus ? ' on' : '') + '" data-bm-guard="plus">' +
+        '<span class="bx">✓</span><span>강화(+) 장비 보호</span><b>' + plan.keptPlus + '개 유지</b></button>' +
+      '</div>';
+
+    h += '<div class="bm-sum">';
+    h += '<div class="bm-sum-row"><span>분해 대상 <b>' + plan.count + '</b>개</span>' +
+      '<span class="bm-gold">+💰 ' + fmt(plan.gold) + '</span></div>';
+    h += '<div class="bm-note">보관함 ' + plan.bagCount + '칸 중 ' + plan.count + '개 분해 · ' +
+      plan.keptTotal + '개 유지 · <em>장착 ' + plan.equipped + '칸 자동 제외</em></div>';
+    if (plan.count) {
+      var showN = Math.min(plan.count, BULK_MELT_PREVIEW_MAX);
+      h += '<div class="bm-list">';
+      for (i = 0; i < showN; i++) {
+        var it = plan.items[i], sd = gearSetDef(it);
+        h += '<span class="bm-chip c-' + it.grade + '">[' + it.grade + '] ' + escapeHtml(it.name) +
+          ' +' + clampPlus(it.plus) + (sd ? ' ' + sd.icon : '') + '</span>';
+      }
+      if (plan.count > showN) h += '<span class="bm-chip">외 ' + (plan.count - showN) + '개</span>';
+      h += '</div>';
+    } else {
+      h += '<div class="bm-empty">조건에 맞는 장비가 없습니다.<br>프리셋을 바꾸거나 보호 옵션을 해제해 보세요.</div>';
+    }
+    h += '</div>';
+
+    h += '<button type="button" class="bm-go" data-bm-go="1"' + (plan.count ? '' : ' disabled') + '>' +
+      (plan.count ? '♻️ ' + plan.count + '개 분해 · +💰 ' + fmt(plan.gold) + ' 골드' : '분해할 장비가 없습니다') +
+      '</button>';
+    h += '<button type="button" class="bm-close" data-bm-close="1">취소</button>';
+    return h;
+  }
+
+  function renderBulkMelt() {
+    var el = document.getElementById('bulkMeltBody');
+    if (el) el.innerHTML = bulkMeltBodyHtml();
+  }
+  function openBulkMelt() {
+    /* 열 때마다 보호 옵션은 안전한 기본값(둘 다 ON)으로 되돌린다 */
+    bulkMelt.protectSet = true;
+    bulkMelt.protectPlus = true;
+    renderBulkMelt();
+    var m = document.getElementById('bulkMeltModal');
+    if (m) m.hidden = false;
+    return true;
+  }
+  function closeBulkMelt() {
+    var m = document.getElementById('bulkMeltModal');
+    if (m) m.hidden = true;
+  }
+
+  /* 모달 안 클릭 — 프리셋 · 보호 토글 · 확인 · 닫기 */
+  function bulkMeltClick(e) {
+    var modal = document.getElementById('bulkMeltModal');
+    if (e && e.target === modal) { closeBulkMelt(); return; }
+    if (closestAttr(e.target, 'data-bm-close')) { closeBulkMelt(); return; }
+    var pr = closestAttr(e.target, 'data-bm-preset');
+    if (pr) {
+      bulkMelt.preset = pr.getAttribute('data-bm-preset');
+      renderBulkMelt();
+      return;
+    }
+    var gd = closestAttr(e.target, 'data-bm-guard');
+    if (gd) {
+      var kind = gd.getAttribute('data-bm-guard');
+      if (kind === 'set') bulkMelt.protectSet = !bulkMelt.protectSet;
+      else if (kind === 'plus') bulkMelt.protectPlus = !bulkMelt.protectPlus;
+      renderBulkMelt();
+      return;
+    }
+    if (closestAttr(e.target, 'data-bm-go')) { bulkMeltApply(); return; }
   }
 
   /* 보관함 장비 강화 — 장착 장비의 enhance() 와 같은 규칙(실패해도 하락 없음 · +7부터 축복 부적) */
@@ -10545,10 +10789,18 @@
     h += '</div></div>';
 
     /* ── v2.9.1 장비 인벤토리 · 보관함 (미장착 장비 — 눌러서 비교 · 교체) ── */
-    var bagArr = bagList();
+    /* v2.10.1 깨진 항목(null · 이름/부위 없음)은 그리지 않는다 — 분해 후 렌더가 깨지지 않게 */
+    var bagRaw = bagList(), bagArr = [];
+    for (i = 0; i < bagRaw.length; i++) {
+      if (bagRaw[i] && bagRaw[i].name && bagRaw[i].slot) bagArr.push(bagRaw[i]);
+    }
     h += '<div class="cf"><div class="cf-title">장비 인벤토리 · 보관함</div>';
     h += '<div class="sect sect-row" style="margin-top:0"><span>미장착 장비 <b>' + bagArr.length + '</b> / ' + BAG_MAX + '</span>' +
       '<span style="font-size:8px;color:var(--muted);letter-spacing:0">눌러서 현재 장비와 비교 · 교체 착용</span></div>';
+    /* v2.10.1 장비 일괄 분해 — 등급 프리셋으로 한 번에 정리 */
+    h += '<div class="bag-tools"><button type="button" class="bulk-open" data-bm-open="1"' + (bagArr.length ? '' : ' disabled') + '>' +
+      '<span class="bo-ico">♻️</span> 일괄 분해' +
+      (bagArr.length ? ' <b>' + bagArr.length + '개</b>' : ' <b>보관함 비어 있음</b>') + '</button></div>';
     h += '<div class="bag-grid">';
     if (!bagArr.length) {
       h += '<div class="bag-empty">보관 중인 장비가 없습니다.<br>소환 · 합성에서 나온 미장착 장비가 여기에 쌓입니다.</div>';
@@ -10631,7 +10883,8 @@
       '룬석: 몬스터 처치 12% · 보스 확정 2개 · 층이 높을수록 상위 룬석<br>' +
       '등급: 일반 55% · 고급 28% · 희귀 12% · 영웅 4.5% · 전설 0.5%<br>' +
       '강화: +0 96% → +' + ENH_MAX + ' 30% · 실패해도 단계는 내려가지 않습니다<br>' +
-      '천장: 다이아 소환 ' + PITY_MAX + '회째 전설 확정 (전설이 나오면 카운터 초기화)</div>';
+      '천장: 다이아 소환 ' + PITY_MAX + '회째 전설 확정 (전설이 나오면 카운터 초기화)<br>' +
+      '일괄 분해: 보관함 상단 [♻️ 일괄 분해] — 등급 프리셋 + 세트 피스/강화(+) 보호 · 대상 개수와 총 골드를 미리 보고 한 번에 정리 (장착 장비 자동 제외)</div>';
     return h;
   }
 
@@ -12321,7 +12574,8 @@
   function anyModalOpen() {
     if (gm.authOpen || gm.uiOpen) return true;
     var gdm = document.getElementById('gearDetailModal');
-    return (gdm && !gdm.hidden) || !document.getElementById('offModal').hidden || !document.getElementById('adOverlay').hidden ||
+    var bmm = document.getElementById('bulkMeltModal');
+    return (gdm && !gdm.hidden) || (bmm && !bmm.hidden) || !document.getElementById('offModal').hidden || !document.getElementById('adOverlay').hidden ||
       !document.getElementById('promoModal').hidden || !document.getElementById('raidModal').hidden ||
       !document.getElementById('raidResultModal').hidden;
   }
@@ -12376,6 +12630,9 @@
   /* v2.9.1 장비 상세 모달 — 닫기 · 교체 착용 · 강화 · 분해 */
   var gearDetailEl = document.getElementById('gearDetailModal');
   if (gearDetailEl) gearDetailEl.addEventListener('click', gearDetailClick);
+  /* v2.10.1 장비 일괄 분해 모달 — 프리셋 · 보호 토글 · 확인 */
+  var bulkMeltEl = document.getElementById('bulkMeltModal');
+  if (bulkMeltEl) bulkMeltEl.addEventListener('click', bulkMeltClick);
   document.getElementById('buffBtn').addEventListener('click', activateBuff);
 
   /* v2.3 — 상단 첫 충전 특가 배지 · 첫 보스 기념 팝업 */
@@ -12550,6 +12807,10 @@
       if (bagItemClick) openGearDetail(bagItemClick.slot, bagUidClick);
       return;
     }
+
+    /* v2.10.1 보관함 상단 [♻️ 일괄 분해] 버튼 */
+    var bmOpenEl = closestAttr(e.target, 'data-bm-open');
+    if (bmOpenEl) { openBulkMelt(); return; }
 
     var rollEl = closestAttr(e.target, 'data-roll');
     if (rollEl) {
@@ -13080,6 +13341,18 @@
       equipFromBag: equipFromBag,
       enhanceBag: enhanceBag,
       meltBagItem: meltBagItem,
+      /* v2.10.1 장비 일괄 분해 */
+      meltAllBag: bulkMeltApply,
+      bulkMeltPresets: function () { return BULK_MELT_PRESETS.slice(); },
+      bulkMeltPreset: bulkMeltPreset,
+      bulkMeltState: function () { return bulkMelt; },
+      bulkMeltPlan: bulkMeltPlan,
+      bulkMeltCandidates: function (presetId, protectSet, protectPlus) { return bulkMeltPlan(presetId, protectSet, protectPlus).items; },
+      bulkMeltApply: bulkMeltApply,
+      bulkMeltHtml: function () { var el = document.getElementById('bulkMeltBody'); renderBulkMelt(); return el ? el.innerHTML : bulkMeltBodyHtml(); },
+      openBulkMelt: openBulkMelt,
+      closeBulkMelt: closeBulkMelt,
+      bulkMeltClick: bulkMeltClick,
       bagList: function () { return bagList(); },
       bagPush: bagPush,
       findBag: findBag,
