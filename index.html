@@ -508,8 +508,10 @@
   .gm-grid.three{grid-template-columns:repeat(3,1fr)}
   .gm-btn{border:1px solid rgba(255,201,77,.35);border-radius:9px;padding:9px 6px;cursor:pointer;
     background:linear-gradient(180deg,#1A1608,#0E0B05);color:var(--ink);font-size:10.5px;font-weight:800;
-    font-family:'Pretendard',sans-serif;text-align:center;line-height:1.3}
+    font-family:'Pretendard',sans-serif;text-align:center;line-height:1.3;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
   .gm-btn:active{transform:scale(.97)}
+  .gm-btn.holding{transform:scale(.97);box-shadow:0 0 0 2px rgba(255,201,77,.8),0 0 20px rgba(255,201,77,.5)}
   .gm-btn small{display:block;font-size:8px;color:var(--muted);font-weight:700;margin-top:2px}
   .gm-btn.on{border-color:var(--xp);background:rgba(53,227,165,.12);color:var(--xp)}
   .gm-btn.on small{color:var(--xp)}
@@ -1490,7 +1492,7 @@
      1. 기본 상수
      ══════════════════════════════════════════════════════════ */
   var SAVE_KEY = 'rpg_save_v1';          // 기존 저장 데이터와 호환 유지 (키 변경 금지)
-  var VERSION = '2.8.0';
+  var VERSION = '2.8.1';
 
   /* ── 진동(haptic) — 사용자가 화면을 한 번 만진 뒤에만 울린다.
      만지기 전에 호출하면 브라우저가 콘솔 에러를 남기므로 막아 둔다. */
@@ -9848,16 +9850,16 @@
     if (weeklyOn()) won.push('주간패스');
     if (hasFirstPack()) won.push('첫충전팩');
     return '' +
-      '<div><span>💎 다이아</span><b>' + fmt(g.gem) + '</b></div>' +
-      '<div><span>💰 골드</span><b>' + fmt(g.gold) + '</b></div>' +
-      '<div><span>🎴 소환권</span><b>' + fmt(g.ticket || 0) + '</b></div>' +
-      '<div><span>🧿 축복 부적</span><b>' + fmt(g.charm || 0) + '</b></div>' +
+      '<div><span>💎 다이아</span><b id="gmStatGem">' + fmt(g.gem) + '</b></div>' +
+      '<div><span>💰 골드</span><b id="gmStatGold">' + fmt(g.gold) + '</b></div>' +
+      '<div><span>🎴 소환권</span><b id="gmStatTicket">' + fmt(g.ticket || 0) + '</b></div>' +
+      '<div><span>🧿 축복 부적</span><b id="gmStatCharm">' + fmt(g.charm || 0) + '</b></div>' +
       '<div><span>🏯 현재 층</span><b>' + g.stage + '층 · ' + gateOf(g.stage).rank + '</b></div>' +
       '<div><span>👑 유료 패스</span><b>' + (won.length ? won.join(' · ') : '없음') + '</b></div>' +
       '<div><span>⚔️ 장비 강화</span><b>' + gmGearStateText() + '</b></div>' +
       '<div><span>🔧 스킬 레벨</span><b>' + gmSkillStateText() + '</b></div>' +
-      '<div><span>🔷 룬석</span><b>I ' + fmt(runeOf(1)) + ' · II ' + fmt(runeOf(2)) + ' · III ' + fmt(runeOf(3)) + ' · IV ' + fmt(runeOf(4)) + '</b></div>' +
-      '<div><span>🔮 축복의 정수</span><b>' + fmt(g.essence || 0) + '개</b></div>' +
+      '<div><span>🔷 룬석</span><b id="gmStatRune">I ' + fmt(runeOf(1)) + ' · II ' + fmt(runeOf(2)) + ' · III ' + fmt(runeOf(3)) + ' · IV ' + fmt(runeOf(4)) + '</b></div>' +
+      '<div><span>🔮 축복의 정수</span><b id="gmStatEssence">' + fmt(g.essence || 0) + '개</b></div>' +
       '<div><span>🐺 동료 진화</span><b>' + petEvoSpec().label + ' · Lv.' + g.pet.lv + '</b></div>' +
       '<div><span>📖 도감 수집률</span><b>' + dexRate().toFixed(1) + '% (' + dexCounts().total + '/' + dexCounts().max + ')</b></div>' +
       '<div><span>🗼 무한의 탑</span><b>최고 ' + towerBest() + '층 · ' + (g.tower.clears || 0) + '회 클리어</b></div>' +
@@ -9881,15 +9883,16 @@
     var h = '';
 
     h += '<div class="gm-sect">01 · 재화 지급</div><div class="gm-grid">' +
-      '<button type="button" class="gm-btn gold" data-gm="grant-gem">💎 +10,000 다이아</button>' +
-      '<button type="button" class="gm-btn gold" data-gm="grant-gold">💰 +1,000,000 골드</button>' +
-      '<button type="button" class="gm-btn" data-gm="grant-ticket">🎴 +100 소환권</button>' +
-      '<button type="button" class="gm-btn" data-gm="grant-charm">🧿 +100 축복 부적</button>' +
-      '<button type="button" class="gm-btn" data-gm="rune1">🔷 하급 룬석 +30 <small>합성 I</small></button>' +
-      '<button type="button" class="gm-btn" data-gm="rune2">🔷 중급 룬석 +30 <small>합성 II</small></button>' +
-      '<button type="button" class="gm-btn" data-gm="rune3">🔷 상급 룬석 +30 <small>합성 III</small></button>' +
-      '<button type="button" class="gm-btn" data-gm="essence">🔮 축복의 정수 +10 <small>성공률 +15%</small></button>' +
-      '</div>';
+      '<button type="button" class="gm-btn gold" data-gm="grant-gem" data-gm-grant="gem">💎 +10,000 다이아</button>' +
+      '<button type="button" class="gm-btn gold" data-gm="grant-gold" data-gm-grant="gold">💰 +1,000,000 골드</button>' +
+      '<button type="button" class="gm-btn" data-gm="grant-ticket" data-gm-grant="ticket">🎴 +100 소환권</button>' +
+      '<button type="button" class="gm-btn" data-gm="grant-charm" data-gm-grant="charm">🧿 +100 축복 부적</button>' +
+      '<button type="button" class="gm-btn" data-gm="rune1" data-gm-grant="rune1">🔷 하급 룬석 +30 <small>합성 I</small></button>' +
+      '<button type="button" class="gm-btn" data-gm="rune2" data-gm-grant="rune2">🔷 중급 룬석 +30 <small>합성 II</small></button>' +
+      '<button type="button" class="gm-btn" data-gm="rune3" data-gm-grant="rune3">🔷 상급 룬석 +30 <small>합성 III</small></button>' +
+      '<button type="button" class="gm-btn" data-gm="essence" data-gm-grant="essence">🔮 축복의 정수 +10 <small>성공률 +15%</small></button>' +
+      '</div>' +
+      '<div class="hint" style="margin-top:5px">재화 버튼은 <b>꾹 누르고 있으면</b> 누르는 즉시 1회 지급된 뒤 0.26초부터 계속 연속 지급됩니다. 손을 떼면 멈춥니다.</div>';
 
     h += '<div class="gm-sect">02 · 유료 패스 즉시 해금</div><div class="gm-grid">' +
       '<button type="button" class="gm-btn' + (hasAdFree() ? ' on' : '') + '" data-gm="pass-adfree">광고 제거 패스 <small>' + (hasAdFree() ? 'ON ✓' : 'OFF') + '</small></button>' +
@@ -10051,6 +10054,7 @@
   }
 
   function gmCloseConsole() {
+    if (gmHold.active) { gmHoldStop(false); save(); }
     gm.uiOpen = false;
     gm.resetArmed = false;
     gm.passesArmed = false;
@@ -10059,21 +10063,142 @@
     gmSyncFab();
   }
 
+  /* ── v2.8.1 GM 재화 꾹 누르기(press-and-hold) 연속 지급 ─────────────
+     · 누르는 즉시 1회 지급 → 0.26초 뒤부터 70ms 간격으로 계속 지급
+     · 손을 떼면(pointerup/cancel/leave/blur/모달 닫힘) 타이머를 정리하고
+       그때 save() · 상태 안내 · 콘솔 갱신을 한 번에 마무리한다
+     · 연속 지급 중에는 숫자(HUD · 콘솔 통계)만 가볍게 갱신하고
+       콘솔 전체 재렌더(renderGm)나 배너 도배는 하지 않는다 */
+  var GM_HOLD_DELAY_MS = 260;
+  var GM_HOLD_REPEAT_MS = 70;
+  var GM_HOLD_SWALLOW_MS = 450;
+  var gmHold = { active: false, kind: '', count: 0, timer: 0, swallow: false, swallowTimer: 0, startedAt: 0, nextAt: 0, btn: null };
+  var GM_GRANT_KIND = { 'grant-gem': 'gem', 'grant-gold': 'gold', 'grant-ticket': 'ticket', 'grant-charm': 'charm',
+                        'rune1': 'rune1', 'rune2': 'rune2', 'rune3': 'rune3', 'essence': 'essence' };
+
+  function gmGrantKind(act) {
+    return Object.prototype.hasOwnProperty.call(GM_GRANT_KIND, act || '') ? GM_GRANT_KIND[act] : '';
+  }
+
+  function gmGrantLabel(kind) {
+    if (kind === 'gem') return '💎 다이아 +' + fmt(GM_GRANT.gem);
+    if (kind === 'gold') return '💰 골드 +' + fmt(GM_GRANT.gold);
+    if (kind === 'ticket') return '🎴 소환권 +' + GM_GRANT.ticket;
+    if (kind === 'charm') return '🧿 축복 부적 +' + GM_GRANT.charm;
+    if (kind === 'rune1') return '🔷 하급 룬석 +30';
+    if (kind === 'rune2') return '🔷 중급 룬석 +30';
+    if (kind === 'rune3') return '🔷 상급 룬석 +30';
+    if (kind === 'essence') return '🔮 축복의 정수 +10';
+    return '';
+  }
+
+  /* 재화 1회 지급(상태만 변경) — 저장·DOM 갱신은 호출한 쪽에서 처리 */
+  function gmGrantAdd(kind) {
+    var label = gmGrantLabel(kind);
+    if (!label) return '';
+    if (kind === 'gem') g.gem += GM_GRANT.gem;
+    else if (kind === 'gold') g.gold += GM_GRANT.gold;
+    else if (kind === 'ticket') g.ticket = (g.ticket || 0) + GM_GRANT.ticket;
+    else if (kind === 'charm') g.charm = (g.charm || 0) + GM_GRANT.charm;
+    else if (kind === 'rune1') addRune(1, 30);
+    else if (kind === 'rune2') addRune(2, 30);
+    else if (kind === 'rune3') addRune(3, 30);
+    else if (kind === 'essence') g.essence = (g.essence || 0) + 10;
+    return label;
+  }
+
   function gmGrant(kind) {
-    var label = '';
-    if (kind === 'gem') { g.gem += GM_GRANT.gem; label = '💎 다이아 +' + fmt(GM_GRANT.gem); }
-    else if (kind === 'gold') { g.gold += GM_GRANT.gold; label = '💰 골드 +' + fmt(GM_GRANT.gold); }
-    else if (kind === 'ticket') { g.ticket = (g.ticket || 0) + GM_GRANT.ticket; label = '🎴 소환권 +' + GM_GRANT.ticket; }
-    else if (kind === 'charm') { g.charm = (g.charm || 0) + GM_GRANT.charm; label = '🧿 축복 부적 +' + GM_GRANT.charm; }
-    else if (kind === 'rune1') { addRune(1, 30); label = '🔷 하급 룬석 +30'; }
-    else if (kind === 'rune2') { addRune(2, 30); label = '🔷 중급 룬석 +30'; }
-    else if (kind === 'rune3') { addRune(3, 30); label = '🔷 상급 룬석 +30'; }
-    else if (kind === 'essence') { g.essence = (g.essence || 0) + 10; label = '🔮 축복의 정수 +10'; }
-    else return;
+    var label = gmGrantAdd(kind);
+    if (!label) return;
     save(); renderHud(); renderPanel(); renderDots();
     banner('👑 GM 지급', label);
     gmSetMsg('지급 완료 · ' + label);
     renderGm();
+  }
+
+  /* 콘솔 상단 통계 숫자만 가볍게 갱신 — innerHTML 재구성 없이 텍스트만 교체 */
+  function gmSyncStatNumbers() {
+    var el = document.getElementById('gmStatGem'); if (el) el.textContent = fmt(g.gem);
+    el = document.getElementById('gmStatGold'); if (el) el.textContent = fmt(g.gold);
+    el = document.getElementById('gmStatTicket'); if (el) el.textContent = fmt(g.ticket || 0);
+    el = document.getElementById('gmStatCharm'); if (el) el.textContent = fmt(g.charm || 0);
+    el = document.getElementById('gmStatRune'); if (el) el.textContent = 'I ' + fmt(runeOf(1)) + ' · II ' + fmt(runeOf(2)) + ' · III ' + fmt(runeOf(3)) + ' · IV ' + fmt(runeOf(4));
+    el = document.getElementById('gmStatEssence'); if (el) el.textContent = fmt(g.essence || 0) + '개';
+  }
+
+  function gmHoldClearSwallowTimer() {
+    if (gmHold.swallowTimer) { try { clearTimeout(gmHold.swallowTimer); } catch (e) {} gmHold.swallowTimer = 0; }
+  }
+
+  function gmHoldSetBtn(btn, on) {
+    if (!btn || !btn.classList) return;
+    try { if (on) btn.classList.add('holding'); else btn.classList.remove('holding'); } catch (e) {}
+  }
+
+  /* 연속 지급 한 틱 — 재화 +1회 · HUD/콘솔 통계 숫자는 실시간 반영 · 안내 문구만 갱신 */
+  function gmHoldStep() {
+    var label = gmGrantAdd(gmHold.kind);
+    if (!label) return false;
+    gmHold.count += 1;
+    renderHud();
+    gmSyncStatNumbers();
+    gmSetMsg('⏳ 연속 지급 중 · ' + label + ' × ' + gmHold.count + '회 (손을 떼면 멈춥니다)');
+    return true;
+  }
+
+  function gmHoldStart(kind, btn) {
+    if (!gmGrantLabel(kind)) return false;
+    if (!gm.authed || !gm.uiOpen) return false;
+    if (gmHold.active) gmHoldStop(false);
+    gmHold.active = true;
+    gmHold.kind = kind;
+    gmHold.count = 0;
+    gmHold.startedAt = Date.now();
+    gmHold.btn = btn || null;
+    gmHold.swallow = true;              // pointerdown 바로 뒤에 오는 click 1회는 중복 지급으로 보고 무시
+    gmHoldClearSwallowTimer();
+    gmHoldSetBtn(gmHold.btn, true);
+    gmHoldStep();                       // 누르는 즉시 1회 지급
+    gmHold.nextAt = Date.now() + GM_HOLD_DELAY_MS;
+    gmHold.timer = setTimeout(gmHoldTick, GM_HOLD_DELAY_MS);
+    return true;
+  }
+
+  function gmHoldTick() {
+    gmHold.timer = 0;
+    if (!gmHold.active) return false;
+    if (!gm.authed || !gm.uiOpen) { gmHoldStop(false); return false; }
+    if (!gmHoldStep()) { gmHoldStop(false); return false; }
+    /* 목표 시각(nextAt) 기준으로 다음 틱을 예약 — 렌더 프레임에 밀려도 평균 70ms 리듬을 유지한다 */
+    var now = Date.now();
+    if (!gmHold.nextAt || gmHold.nextAt < now - 2 * GM_HOLD_REPEAT_MS) gmHold.nextAt = now;
+    gmHold.nextAt += GM_HOLD_REPEAT_MS;
+    gmHold.timer = setTimeout(gmHoldTick, Math.max(0, gmHold.nextAt - now));
+    return true;
+  }
+
+  /* 손을 떼거나 취소 — 타이머 정리 후 save()·상태 안내·콘솔 갱신을 한 번에 마무리 */
+  function gmHoldStop(finalize) {
+    var was = gmHold.active, kind = gmHold.kind, n = gmHold.count, btn = gmHold.btn;
+    if (gmHold.timer) { try { clearTimeout(gmHold.timer); } catch (e) {} gmHold.timer = 0; }
+    gmHoldSetBtn(btn, false);
+    gmHold.active = false;
+    gmHold.kind = '';
+    gmHold.count = 0;
+    gmHold.btn = null;
+    if (was) {
+      gmHold.swallow = true;
+      gmHoldClearSwallowTimer();
+      gmHold.swallowTimer = setTimeout(function () { gmHold.swallow = false; gmHold.swallowTimer = 0; }, GM_HOLD_SWALLOW_MS);
+    }
+    if (!was || finalize === false || n <= 0) return false;
+    save(); renderHud(); renderPanel(); renderDots();
+    var label = gmGrantLabel(kind);
+    var sum = (n > 1) ? (label + ' × ' + n + '회') : label;
+    banner('👑 GM 지급', sum);
+    gmSetMsg('지급 완료 · ' + sum + (n > 1 ? ' (꾹 누르기 연속 지급)' : ''));
+    if (gm.uiOpen) renderGm();
+    return true;
   }
 
   function gmUnlockPass(which) {
@@ -10283,6 +10408,7 @@
       return;
     }
     gm.resetArmed = false;
+    if (gmHold.active) gmHoldStop(false);
     resetGame();
     gmSetMsg('세이브 초기화 완료 · 1층부터 새로 시작합니다.');
     renderGm();
@@ -10297,6 +10423,7 @@
       return;
     }
     gm.passesArmed = false;
+    if (gmHold.active) gmHoldStop(false);
     if (g.purchases) {
       delete g.purchases.ad_free_pass;
       delete g.purchases.hunter_pass;
@@ -10321,14 +10448,8 @@
 
   function gmAction(act) {
     if (!gm.authed) return false;
-    if (act === 'grant-gem') { gmGrant('gem'); return true; }
-    if (act === 'grant-gold') { gmGrant('gold'); return true; }
-    if (act === 'grant-ticket') { gmGrant('ticket'); return true; }
-    if (act === 'grant-charm') { gmGrant('charm'); return true; }
-    if (act === 'rune1') { gmGrant('rune1'); return true; }
-    if (act === 'rune2') { gmGrant('rune2'); return true; }
-    if (act === 'rune3') { gmGrant('rune3'); return true; }
-    if (act === 'essence') { gmGrant('essence'); return true; }
+    var gk = gmGrantKind(act);
+    if (gk) { gmGrant(gk); return true; }
     if (act === 'pass-adfree') { gmUnlockPass('adfree'); return true; }
     if (act === 'pass-hunter') { gmUnlockPass('hunter'); return true; }
     if (act === 'pass-weekly') { gmUnlockPass('weekly'); return true; }
@@ -10363,6 +10484,33 @@
     if (act === 'exit-gm') { gmExitToNormal(); return true; }
     return false;
   }
+
+  /* GM 콘솔 버튼 클릭 — pointerdown 이 이미 지급한 직후의 click 은 삼켜 중복 지급을 막는다.
+     (키보드 Enter 로 만든 click 은 detail === 0 이라 그대로 1회 지급한다) */
+  function gmClickAct(act, detail) {
+    var kind = gmGrantKind(act);
+    if (kind && gmHold.swallow && detail !== 0) {
+      gmHold.swallow = false;
+      gmHoldClearSwallowTimer();
+      return false;
+    }
+    return gmAction(act);
+  }
+
+  /* 꾹 누르기 시작 — data-gm-grant 가 붙은 재화 버튼만 */
+  function gmBodyDown(e) {
+    if (!e) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;    // 마우스 왼쪽 버튼만
+    var b = closestAttr(e.target, 'data-gm-grant');
+    if (!b) return;
+    var kind = b.getAttribute('data-gm-grant') || gmGrantKind(b.getAttribute('data-gm'));
+    if (!kind) return;
+    if (gmHold.active) return;                                   // touchstart·mousedown 중복 방지
+    gmHoldStart(kind, b);
+  }
+
+  /* 손 뗌 · 취소 · 창 포커스 이탈 — 누르고 있던 연속 지급을 정리 */
+  function gmBodyUp() { if (gmHold.active) gmHoldStop(true); }
 
   /* ══════════════════════════════════════════════════════════
      12. 이벤트
@@ -10468,10 +10616,41 @@
     var fab = document.getElementById('gmFab');
     if (fab) fab.addEventListener('click', gmOpenConsole);
     var body = document.getElementById('gmBody');
-    if (body) body.addEventListener('click', function (e) {
-      var b = closestAttr(e.target, 'data-gm');
-      if (b) gmAction(b.getAttribute('data-gm'));
-    });
+    if (body) {
+      body.addEventListener('click', function (e) {
+        var b = closestAttr(e.target, 'data-gm');
+        if (b) gmClickAct(b.getAttribute('data-gm'), e && e.detail !== undefined ? e.detail : 1);
+      });
+      if (typeof window !== 'undefined' && window.PointerEvent) {
+        body.addEventListener('pointerdown', gmBodyDown);
+        /* 버튼 밖으로 끌려 나가면(pointerleave 계열 pointerout) 연속 지급 중단 */
+        body.addEventListener('pointerout', function (e) {
+          if (!gmHold.active) return;
+          var b = closestAttr(e.target, 'data-gm-grant');
+          if (!b) return;
+          if (e.relatedTarget && b.contains && b.contains(e.relatedTarget)) return;
+          gmBodyUp();
+        });
+      } else {
+        /* Pointer Events 미지원 환경(구형 WebView) — 터치·마우스로 대체 */
+        body.addEventListener('touchstart', gmBodyDown);
+        body.addEventListener('mousedown', gmBodyDown);
+      }
+      body.addEventListener('contextmenu', function (e) {
+        if (closestAttr(e.target, 'data-gm-grant')) e.preventDefault();
+      });
+    }
+    if (typeof window !== 'undefined' && window.addEventListener) {
+      window.addEventListener('pointerup', gmBodyUp);
+      window.addEventListener('pointercancel', gmBodyUp);
+      window.addEventListener('mouseup', gmBodyUp);
+      window.addEventListener('touchend', gmBodyUp);
+      window.addEventListener('touchcancel', gmBodyUp);
+      window.addEventListener('blur', gmBodyUp);
+    }
+    if (typeof document !== 'undefined' && document.addEventListener) {
+      document.addEventListener('visibilitychange', function () { if (document.hidden) gmBodyUp(); });
+    }
   })();
 
   document.getElementById('tabs').addEventListener('click', function (e) {
@@ -10996,6 +11175,15 @@
       closeConsole: gmCloseConsole,
       action: gmAction,
       grant: gmGrant,
+      grantKind: gmGrantKind,
+      clickAct: gmClickAct,
+      holdDown: gmBodyDown,
+      holdUp: gmBodyUp,
+      holdStart: gmHoldStart,
+      holdTick: gmHoldTick,
+      holdStop: gmHoldStop,
+      holdState: function () { return gmHold; },
+      holdConfig: function () { return { delay: GM_HOLD_DELAY_MS, repeat: GM_HOLD_REPEAT_MS, swallow: GM_HOLD_SWALLOW_MS }; },
       unlockPass: gmUnlockPass,
       gotoStage: gmGotoStage,
       nameSet: gmNameSet,
