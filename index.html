@@ -1231,7 +1231,11 @@
   .set-bar .sb-pips{display:flex;gap:2px;margin-left:auto}
   .set-bar .sb-pips i{width:9px;height:4px;border-radius:2px;background:rgba(255,255,255,.14)}
   .set-bar .sb-pips i.on{background:var(--gold);box-shadow:0 0 6px rgba(255,201,77,.7)}
+  /* v2.11.2 — 요약 바에도 활성 세트 효과 수치를 그대로 표시 */
+  .set-bar .sb-fx{flex-basis:100%;font-size:7.5px;color:#FFD79A;letter-spacing:-.01em;line-height:1.45}
+  .set-bar .sb-fx b{font-family:'JetBrains Mono',monospace;color:var(--gold);font-weight:900;margin-right:2px}
   .eq-slot.setp{border-color:rgba(242,178,74,.62);box-shadow:inset 0 0 14px rgba(242,178,74,.16)}
+  .eq-slot .eq-ico{transition:none}
   .eq-slot .eq-set{font-size:6.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap;
     max-width:100%;overflow:hidden;text-overflow:ellipsis}
   .bag-cell.b-set{box-shadow:inset 0 0 12px rgba(255,201,77,.28),0 0 9px rgba(255,201,77,.2)}
@@ -1334,6 +1338,51 @@
   @media (prefers-reduced-motion: reduce){
     .eq-slot.maxed,.bag-cell.b-max,.gear.maxed,.gem-cell.gear-cell.maxed,.eq-max,.bc-max{animation:none}
     .eq-slot.maxed::before,.bag-cell.b-max::before,.gear.maxed::before,.eq-slot.maxed::after,.bag-cell.b-max::after,.gear.maxed::after{animation:none}
+  }
+
+  /* ══ v2.11.2 장비 자체 발광 — 등급(희귀·영웅·전설) · 강화(+1~+15) · 세트 색 · 풀강화 ══ */
+  @keyframes glBreathe{0%,100%{transform:scale(.9);opacity:.55}50%{transform:scale(1.12);opacity:1}}
+  @keyframes glTwinkle{0%,100%{opacity:.18;transform:scale(.86)}50%{opacity:1;transform:scale(1.08)}}
+  @keyframes glSweep{0%{background-position:220% 0}55%,100%{background-position:-120% 0}}
+  @keyframes glBurst{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+  .glowable{position:relative}
+  .glowable .ico{position:relative;z-index:1;
+    filter:drop-shadow(0 0 2px var(--gc)) drop-shadow(0 0 calc(3px + var(--gi) * 7px) var(--gc)) drop-shadow(0 1px 3px rgba(0,0,0,.85))}
+  .glowable .ico::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:2;
+    background:linear-gradient(112deg,rgba(255,255,255,0) 36%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 64%);
+    background-size:260% 100%;background-repeat:no-repeat;
+    -webkit-mask:var(--art) center/contain no-repeat;mask:var(--art) center/contain no-repeat;
+    mix-blend-mode:screen;opacity:calc(.22 + var(--gi) * .48);animation:glSweep 2.8s ease-in-out infinite}
+  .glowable .gl-aura{position:absolute;left:8%;top:8%;right:8%;bottom:8%;border-radius:50%;pointer-events:none;z-index:0;
+    background:radial-gradient(circle,var(--gc) 0%,rgba(0,0,0,0) 70%);
+    opacity:calc(.16 + var(--gi) * .34);filter:blur(3px);animation:glBreathe 2.4s ease-in-out infinite}
+  .glowable.gl-set .gl-aura{background:radial-gradient(circle,var(--gc) 0%,var(--sc) 48%,rgba(0,0,0,0) 74%)}
+  .glowable.gl-set .ico{filter:drop-shadow(0 0 3px var(--gc)) drop-shadow(0 0 calc(4px + var(--gi) * 7px) var(--sc)) drop-shadow(0 0 calc(7px + var(--gi) * 12px) var(--sc))}
+  .glowable .gl-spark{position:absolute;inset:0;pointer-events:none;z-index:3;
+    background:radial-gradient(circle at 20% 24%,#fff 0 1.1px,rgba(255,255,255,0) 2px),
+      radial-gradient(circle at 78% 20%,var(--gc) 0 1.3px,rgba(0,0,0,0) 2.2px),
+      radial-gradient(circle at 72% 76%,#fff 0 1px,rgba(255,255,255,0) 1.8px),
+      radial-gradient(circle at 24% 72%,var(--gc) 0 1.2px,rgba(0,0,0,0) 2px);
+    mix-blend-mode:screen;opacity:calc(var(--gi) * .9);animation:glTwinkle 1.7s ease-in-out infinite}
+  .glowable.gl-low .gl-spark{animation-duration:2.2s}
+  .glowable.gl-mid .gl-spark{animation-duration:1.9s}
+  .glowable.gl-high .gl-spark{animation-duration:1.5s}
+  .glowable.gl-legend .ico,.glowable.gl-epic .ico{filter:drop-shadow(0 0 3px var(--gc)) drop-shadow(0 0 calc(4px + var(--gi) * 8px) var(--gc)) drop-shadow(0 0 calc(8px + var(--gi) * 12px) var(--gc))}
+  .glowable.gl-legend{border-color:rgba(255,201,77,.9)!important}
+  .glowable.gl-max{--gc:#FFE08A}
+  .glowable.gl-max .gl-aura{background:radial-gradient(circle,#FFF1B8 0%,#FFC94D 42%,#FF7A3C 68%,rgba(0,0,0,0) 78%);
+    opacity:.92;filter:blur(4px);animation:glBurst 1.5s ease-in-out infinite}
+  .glowable.gl-max .ico{filter:drop-shadow(0 0 4px #FFF1B8) drop-shadow(0 0 10px #FFD76A) drop-shadow(0 0 18px #FF8A3C)}
+  .glowable.gl-max .gl-spark{opacity:1;animation:glTwinkle 1.15s ease-in-out infinite}
+  .glowable.gl-max::after{opacity:1}
+  .gl-result.glowable{overflow:hidden}
+  .gl-result.glowable .gl-aura{left:14%;top:14%;right:14%;bottom:14%}
+  .gl-result.glowable .gl-aura::after{content:'';position:absolute;inset:-30%;border-radius:50%;
+    background:radial-gradient(circle,var(--gc) 0%,rgba(0,0,0,0) 62%);opacity:.55;animation:glBreathe 1.8s ease-in-out infinite}
+  .g-ic.glowable{overflow:visible}
+  .gd-ico.glowable,.gd-cmp-ico.glowable,.gem-cell.gear-cell.glowable,.lg-out-ico.glowable{overflow:visible}
+  @media (prefers-reduced-motion: reduce){
+    .glowable .gl-aura,.glowable .gl-spark,.glowable .ico::after,.gl-result.glowable .gl-aura::after{animation:none}
   }
 
   /* 장비 상세 모달 */
@@ -1978,7 +2027,7 @@
      1. 기본 상수
      ══════════════════════════════════════════════════════════ */
   var SAVE_KEY = 'rpg_save_v1';          // 기존 저장 데이터와 호환 유지 (키 변경 금지)
-  var VERSION = '2.11.1';
+  var VERSION = '2.11.2';
 
   /* ── 진동(haptic) — 사용자가 화면을 한 번 만진 뒤에만 울린다.
      만지기 전에 호출하면 브라우저가 콘솔 에러를 남기므로 막아 둔다. */
@@ -2340,9 +2389,9 @@
         artifact: { name: '화염 군주의 인장' }
       },
       tier: {
-        2: { atkPct: 0.12, hpPct: 0.12, text: '공격력 +12% · 생명력 +12%' },
-        4: { splashAdd: 1, dmgCut: 0.12, text: '기본 공격 스플래시 대상 +1 · 받는 피해 -12%' },
-        6: { wave: 0.60, ultPct: 0.30, text: '기본 공격마다 화염 파동(공격력 60% 광역) · 궁극기 피해 +30%' }
+        2: { atkPct: 0.20, hpPct: 0.20, text: '공격력 +20% · 생명력 +20%' },
+        4: { splashAdd: 2, dmgCut: 0.18, text: '기본 공격 스플래시 대상 +2 · 받는 피해 -18%' },
+        6: { wave: 1.00, ultPct: 0.50, text: '기본 공격마다 화염 파동(공격력 100% 광역) · 궁극기 피해 +50%' }
       }
     },
     arcana: {
@@ -2358,9 +2407,9 @@
         artifact: { name: '심연 성좌의 성배' }
       },
       tier: {
-        2: { skillPct: 0.25, critPct: 8, text: '스킬 피해 +25% · 치명타 +8%p' },
-        4: { cdCut: 0.20, text: '스킬 쿨타임 -20%' },
-        6: { star: 0.45, ultPct: 0.30, text: '스킬 시전 시 추가 유성(스킬 피해 45%) · 궁극기 피해 +30%' }
+        2: { skillPct: 0.40, critPct: 12, text: '스킬 피해 +40% · 치명타 +12%p' },
+        4: { cdCut: 0.30, text: '스킬 쿨타임 -30%' },
+        6: { star: 0.75, ultPct: 0.50, text: '스킬 시전 시 추가 유성(스킬 피해 75%) · 궁극기 피해 +50%' }
       }
     },
     falcon: {
@@ -2376,9 +2425,9 @@
         artifact: { name: '폭풍 매의 깃털' }
       },
       tier: {
-        2: { critPct: 10, aspd: 0.12, text: '치명타 +10%p · 공격 속도 +12%' },
-        4: { splashAdd: 1, critDmg: 0.35, text: '관통 대상 +1 · 치명타 피해 +35%p' },
-        6: { pierce: 2.50, pierceEvery: 3, text: '3타마다 폭풍 관통 화살(공격력 250%) 발동' }
+        2: { critPct: 15, aspd: 0.20, text: '치명타 +15%p · 공격 속도 +20%' },
+        4: { splashAdd: 2, critDmg: 0.60, text: '관통 대상 +2 · 치명타 피해 +60%p' },
+        6: { pierce: 3.80, pierceEvery: 2, text: '2타마다 폭풍 관통 화살(공격력 380%) 발동' }
       }
     },
     shadow: {
@@ -2394,9 +2443,9 @@
         artifact: { name: '그림자 암살자의 인장' }
       },
       tier: {
-        2: { aspd: 0.15, critDmg: 0.30, text: '공격 속도 +15% · 치명타 피해 +30%p' },
-        4: { dmgCut: 0.10, dash: 0.80, dashCd: 4000, text: '그림자 돌진(4초마다 첫 공격 +180%) · 받는 피해 -10%' },
-        6: { shadowCut: 0.70, ultGain: 6, text: '치명타 시 그림자 추가 베기(피해 70%) · 치명타마다 궁극기 게이지 +6' }
+        2: { aspd: 0.22, critDmg: 0.55, text: '공격 속도 +22% · 치명타 피해 +55%p' },
+        4: { dmgCut: 0.16, dash: 1.40, dashCd: 3000, text: '그림자 돌진(3초마다 첫 공격 +140%) · 받는 피해 -16%' },
+        6: { shadowCut: 1.10, ultGain: 10, text: '치명타 시 그림자 추가 베기(피해 110%) · 치명타마다 궁극기 게이지 +10' }
       }
     }
   };
@@ -2405,12 +2454,12 @@
   var SET_PIECE_COUNT = SET_IDS.length * SET_SLOT_IDS.length;      // 24종 (세트는 기존 6피스 유지)
   /* 세트 피스 기본 능력치 — 같은 부위 전설 장비보다 한 단계 강한 고정값 */
   var SET_PIECE_STATS = {
-    weapon:   { atk: 63 },
-    helmet:   { def: 24, hp: 56 },
-    armor:    { def: 34, hp: 94 },
-    gloves:   { atk: 26, crit: 8 },
-    boots:    { hp: 80, def: 19 },
-    artifact: { crit: 8, gold: 12 }
+    weapon:   { atk: 96 },
+    helmet:   { def: 36, hp: 86 },
+    armor:    { def: 50, hp: 144 },
+    gloves:   { atk: 40, crit: 12 },
+    boots:    { hp: 122, def: 29 },
+    artifact: { crit: 12, gold: 18 }
   };
 
   /* v2.11 — 직업별 특화 악세사리 목록 (직업 4 × 부위 3 × 등급 5 = 60종) */
@@ -4245,11 +4294,15 @@
         if (after >= SET_TIERS[i] && before < SET_TIERS[i]) gained.push(SET_TIERS[i]);
         if (before >= SET_TIERS[i] && after < SET_TIERS[i]) lost.push(SET_TIERS[i]);
       }
+      /* v2.11.2 — 상향된 세트 효과 수치를 비교 문구에도 그대로 표시 */
+      var gainTxt = [];
+      for (i = 0; i < gained.length; i++) gainTxt.push(gained[i] + '세트 ' + setTierText(def.id, gained[i]));
       return '<div class="gd-drow set"><span class="dl">' + def.icon + ' 세트 피스</span>' +
         '<em>' + def.short + ' ' + before + '/6</em><i>→</i><em>' + def.short + ' ' + after + '/6</em>' +
         (gained.length ? '<b class="up">▲ +' + gained.join('·') + '세트 활성</b>'
           : (lost.length ? '<b class="down">▼ -' + lost.join('·') + '세트 해제</b>'
-            : '<b class="same">– 단계 변동 없음</b>')) + '</div>';
+            : '<b class="same">– 단계 변동 없음</b>')) + '</div>' +
+        (gainTxt.length ? '<div class="gd-drow set-fx"><span class="dl">↳ 활성 효과</span><em>' + escapeHtml(gainTxt.join(' · ')) + '</em></div>' : '');
     }
     before = setPieceCounts()[curDef.id] || 0;
     return '<div class="gd-drow set"><span class="dl">' + curDef.icon + ' 세트 피스</span>' +
@@ -4280,8 +4333,9 @@
     var h = '';
 
     /* ── 헤더: 아이콘 + 이름 + 등급 배지 + 부위/무기 계열 + 강화 단계 ── */
+    var glD = glowInfoFor(it);   // v2.11.2 상세 모달 장비 자체 발광
     h += '<div class="gd-head">' +
-      '<div class="gd-ico b-' + it.grade + '"><i class="ico art-' + gearIcon(slot, it) + '"></i></div>' +
+      '<div class="gd-ico b-' + it.grade + glowClsOf(glD) + '"' + glowStyleOf(glD) + '>' + glowOrbsHtml() + '<i class="ico art-' + gearIcon(slot, it) + '"></i></div>' +
       '<div class="gd-id">' +
         '<div class="gd-name">' + escapeHtml(it.name) + '</div>' +
         '<div class="gd-tags">' +
@@ -4360,7 +4414,8 @@
       /* 왼쪽: 현재 장착 중인 같은 부위 장비 */
       h += '<div class="gd-cmp-col cur"><div class="gd-cmp-tag">현재 장착</div>';
       if (hasCur) {
-        h += '<div class="gd-cmp-ico"><i class="ico art-' + gearIcon(slot, cur) + '"></i></div>' +
+        var glCur = glowInfoFor(cur);
+        h += '<div class="gd-cmp-ico' + glowClsOf(glCur) + '"' + glowStyleOf(glCur) + '>' + glowOrbsHtml() + '<i class="ico art-' + gearIcon(slot, cur) + '"></i></div>' +
           '<div class="gd-cmp-nm">' + escapeHtml(cur.name) + '</div>' +
           '<div class="gd-cmp-sub"><span class="g-' + cur.grade + '">' + cur.grade + '</span> · +' + curP + '</div>' +
           '<div class="gd-cmp-stats">';
@@ -4375,7 +4430,7 @@
       h += '<div class="gd-cmp-vs">VS</div>';
       /* 오른쪽: 선택한 장비 */
       h += '<div class="gd-cmp-col sel"><div class="gd-cmp-tag">선택 장비</div>' +
-        '<div class="gd-cmp-ico"><i class="ico art-' + gearIcon(slot, it) + '"></i></div>' +
+        '<div class="gd-cmp-ico' + glowClsOf(glD) + '"' + glowStyleOf(glD) + '>' + glowOrbsHtml() + '<i class="ico art-' + gearIcon(slot, it) + '"></i></div>' +
         '<div class="gd-cmp-nm">' + escapeHtml(it.name) + '</div>' +
         '<div class="gd-cmp-sub"><span class="g-' + it.grade + '">' + it.grade + '</span> · +' + p + '</div>' +
         '<div class="gd-cmp-stats">';
@@ -5476,6 +5531,44 @@
         if (clampPlus(it0.plus) >= ENH_MAX) { cnt++; if (sl0 === 'weapon') weaponMax = true; }
       }
       return { count: cnt, weaponMax: weaponMax, any: cnt > 0 };
+    }
+
+    /* v2.11.2 — 장비 자체 발광 (아레나 무기·방어구)
+       · 무기: 장착 무기의 계열 아이콘(대검·지팡이·장궁·쌍단검)을 무기 위치에 발광 오버레이 + 잔상 트레일
+       · 방어구: 몸통을 감싸는 등급/세트 색 광원 + 어깨·몸통 림라이트
+       · 세트 2세트 이상 발동: 세트 고유 색 오라 링 (6세트는 빛기둥) · 풀강화: 황금 광선 버스트 */
+    var gearGlowStats = { frames: 0, weaponDraws: 0, weaponTrails: 0, armorGlows: 0, sparks: 0, setRings: 0, bursts: 0 };
+    function gearGlowInfo() {
+      var w = (g && g.weapon && g.weapon.name) ? g.weapon : null;
+      var wRank = w ? Math.max(0, gradeRank(w.grade)) : -1;
+      var wPlus = w ? clampPlus(w.plus) : 0;
+      var wSet = w ? gearSetDef(w) : null;
+      var wCol = w ? (wSet ? wSet.color : (GRADE_GLOW_COL[w.grade] || GRADE_GLOW_COL['일반'])) : '';
+      var wt = w && w.type && WEAPON_TYPES[w.type];
+      if (!wt) wt = WEAPON_TYPES[heroClass().weapon] || WEAPON_TYPES.sword;
+      var wIcon = w ? gearIcon('weapon', w) : wt.icon;
+      /* 방어구 7부위 중 가장 높은 등급/강화 → 몸통 발광 색 */
+      var aRank = -1, aCol = '', aPlus = 0, i, sl, it, r;
+      for (i = 0; i < SLOT_IDS.length; i++) {
+        sl = SLOT_IDS[i]; if (sl === 'weapon') continue;
+        it = g ? g[sl] : null; if (!it || !it.name) continue;
+        r = Math.max(0, gradeRank(it.grade));
+        if (r > aRank) { aRank = r; aCol = GRADE_GLOW_COL[it.grade] || GRADE_GLOW_COL['일반']; aPlus = clampPlus(it.plus); }
+        else if (r === aRank && clampPlus(it.plus) > aPlus) aPlus = clampPlus(it.plus);
+      }
+      var sb = null;
+      try { sb = activeSetInfo(); } catch (e) { sb = null; }
+      var setMatch = !!(sb && sb.def && sb.match && sb.pieces >= 2);
+      var setCol = setMatch ? sb.def.color : '';
+      var setPieces = (sb && sb.def) ? sb.pieces : 0;
+      var mi = maxEquipInfo();
+      var col = wCol || aCol || (heroClass().color || '#FFB347');
+      var any = !!(w || aRank >= 0);
+      return { any: any, weapon: !!w, weaponIcon: wIcon, weaponCol: wCol || col, weaponRank: wRank, weaponPlus: wPlus,
+               weaponSet: !!wSet, weaponMax: !!(w && wPlus >= ENH_MAX),
+               armorCol: aCol || col, armorRank: aRank, armorPlus: aPlus,
+               setCol: setCol, setPieces: setPieces, setMatch: setMatch,
+               maxCount: mi.count, col: col, cls: heroCls };
     }
 
     var fx = [], parts = [], texts = [], coins = [];
@@ -7285,6 +7378,172 @@
       ctx.restore();
     }
 
+    /* ══ v2.11.2 — 아레나 무기·방어구 자체 발광 드로잉 ══════════════════
+       히어로 원점(x, 발밑 gy, 키 h) 기준 무기 앵커 — 직업별 원화에서 무기를 쥔 위치 */
+    var WEAPON_GLOW_ANCHOR = {
+      warrior: { dx: -0.33, dy: -0.55, rot: 1.00, sc: 0.72, tx: 0.10, ty: 0.34 },
+      mage:    { dx: -0.03, dy: -0.30, rot: -0.14, sc: 0.60, tx: 0.04, ty: 0.28 },
+      archer:  { dx:  0.30, dy: -0.32, rot: -0.06, sc: 0.58, tx: -0.06, ty: 0.26 },
+      dagger:  { dx: -0.34, dy: -0.52, rot: -0.56, sc: 0.34, tx: 0.05, ty: 0.17 },
+      dagger2: { dx:  0.22, dy: -0.36, rot: 1.28, sc: 0.32, tx: -0.04, ty: 0.15 }
+    };
+    function drawWeaponGlowShape(rec, gi, size, col, trail) {
+      /* 빛줄기 — 무기 뒤에서 뻗는 광채 (아이콘 원화가 없어도 빛이 보인다) */
+      var lg = ctx.createLinearGradient(0, 0, 0, -size);
+      lg.addColorStop(0, A(col, 0.0));
+      lg.addColorStop(0.5, A(col, gi.weaponMax ? 0.14 : 0.10));
+      lg.addColorStop(1, A('#FFFFFF', gi.weaponMax ? 0.20 : 0.14));
+      ctx.fillStyle = lg;
+      ctx.beginPath(); ctx.ellipse(0, -size * 0.5, size * 0.05, size * 0.52, 0, 0, D2R); ctx.fill();
+      ctx.shadowColor = gi.weaponMax ? '#FFE9A8' : col;
+      ctx.shadowBlur = trail ? 8 : (gi.weaponMax ? 14 : (7 + Math.max(0, gi.weaponRank) * 2 + gi.weaponPlus * 0.3));
+      if (rec) {
+        var ih = size, iw = size * (rec.w / rec.h);
+        ctx.globalAlpha *= trail ? 0.5 : (gi.weaponMax ? 0.82 : 0.70);
+        ctx.drawImage(rec.im, -iw / 2, -ih, iw, ih);
+      } else {
+        /* 원화 준비 전(검증 하니스) — 절차적 발광 검신 */
+        ctx.globalAlpha *= 0.45;
+        ctx.fillStyle = gi.weaponMax ? '#FFE9A8' : '#FFFFFF';
+        ctx.beginPath();
+        ctx.moveTo(-size * 0.05, 0); ctx.lineTo(0, -size); ctx.lineTo(size * 0.05, 0); ctx.lineTo(0, size * 0.13);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+    }
+    function drawHeroWeaponGlow(x, gy, h, st) {
+      var gi = gearGlowInfo();
+      if (!gi.any) return;
+      var anchors = [WEAPON_GLOW_ANCHOR[heroCls] || WEAPON_GLOW_ANCHOR.warrior];
+      if (heroCls === 'dagger') anchors.push(WEAPON_GLOW_ANCHOR.dagger2);
+      var rec = artOf(gi.weaponIcon);
+      var col = gi.weaponMax ? '#FFE08A' : gi.weaponCol;
+      var pulse = 0.72 + 0.28 * Math.sin(time * 3.6);
+      var swing = st && st.swing ? st.swing : 0;
+      var e = (time - hero.atkAt) / 0.5;
+      var atk = (e >= 0 && e <= 1) ? Math.sin(Math.PI * Math.min(1, e)) : 0;
+      var rankBoost = Math.min(1, 0.34 + Math.max(0, gi.weaponRank) * 0.15 + gi.weaponPlus * 0.035 + (gi.weaponSet ? 0.12 : 0));
+      ctx.save();
+      for (var ai = 0; ai < anchors.length; ai++) {
+        var an = anchors[ai];
+        var wx = x + an.dx * h, wy = gy + an.dy * h;
+        /* 잔상 트레일 — 등급·강화·풀강화가 높을수록 길고 진하게 (가법 저알파) */
+        var trailN = gi.weaponMax ? 4 : (gi.weaponRank >= 4 ? 3 : (gi.weaponRank >= 3 ? 3 : (gi.weaponRank >= 2 ? 2 : (gi.weaponPlus > 0 ? 2 : 1))));
+        ctx.globalCompositeOperation = 'lighter';
+        for (var ti = trailN; ti >= 1; ti--) {
+          var f = ti / (trailN + 1);
+          ctx.save();
+          ctx.globalAlpha = (0.08 + 0.12 * atk) * (1 - f * 0.78) * pulse * rankBoost;
+          ctx.translate(wx - an.tx * h * f * (1 + atk * 2.6), wy + an.ty * h * f * (1 + atk * 2.2));
+          ctx.rotate(an.rot + swing * 0.55 + f * 0.10);
+          drawWeaponGlowShape(rec, gi, h * an.sc * (1 + f * 0.08), col, true);
+          ctx.restore();
+          gearGlowStats.weaponTrails++;
+        }
+        /* 본체 무기 발광 — 원화 아이콘을 source-over 로 덮고 그림자 발광 */
+        ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = Math.min(0.85, 0.46 + 0.18 * pulse + 0.16 * atk) * (gi.weaponMax ? 1 : 0.80);
+        ctx.translate(wx, wy);
+        ctx.rotate(an.rot + swing * 0.55);
+        drawWeaponGlowShape(rec, gi, h * an.sc, col, false);
+        ctx.restore();
+        gearGlowStats.weaponDraws++;
+      }
+      ctx.restore();
+    }
+    function drawHeroArmorGlow(x, gy, h) {
+      var gi = gearGlowInfo();
+      if (!gi.any || gi.armorRank < 0) return;
+      var col = (gi.setMatch && gi.setCol) ? gi.setCol : gi.armorCol;
+      var pulse = 0.72 + 0.28 * Math.sin(time * 2.9);
+      var cy = gy - h * 0.46;
+      var strength = Math.min(1, 0.35 + gi.armorRank * 0.16 + gi.armorPlus * 0.03 + (gi.setMatch ? 0.15 : 0) + (gi.maxCount > 0 ? 0.2 : 0));
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      var rg = ctx.createRadialGradient(x, cy, h * 0.04, x, cy, h * 0.46);
+      rg.addColorStop(0, A(col, 0.08 * strength * pulse));
+      rg.addColorStop(0.55, A(col, 0.04 * strength * pulse));
+      rg.addColorStop(1, A(col, 0));
+      ctx.fillStyle = rg;
+      ctx.beginPath(); ctx.ellipse(x, cy, h * 0.30, h * 0.48, 0, 0, D2R); ctx.fill();
+      /* 어깨 아치 림라이트 */
+      ctx.lineWidth = Math.max(1.1, h * 0.011);
+      ctx.strokeStyle = A(gi.maxCount > 0 ? '#FFE9A8' : col, 0.26 + 0.30 * pulse * strength);
+      ctx.shadowColor = col; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.ellipse(x, cy, h * 0.225, h * 0.335, 0, -Math.PI * 0.88, -Math.PI * 0.12); ctx.stroke();
+      /* 몸통 옆면 라인 */
+      ctx.lineWidth = Math.max(0.8, h * 0.007);
+      ctx.strokeStyle = A(col, 0.20 + 0.24 * pulse * strength);
+      ctx.beginPath(); ctx.moveTo(x - h * 0.16, gy - h * 0.34); ctx.lineTo(x - h * 0.20, gy - h * 0.10); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + h * 0.16, gy - h * 0.34); ctx.lineTo(x + h * 0.20, gy - h * 0.10); ctx.stroke();
+      ctx.restore();
+      gearGlowStats.armorGlows++;
+    }
+    function drawHeroSetAura(x, gy, h) {
+      var gi = gearGlowInfo();
+      if (!gi.any || !gi.setMatch) return;
+      var col = gi.setCol || '#FFB347';
+      var pulse = 0.75 + 0.25 * Math.sin(time * 3.1);
+      var rot = time * 0.8;
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      var g1 = ctx.createRadialGradient(x, gy - h * 0.4, h * 0.04, x, gy - h * 0.4, h * 0.52);
+      g1.addColorStop(0, A(col, 0.08 * pulse));
+      g1.addColorStop(0.5, A(col, 0.04 * pulse));
+      g1.addColorStop(1, A(col, 0));
+      ctx.fillStyle = g1;
+      ctx.beginPath(); ctx.ellipse(x, gy - h * 0.4, h * 0.34, h * 0.54, 0, 0, D2R); ctx.fill();
+      /* 세트 색 회전 오라 링 — 피스 수만큼 강해진다 */
+      var ringA = Math.min(0.8, 0.42 + 0.07 * Math.min(6, gi.setPieces));
+      ctx.lineWidth = Math.max(1.2, h * (0.010 + gi.setPieces * 0.0018));
+      ctx.strokeStyle = A(col, ringA * pulse);
+      ctx.shadowColor = col; ctx.shadowBlur = 12;
+      ctx.beginPath(); ctx.ellipse(x, gy - h * 0.02, h * 0.30, h * 0.09, 0, rot, rot + Math.PI * 1.3); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(x, gy - h * 0.02, h * 0.34, h * 0.105, 0, rot + Math.PI, rot + Math.PI * 1.7); ctx.stroke();
+      if (gi.setPieces >= 6) {
+        /* 6세트 완성 — 위로 솟는 세트 색 빛기둥 */
+        var pg = ctx.createLinearGradient(0, gy, 0, gy - h * 1.2);
+        pg.addColorStop(0, A(col, 0.11 * pulse)); pg.addColorStop(1, A(col, 0));
+        ctx.fillStyle = pg;
+        ctx.beginPath(); ctx.moveTo(x - h * 0.15, gy); ctx.lineTo(x - h * 0.07, gy - h * 1.2); ctx.lineTo(x + h * 0.07, gy - h * 1.2); ctx.lineTo(x + h * 0.15, gy); ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+      gearGlowStats.setRings++;
+    }
+    /* 풀강화 — 장비에서 황금 빛줄기가 뻗어 나오는 버스트 */
+    function drawHeroMaxBurst(x, gy, h) {
+      var gi = gearGlowInfo();
+      if (!gi.any || gi.maxCount <= 0) return;
+      var n = reduced ? 4 : 7, i;
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (i = 0; i < n; i++) {
+        var a = time * 1.1 + i * (D2R / n);
+        var len = h * (0.42 + 0.14 * Math.sin(time * 4.2 + i * 1.7));
+        var x0 = x + Math.cos(a) * h * 0.16, y0 = gy - h * 0.46 + Math.sin(a) * h * 0.24;
+        var x1 = x + Math.cos(a) * len, y1 = gy - h * 0.46 + Math.sin(a) * len * 1.15;
+        var lg = ctx.createLinearGradient(x0, y0, x1, y1);
+        lg.addColorStop(0, A('#FFF4C2', 0.42)); lg.addColorStop(0.6, A('#FFD76A', 0.22)); lg.addColorStop(1, A('#FF8A3C', 0));
+        ctx.strokeStyle = lg;
+        ctx.lineWidth = Math.max(1.2, h * 0.014);
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+        gearGlowStats.sparks++;
+      }
+      ctx.restore();
+      gearGlowStats.bursts++;
+    }
+    function drawHeroGearGlow(x, gy, h, st) {
+      var gi = gearGlowInfo();
+      if (!gi.any) return;
+      gearGlowStats.frames++;
+      drawHeroSetAura(x, gy, h);
+      drawHeroArmorGlow(x, gy, h);
+      drawHeroWeaponGlow(x, gy, h, st || {});
+      drawHeroMaxBurst(x, gy, h);
+    }
+
     function drawHeroEntity() {
       var h = heroH(), gy = heroY();
       var d = heroDash();
@@ -7324,6 +7583,7 @@
       } else {
         drawHero(x, gy, h, hero.flash, { swing: swing, run: (time - hero.atkAt) < 0.35, lift: leap });
       }
+      drawHeroGearGlow(x, gy, h, { swing: swing });   // v2.11.2 장비 자체 발광 (무기·방어구·세트·풀강화)
       drawMaxSparks(x, gy, h);   // v2.11.1 풀강화 반짝임 스파크 (히어로 앞)
     }
 
@@ -10875,6 +11135,18 @@
                    var mi = maxEquipInfo();
                    return { count: mi.count, weaponMax: mi.weaponMax, any: mi.any, cls: heroCls, color: clsSpec().color,
                             auraFrames: maxAuraStats.frames, rings: maxAuraStats.rings, sparks: maxAuraStats.sparks };
+                 })(),
+                 /* v2.11.2 장비 자체 발광 검증용 */
+                 gearGlow: (function () {
+                   var gg = gearGlowInfo();
+                   return { any: gg.any, weapon: gg.weapon, weaponIcon: gg.weaponIcon, weaponCol: gg.weaponCol,
+                            weaponRank: gg.weaponRank, weaponPlus: gg.weaponPlus, weaponSet: gg.weaponSet, weaponMax: gg.weaponMax,
+                            armorCol: gg.armorCol, armorRank: gg.armorRank, setCol: gg.setCol,
+                            setPieces: gg.setPieces, setMatch: gg.setMatch, maxCount: gg.maxCount,
+                            col: gg.col, cls: heroCls,
+                            frames: gearGlowStats.frames, weaponDraws: gearGlowStats.weaponDraws,
+                            weaponTrails: gearGlowStats.weaponTrails, armorGlows: gearGlowStats.armorGlows,
+                            setRings: gearGlowStats.setRings, bursts: gearGlowStats.bursts, sparks: gearGlowStats.sparks };
                  })()
         };
       },
@@ -11469,7 +11741,7 @@
       var css = '.ico{display:inline-block;background-size:contain;background-repeat:no-repeat;' +
         'background-position:center;font-size:0;line-height:0;vertical-align:middle}';
       for (var i = 0; i < keys.length; i++) {
-        if (A[keys[i]]) css += '.art-' + keys[i] + '{background-image:url(' + A[keys[i]] + ')}';
+        if (A[keys[i]]) css += '.art-' + keys[i] + '{background-image:url(' + A[keys[i]] + ');--art:url(' + A[keys[i]] + ')}';   // v2.11.2 발광 아이콘 마스크용 --art
       }
       css += '.art-hero_portrait,.portrait .art-hero_portrait{background-size:cover;background-position:50% 16%}';
       css += '.portrait .art-portrait_mage,.portrait .art-portrait_archer,.portrait .art-portrait_dagger{background-size:cover;background-position:50% 16%}';
@@ -11808,6 +12080,47 @@
     return SLOT_ART[slot] || 'ico_gem';
   }
 
+  /* ══════════════════════════════════════════════════════════
+     v2.11.2 — 장비 자체 발광 (인벤토리·장착 슬롯·상세/비교 모달·합성 결과·강화 목록)
+       · 등급별 발광 색: 일반 #9AA7C2 · 고급 #35E3A5 · 희귀 #3BE1FF · 영웅 #A78BFA · 전설 #FFC94D
+       · 강화(+1~+15)로 강도 상승 · 세트 장비는 세트 고유 색이 장비를 감싼다
+       · 풀강화(+15)는 황금 광원·스파크·MAX 연출
+     ══════════════════════════════════════════════════════════ */
+  var GRADE_GLOW_COL = { '일반': '#9AA7C2', '고급': '#35E3A5', '희귀': '#3BE1FF', '영웅': '#A78BFA', '전설': '#FFC94D' };
+  function glowInfoFor(it) {
+    if (!it || !it.name) return null;
+    var rank = Math.max(0, gradeRank(it.grade));
+    var p = clampPlus(it.plus);
+    var setDef = gearSetDef(it);
+    var col = GRADE_GLOW_COL[it.grade] || GRADE_GLOW_COL['일반'];
+    var maxed = p >= ENH_MAX;
+    /* 등급 기본 강도 + 강화 단계(0~+15)에 따라 계속 강해진다 */
+    var gi = [0.18, 0.32, 0.50, 0.68, 0.90][rank];
+    if (gi === undefined) gi = 0.18;
+    if (p > 0) gi += Math.min(0.36, 0.024 * p + (p >= 10 ? 0.06 : 0));
+    if (setDef) gi += 0.14;
+    gi = maxed ? 1.5 : Math.round(Math.min(1.45, gi) * 100) / 100;
+    var lvl = maxed ? 'max'
+      : (p >= 10 ? 'high'
+        : (p >= 5 ? 'mid'
+          : (p > 0 ? 'low'
+            : (rank >= 4 ? 'legend' : (rank >= 3 ? 'epic' : (rank >= 2 ? 'rare' : 'base'))))));
+    return { col: col, setCol: setDef ? setDef.color : '', gi: gi, maxed: maxed, set: !!setDef, rank: rank, plus: p, lvl: lvl };
+  }
+  function glowClsOf(gl) {
+    if (!gl) return '';
+    return ' glowable gl-' + gl.lvl + (gl.set ? ' gl-set' : '') + (gl.maxed ? ' gl-max' : '');
+  }
+  function glowStyleOf(gl) {
+    if (!gl) return '';
+    return ' style="--gc:' + gl.col + ';--gi:' + gl.gi + (gl.set ? ';--sc:' + gl.setCol : '') + '"';
+  }
+  function glowOrbsHtml() {
+    return '<i class="gl-aura" aria-hidden="true"></i><i class="gl-spark" aria-hidden="true"></i>';
+  }
+  function itemGlowCls(it) { return glowClsOf(glowInfoFor(it)); }
+  function itemGlowStyle(it) { return glowStyleOf(glowInfoFor(it)); }
+
   function eqSlotHtml(slot) {
     var it = itemOf(slot), p = plusOf(slot), sd = slotDef(slot), sdef = gearSetDef(it);
     var jdef = (it && it.job && CLASSES[it.job]) ? CLASSES[it.job] : null;
@@ -11815,10 +12128,12 @@
     var match = !!(jdef && accIsMatch(it));
     var setMatch = !!(sdef && itemJobMatch(it));
     var maxed = !!(it && it.name) && p >= ENH_MAX;      // v2.11.1 풀강화(+MAX) 임팩트
+    var gl = (it && it.name) ? glowInfoFor(it) : null; // v2.11.2 장비 자체 발광
     return '<div class="eq-slot' + (p > 0 ? ' up' : '') + (sdef ? ' setp' + (setMatch ? '' : ' set-mismatch') : '') +
-      (jdef ? ' accp' + (match ? ' acc-match' : ' acc-mismatch') : '') + (maxed ? ' maxed' : '') + '" data-eq-slot="' + slot +
+      (jdef ? ' accp' + (match ? ' acc-match' : ' acc-mismatch') : '') + (maxed ? ' maxed' : '') + glowClsOf(gl) + '"' + glowStyleOf(gl) + ' data-eq-slot="' + slot +
       '" role="button" tabindex="0" aria-label="' + sd.label + ' ' + escapeHtml(it.name || '') + ' 상세 스탯 보기">' +
       (maxed ? '<span class="eq-max">MAX</span>' : '') +
+      (gl ? glowOrbsHtml() : '') +
       '<i class="ico eq-ico art-' + gearIcon(slot, it) + '"></i>' +
       '<span class="eq-lb">' + sd.label + '</span>' +
       '<span class="eq-nm">' + escapeHtml(it.name || '-') + '</span>' +
@@ -11837,8 +12152,10 @@
     var jmeta = jdef ? JOB_ACC_META[it.job] : null;
     var other = itemIsOtherJob(it);
     var maxed = p >= ENH_MAX;                             // v2.11.1 풀강화(+MAX) 임팩트
-    return '<button type="button" class="bag-cell b-' + it.grade + (sdef ? ' b-set' : '') + ((jdef || ACC_SLOT_IDS.indexOf(slot) >= 0) ? ' b-acc' : '') + (other ? ' b-other' : '') + (maxed ? ' b-max' : '') + '" data-bag="' + escapeHtml(it.uid) + '" aria-label="' + slotLabel(slot) + ' ' + escapeHtml(it.name) + (other ? ' 타 직업 전용' : '') + (maxed ? ' 최대 강화' : '') + ' 상세 보기">' +
+    var gl = glowInfoFor(it);                             // v2.11.2 장비 자체 발광
+    return '<button type="button" class="bag-cell b-' + it.grade + (sdef ? ' b-set' : '') + ((jdef || ACC_SLOT_IDS.indexOf(slot) >= 0) ? ' b-acc' : '') + (other ? ' b-other' : '') + (maxed ? ' b-max' : '') + glowClsOf(gl) + '"' + glowStyleOf(gl) + ' data-bag="' + escapeHtml(it.uid) + '" aria-label="' + slotLabel(slot) + ' ' + escapeHtml(it.name) + (other ? ' 타 직업 전용' : '') + (maxed ? ' 최대 강화' : '') + ' 상세 보기">' +
       (maxed ? '<span class="bc-max">MAX</span>' : '') +
+      glowOrbsHtml() +
       '<i class="ico art-' + gearIcon(slot, it) + '"></i>' +
       '<span class="bc-slot">' + slotLabel(slot) + '</span>' +
       (sdef ? '<span class="bc-type bc-set' + (other ? ' mismatch' : '') + '" style="color:' + (other ? '#FF8FA3' : sdef.color) + '">' + sdef.icon + ' ' + (sdef.badge || '세트') + ' · ' + setClassBadge(sdef) + (other ? ' ⚠' : '') + '</span>'
@@ -11855,9 +12172,13 @@
         '<span class="sb-nm">직업별 전용 세트</span>' +
         '<span class="sb-ef">6피스를 모으면 2 · 4 · 6세트 효과가 열립니다</span></div>';
     }
-    var on = [];
+    var on = [], fx = [];
     for (i = 0; i < b.tiers.length; i++) on.push(b.tiers[i] + '세트');
     for (i = 0; i < 6; i++) pips += '<i class="' + (i < b.pieces ? 'on' : '') + '"></i>';
+    /* v2.11.2 — 활성 단계의 상향된 효과 수치를 요약 바에 그대로 노출 */
+    if (b.match) {
+      for (i = 0; i < b.tiers.length; i++) fx.push('<span><b>' + b.tiers[i] + '세트</b>' + escapeHtml(setTierText(b.def.id, b.tiers[i])) + '</span>');
+    }
     return '<div class="set-bar on' + (b.match ? '' : ' mismatch') + '">' +
       '<span class="sb-ico">' + b.def.icon + '</span>' +
       '<span class="sb-nm">' + escapeHtml(b.def.name) + '</span>' +
@@ -11865,7 +12186,8 @@
       '<span class="sb-pips">' + pips + '</span>' +
       '<span class="sb-ef">' + (b.match
         ? (on.length ? on.join('·') + ' 활성' : '2세트까지 ' + (2 - b.pieces) + '피스 남음')
-        : '직업 불일치 · 효과 미발동') + '</span></div>';
+        : '직업 불일치 · 효과 미발동') + '</span>' +
+      (fx.length ? '<span class="sb-fx">' + fx.join(' ') + '</span>' : '') + '</div>';
   }
   function statRowHtml(ico, label, val) {
     return '<div class="stat-row"><i class="ico art-' + ico + '" style="width:15px;height:15px"></i>' +
@@ -11895,8 +12217,9 @@
       h += '<div class="lg-noforce">🔮 ' + slotLabel(plan.slot) + ' 부위는 악세사리 — <b>' + heroClass().icon + ' ' + heroClass().name + ' 직업 특화 전설 100%</b>로 맞춤 제작됩니다 (세트 피스 없음)</div>';
     }
     /* 결과 미리보기 — 현재 직업 맞춤 전설 후보 */
+    var glPrev = glowInfoFor({ name: 'prev', grade: '전설', plus: 0, set: (plan.setForce && c.setName) ? classSetId() : '' });
     h += '<div class="lg-out-box">' +
-      '<div class="lg-out-ico"><i class="ico art-' + gearIcon(plan.slot, null) + '"></i></div>' +
+      '<div class="lg-out-ico' + glowClsOf(glPrev) + '"' + glowStyleOf(glPrev) + '>' + glowOrbsHtml() + '<i class="ico art-' + gearIcon(plan.slot, null) + '"></i></div>' +
       '<div class="lg-out-tx">' +
         '<b>' + c.clsIcon + ' ' + c.clsName + ' 맞춤 전설 · ' + slotLabel(plan.slot) + '</b>' +
         '<span class="lg-kind">' + escapeHtml(c.kind) + (c.setChance && !c.forced ? ' · 세트 ' + Math.round(c.setChance * 100) + '%' : '') + '</span>' +
@@ -11913,7 +12236,7 @@
     }
     h += '</div>';
     h += '<div class="synth-arrow">▶</div>';
-    h += '<div class="synth-out lg-result"><b>' + (plan.setForce ? '세트' : '전설') + '</b><span class="synth-best">' + (plan.setForce ? '확정 100%' : '확정 100%') + '</span></div>';
+    h += '<div class="synth-out lg-result glowable gl-result gl-legend" style="--gc:' + (plan.setForce ? GEAR_SETS[classSetId()].color : '#FFC94D') + ';--gi:.95"><i class="gl-aura" aria-hidden="true"></i><b>' + (plan.setForce ? '세트' : '전설') + '</b><span class="synth-best">' + (plan.setForce ? '확정 100%' : '확정 100%') + '</span></div>';
     h += '</div>';
     /* 보유/필요 — 재료 · 룬석 · 골드 */
     h += '<div class="synth-meta lg-meta">' +
@@ -11980,7 +12303,7 @@
     }
     h += '</div>';
     h += '<div class="synth-arrow">▶</div>';
-    h += '<div class="synth-out"><b>' + sp.to + '</b>' +
+    h += '<div class="synth-out glowable gl-result gl-legend" style="--gc:' + (GRADE_GLOW_COL[sp.to] || '#FFC94D') + ';--gi:.85"><i class="gl-aura" aria-hidden="true"></i><b>' + sp.to + '</b>' +
       '<span class="synth-best">' + (rate >= 1 ? '확정' : Math.round(rate * 100) + '%') + '</span></div>';
     h += '</div>';
 
@@ -12030,7 +12353,9 @@
       '<span class="c">' + fmt(g.essence || 0) + '</span></div>';
     for (i = 0; i < SLOTS.length; i++) {
       var gsl = SLOTS[i].id, git = itemOf(gsl);
-      h += '<div class="gem-cell filled gear-cell' + (plusOf(gsl) >= ENH_MAX ? ' maxed' : '') + '" data-gear="' + gsl + '" role="button" tabindex="0" title="' + escapeHtml(git.name || '') + ' 상세 스탯 보기">' +
+      var glGem = glowInfoFor(git);
+      h += '<div class="gem-cell filled gear-cell' + (plusOf(gsl) >= ENH_MAX ? ' maxed' : '') + glowClsOf(glGem) + '"' + glowStyleOf(glGem) + ' data-gear="' + gsl + '" role="button" tabindex="0" title="' + escapeHtml(git.name || '') + ' 상세 스탯 보기">' +
+        (glGem ? glowOrbsHtml() : '') +
         '<i class="ico art-' + gearIcon(gsl, git) + '"></i>' +
         '<span class="c">+' + plusOf(gsl) + '</span></div>';
     }
@@ -12089,7 +12414,8 @@
       var cost = enhCost(sl.id), maxed = p >= ENH_MAX;
       var useBless = blessOn() && p >= BLESS_FROM && !maxed;
       var rate2 = Math.min(0.99, enhRate(sl.id) + (useBless ? BLESS_RATE : 0));
-      h += '<div class="gear' + (maxed ? ' maxed' : '') + '" data-gear="' + sl.id + '" role="button" tabindex="0" aria-label="' + sl.label + ' 상세 스탯 보기"><div class="g-ic"><i class="ico art-' + gearIcon(sl.id, it) + '"></i></div>' +
+      var glG = glowInfoFor(it);
+      h += '<div class="gear' + (maxed ? ' maxed' : '') + glowClsOf(glG) + '"' + glowStyleOf(glG) + ' data-gear="' + sl.id + '" role="button" tabindex="0" aria-label="' + sl.label + ' 상세 스탯 보기"><div class="g-ic glowable' + glowClsOf(glG) + '"' + glowStyleOf(glG) + '>' + glowOrbsHtml() + '<i class="ico art-' + gearIcon(sl.id, it) + '"></i></div>' +
         '<div class="g-tx"><div class="g-slot">' + sl.label.toUpperCase() + ' · +' + p + '/' + ENH_MAX + ' <span class="g-go">상세 ›</span></div>' +
         '<div class="g-nm">' + escapeHtml(it.name || '-') +
         ' <span class="grade g-' + it.grade + '">' + it.grade + '</span>' +
@@ -14841,6 +15167,12 @@
       setSummaryBarHtml: setSummaryBarHtml,
       gearSetSectionHtml: gearSetSectionHtml,
       setCompareRowHtml: setCompareRowHtml,
+      /* v2.11.2 장비 자체 발광 */
+      gradeGlowCol: function () { return GRADE_GLOW_COL; },
+      glowInfoFor: glowInfoFor,
+      glowClsOf: glowClsOf,
+      glowStyleOf: glowStyleOf,
+      setPieceStats: function () { return SET_PIECE_STATS; },
       setEffectWave: setEffectWave,
       incomingDamage: incomingDamage,
       equipSet: function (setId) {
