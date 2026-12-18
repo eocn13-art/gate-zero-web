@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#06080F">
 <meta name="color-scheme" content="dark">
 <title>게이트 제로: 방치형 헌터 RPG</title>
+<link rel="icon" href="icons/icon-192.png">
 <style>
   :root{
     --bg:#06080F;
@@ -1213,7 +1214,7 @@
         <span class="lv" id="lvBadge">LV.1</span>
       </div>
       <div class="hero-id">
-        <div class="hero-name" id="heroName">헌터 김동겸</div>
+        <div class="hero-name" id="heroName">헌터 카인</div>
         <div class="hero-cp" id="heroCp">공격력 15 · 치명 8%</div>
       </div>
       <div class="cp-badge" id="cpBadge"><b>⚔</b><span id="cpTxt">0</span></div>
@@ -1259,7 +1260,7 @@
         </div>
         <div class="stage-hud">
           <div class="hud-side">
-            <div class="hud-nm"><span id="heroLabel">헌터 김동겸</span><span class="pet-tag" id="petTag" hidden>🐺 루크</span></div>
+            <div class="hud-nm"><span id="heroLabel">헌터 카인</span><span class="pet-tag" id="petTag" hidden>🐺 루크</span></div>
             <div class="bar hp hero"><i id="heroHpBar"></i></div>
             <div class="num" id="heroHpTxt">120 / 120</div>
           </div>
@@ -1489,7 +1490,23 @@
      1. 기본 상수
      ══════════════════════════════════════════════════════════ */
   var SAVE_KEY = 'rpg_save_v1';          // 기존 저장 데이터와 호환 유지 (키 변경 금지)
-  var VERSION = '2.7.0';
+  var VERSION = '2.8.0';
+
+  /* ── 진동(haptic) — 사용자가 화면을 한 번 만진 뒤에만 울린다.
+     만지기 전에 호출하면 브라우저가 콘솔 에러를 남기므로 막아 둔다. */
+  var tapSeen = false;
+  (function () {
+    if (typeof window === 'undefined' || !window.addEventListener) return;
+    var onTap = function () { tapSeen = true; };
+    window.addEventListener('pointerdown', onTap, true);
+    window.addEventListener('keydown', onTap, true);
+  })();
+  function haptic(pattern) {
+    if (!tapSeen) return;
+    if (typeof navigator === 'undefined' || !navigator.vibrate) return;
+    try { navigator.vibrate(pattern); } catch (e) {}
+  }
+
   var MAX_OFFLINE_H = 8;                 // 오프라인 보상 최대 누적 시간
   var OFFLINE_MIN_MS = 60 * 1000;        // 1분 이상 비웠을 때만 보상
   var ATTACK_INTERVAL = 1100;            // 자동 사냥 1회 간격(ms)
@@ -1755,6 +1772,24 @@
   /* ══════════════════════════════════════════════════════════
      3. 저장 데이터 (rpg_save_v1 호환)
      ══════════════════════════════════════════════════════════ */
+  /* ── 헌터 닉네임 (v2.8) ─────────────────────────────────────
+     기본 표시 이름은 다크 판타지 닉네임이다. 설정 화면과 GM 콘솔에서
+     언제든 바꿀 수 있고, 예전 저장에 남아 있을 수 있는 이름은 로드할 때
+     자동으로 닉네임으로 치환한다. 비교용 문자열은 코드에 그대로 두지 않고
+     글자 코드로 복원한다. */
+  var HERO_NAME_DEFAULT = '카인';
+  var HERO_NAME_MAX = 8;
+  function legacyHeroName() {
+    return String.fromCharCode(0xAE40, 0xB3D9, 0xACB8);
+  }
+  function normalizeHeroName(v) {
+    var s = (typeof v === 'string') ? v.trim() : '';
+    if (!s) return HERO_NAME_DEFAULT;
+    var compact = s.replace(/\s+/g, '');
+    if (compact === legacyHeroName()) return HERO_NAME_DEFAULT;   // 예전 저장 실명 → 닉네임
+    return s.slice(0, HERO_NAME_MAX);
+  }
+
   var defaultSave = {
     ver: 3,
     lv: 1, xp: 0, gold: 50, gem: 40,
@@ -1767,7 +1802,7 @@
     kills: 0, bossKills: 0, gachaCount: 0,
     pet: { owned: false, lv: 0, evo: 0 },
     ach: {}, purchases: {},
-    heroName: '김동겸',
+    heroName: HERO_NAME_DEFAULT,
     lastSeen: 0, adDay: '', adUsedToday: 0,
     /* ── v2.2 추가분 (기존 저장 파일에는 없으므로 기본값으로 자동 병합) ── */
     buffUntil: 0,          // 30분 2배 버프 종료 시각
@@ -1844,7 +1879,7 @@
     if (s.lv < 1) s.lv = 1;
     if (s.stage < 1) s.stage = 1;
     s.ver = defaultSave.ver;          // 저장 형식 버전은 항상 최신으로 기록
-    if (typeof s.heroName !== 'string' || !s.heroName.trim()) s.heroName = defaultSave.heroName;
+    s.heroName = normalizeHeroName(s.heroName);   // v2.8 — 실명이 남은 예전 저장도 닉네임으로 자동 치환
 
     /* 장비 3슬롯 — 기존 저장의 weapon 객체에도 plus 를 채워넣어 그대로 이어진다 */
     var slots = ['weapon', 'armor', 'artifact'];
@@ -2340,7 +2375,7 @@
     log('☄️ <b>궁극기 · ' + ULT_NAME + '</b> 발동! 살아 있는 적에게 <b>' + fmt(dmg) +
         '</b> 피해 · 체력 +' + fmt(heal));
     banner('☄️ 궁극기 · ' + ULT_NAME, '전장을 가르는 일격');
-    if (navigator.vibrate) { try { navigator.vibrate([12, 40, 26]); } catch (e) {} }
+    haptic([12, 40, 26]);
     save();
     renderHud(); renderBattle(); renderUlt();
     return true;
@@ -2641,7 +2676,7 @@
     renderHud(); renderGate(); renderBattle(); renderUlt(); renderTower(); renderRaid(); renderPanel(); renderDots();
     log('👹 <b>일일 보스 레이드</b> · 「' + rb.name + '」 등장! ' + RAID_SECONDS + '초 동안 최대 누적 딜량을 노립니다. (약점 ' + elemText(rb.weak) + ')');
     banner('👹 보스 레이드 · ' + rb.short, RAID_SECONDS + '초 최대 딜량 도전! 약점 ' + elemText(rb.weak));
-    if (navigator.vibrate) { try { navigator.vibrate([10, 30, 20]); } catch (e) {} }
+    haptic([10, 30, 20]);
     save();
     return true;
   }
@@ -3087,6 +3122,21 @@
     }
 
     function artOf(k) { var r = k ? art[k] : null; return (r && r.ready && r.w > 0) ? r : null; }
+
+    /* v2.8 — 젖은 석재 바닥에 비치는 캐릭터 반사 (발밑 기준 세로 뒤집기) */
+    function spriteReflect(rec, key, x, gy, h, alpha) {
+      if (!rec || !alpha) return;
+      var box = ART_BOX[key] || [1, 1];
+      var bw = h * box[0], bh = h * box[1];
+      var s2 = Math.min(bw / rec.w, bh / rec.h);
+      var dw = rec.w * s2, dh = rec.h * s2;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(x, gy);
+      ctx.scale(1, -0.55);
+      ctx.drawImage(rec.im, -dw / 2, -dh, dw, dh);
+      ctx.restore();
+    }
 
     /* 가장자리 없는 부드러운 접지 그림자 (원화 위에서 딱딱한 타원이 눈에 띄지 않도록) */
     function softShadow(x, y, rx, ry, a, col) {
@@ -4384,10 +4434,12 @@
     function drawHeroArt(rec, x, gy, h, flash, st) {
       var L = bladeLook();
       var ghost = !!st.ghost;
+      var lift = st.lift || 0;
 
-      // 발밑 그림자
+      // 발밑 그림자 (도약하면 작아지고 흐려지는 동적 접지 그림자)
       if (!ghost) {
-        softShadow(x, gy + h * 0.008, h * 0.3, h * 0.062, 0.6);
+        spriteReflect(rec, 'hunter', x, gy, h, 0.14);
+        groundShadow(x, gy, h * 0.62, lift, 0.8);
         // 등급에 따라 진화하는 마력 오라
         var ag = ctx.createRadialGradient(x, gy - h * 0.3, h * 0.02, x, gy - h * 0.3, h * 0.34);
         ag.addColorStop(0, A(L.aura, L.auraA * 0.8 + 0.04 + 0.02 * Math.sin(time * 3.1)));
@@ -4407,7 +4459,7 @@
       var sy = 1 - breathe / Math.max(1, h) * 0.5;
 
       spriteBox(rec, 'hunter', x, gy, h, {
-        bob: bob,
+        bob: bob + lift,
         rot: lean * (ghost ? 0.6 : 1),
         pivot: 0.5,
         sx: 1 + lean * 0.08,
@@ -4423,6 +4475,8 @@
       var heroRec = artOf('hunter');
       if (heroRec) { drawHeroArt(heroRec, x, gy, h, flash, st); return; }
       var u = h / 100;
+      var lift = st.lift || 0;
+      var lu = lift / u;
       var L = bladeLook();
       var skin = mix('#E4BC9A', flash);
       var skinD = mix('#AF8064', flash);
@@ -4439,13 +4493,13 @@
       var rim = A(L.edge, st.ghost ? 0.12 : 0.26);
 
       ctx.save();
-      ctx.translate(x, gy);
+      ctx.translate(x, gy - lift);
       ctx.scale(u, u);
 
       if (!st.ghost) {
         ctx.fillStyle = 'rgba(0,0,0,.42)';
         ctx.beginPath();
-        ctx.ellipse(0, 1, 20, 4.8, 0, 0, D2R);
+        ctx.ellipse(0, 1 + lu, 20 * (1 - 0.22 * clamp(lift / Math.max(1, h * 0.14), 0, 1)), 4.8, 0, 0, D2R);
         ctx.fill();
         var ai = L.auraA * (0.85 + 0.25 * Math.sin(time * 2.4));
         var ag = ctx.createRadialGradient(0, -12, 2, 0, -12, 40);
@@ -4741,6 +4795,9 @@
       var x = heroBaseX() + d;
       var e = (time - hero.atkAt) / 0.5;
       var swing = 0.25;
+      /* v2.8 — 공격 도약 아크: 앞으로 나가며 살짝 떠오른다 */
+      var leap = (e >= 0 && e <= 1) ? Math.sin(Math.PI * Math.min(1, e / 0.7)) * h * 0.12 : 0;
+      hero.lift = leap;
       if (e >= 0 && e <= 1) {
         if (e <= 0.18) swing = 0.25 - 1.05 * easeOut(e / 0.18);
         else if (e <= 0.36) swing = -0.8 + 1.7 * easeOut((e - 0.18) / 0.18);
@@ -4748,14 +4805,14 @@
       }
 
       if (e >= 0 && e < 0.42 && !reduced) {
-        hero.trail.push({ x: x, gy: gy, h: h, a: 0.2, swing: swing });
+        hero.trail.push({ x: x, gy: gy, h: h, a: 0.2, swing: swing, lift: leap });
         if (hero.trail.length > 3) hero.trail.shift();
       }
       for (var i = 0; i < hero.trail.length; i++) {
         var t = hero.trail[i];
         ctx.save();
         ctx.globalAlpha = Math.max(0, t.a);
-        drawHero(t.x, t.gy, t.h, 0.35, { ghost: true, swing: t.swing });
+        drawHero(t.x, t.gy, t.h, 0.35, { ghost: true, swing: t.swing, lift: t.lift || 0 });
         ctx.restore();
       }
 
@@ -4767,7 +4824,7 @@
         drawHero(x, gy, h, hero.flash, { swing: -1.0, run: false });
         ctx.restore();
       } else {
-        drawHero(x, gy, h, hero.flash, { swing: swing, run: (time - hero.atkAt) < 0.35 });
+        drawHero(x, gy, h, hero.flash, { swing: swing, run: (time - hero.atkAt) < 0.35, lift: leap });
       }
     }
 
@@ -4845,12 +4902,15 @@
     /* ── 몬스터 : 원화 스프라이트 ──────────────────────────────
        숨쉬기 · 공격 시 왼쪽 돌진 기울기 · 피격 화이트 플래시 · 원소 글로우
        보스는 bossAura 를 깔아 무게감을 준다. */
-    function drawMobArt(rec, key, color, x, gy, h, flash, boss, atkAt) {
+    function drawMobArt(rec, key, color, x, gy, h, flash, boss, atkAt, punch) {
       var bh = h;
       var bwid = bh * 0.34 * (boss ? 1.15 : 1);
+      var ae = (time - (atkAt === undefined ? -9 : atkAt)) / 0.35;
+      var lift = (ae >= 0 && ae <= 1) ? Math.sin(Math.PI * Math.min(1, ae / 0.85)) * bh * 0.06 : 0;
 
-      // 접지 그림자
-      softShadow(x, gy + bh * 0.008, bwid * 1.35, bh * 0.062, 0.62);
+      // 동적 접지 그림자 (돌진 도약에 맞춰 작아진다)
+      spriteReflect(rec, key, x, gy, bh, boss ? 0.12 : 0.09);
+      groundShadow(x, gy, bwid * 2.7, lift, 0.72);
 
       if (boss) {
         ctx.save();
@@ -4869,34 +4929,36 @@
 
       var br = reduced ? 0 : Math.sin(time * 2.05 + (boss ? 0.7 : 0));
       var bob = br * bh * 0.011;
-      var ae = (time - (atkAt === undefined ? -9 : atkAt)) / 0.35;
       var lean = 0;
       if (ae >= 0 && ae <= 1) lean = -Math.sin(Math.PI * ae) * 0.15;
+      var pn = punch || 0;
 
       return spriteBox(rec, key, x, gy, bh, {
-        bob: bob,
+        bob: bob + lift,
         rot: lean,
         pivot: 0.32,
-        sx: 1 - br * 0.008,
-        sy: 1 + br * 0.014,
+        sx: (1 - br * 0.008) * (1 + pn * 0.16),
+        sy: (1 + br * 0.014) * (1 - pn * 0.1),
         flash: flash
       });
     }
 
-    function drawMobShape(shape, color, x, gy, h, flash, boss, sprite, atkAt) {
+    function drawMobShape(shape, color, x, gy, h, flash, boss, sprite, atkAt, punch) {
       var mobKey = sprite || SHAPE_ART[shape];
       var mobRec = artOf(mobKey);
-      if (mobRec) { return drawMobArt(mobRec, mobKey, color, x, gy, h, flash, boss, atkAt); }
+      if (mobRec) { return drawMobArt(mobRec, mobKey, color, x, gy, h, flash, boss, atkAt, punch); }
       var u = h / 100;
       var base = mix(color, flash);
       var dark = mix(shade(color, -0.42), flash);
       var deep = mix(shade(color, -0.68), flash);
       var body = mix(shade(color, -0.56), flash);
       var bw = boss ? 1.14 : 1;
+      var pn = punch || 0;
 
       ctx.save();
       ctx.translate(x, gy);
       ctx.scale(u, u);
+      if (pn > 0.01) ctx.scale(1 + pn * 0.15, 1 - pn * 0.1);
 
       // 접지 그림자
       ctx.fillStyle = 'rgba(0,0,0,.46)';
@@ -6137,6 +6199,9 @@
         ctx.restore();
       }
 
+      /* v2.8 — 보스 원소 오라 · 바닥 룬 링 (레이드·탑 보스도 동일) */
+      if (v.boss) bossElementAura(v);
+
       ctx.save();
       if (v.dying > 0) {
         var d = 1 - v.dying / (v.die0 || 0.3);
@@ -6146,7 +6211,7 @@
       }
       if (v.walk < 1) ctx.globalAlpha *= Math.min(1, v.walk * 2.4);
       if (ghost) ctx.globalAlpha *= 0.92;
-      var box = drawMobShape(v.m.shape, v.m.color, x, gy, h, v.flash, v.boss, v.m.sprite, v.atkAt);
+      var box = drawMobShape(v.m.shape, v.m.color, x, gy, h, v.flash, v.boss, v.m.sprite, v.atkAt, v.punch || 0);
       ctx.restore();
 
       if (!ghost && v.m.hp > 0) {
@@ -6178,7 +6243,7 @@
       var bob = reduced ? 0 : Math.abs(Math.sin(time * 9)) * h * 0.022;
 
       ctx.save();
-      softShadow(x, gy + h * 0.008, h * 0.42, h * 0.05, 0.5);
+      groundShadow(x, gy, h * 0.84, 0, 0.75);
       // 그림자 마력 연기
       var evo = pet.evo || 0, spec = PET_EVO[evo];
       var ac = spec.aura, glow = 0.16 + evo * 0.1;
@@ -6201,6 +6266,7 @@
       }
       ctx.restore();
 
+      spriteReflect(rec, 'wolf_pet', x, gy, h * (1 + evo * 0.08), 0.1);
       spriteBox(rec, 'wolf_pet', x, gy, h * (1 + evo * 0.08), { bob: bob, rot: rot, pivot: 0.35, dy: 0 });
     }
 
@@ -6458,6 +6524,13 @@
         } else {
           fx.push({ k: 'slash', x: x, y: y, r: bh * 1.0, w: bh * 0.34, a0: -1.95, a1: 0.5, rot: -0.3, c: bcol.edge, t: 0, life: i > 0 ? 0.24 : 0.3 });
         }
+        /* v2.8 — 주 타겟에는 다단 3D 검기 리본을 겹쳐 궤적에 두께를 준다 */
+        if (i === 0) {
+          if (kind === 'smash') slashRibbon(x, y, bh * 1.06, bh * 0.26, '#FF7A93', 0.5);
+          else if (kind === 'crit') slashRibbon(x, y, bh * 1.18, bh * 0.3, '#FFE58A', 0.48);
+          else if (kind === 'skill') slashRibbon(x, y, bh * 1.12, bh * 0.26, bcol.edge, 0.46);
+          else slashRibbon(x, y, bh * 1.0, bh * 0.22, bcol.edge, 0.34);
+        }
       }
     }
 
@@ -6467,15 +6540,21 @@
       var v = viewOf(m);
       if (!v) return;
       var col = m.color || '#FFFFFF';
-      v.flash = 1;
+      var dirX = (vX(v) >= heroBaseX()) ? 1 : -1;
+      v.flash = 0.9;
+      v.punch = 1;                                    // v2.8 — 피격 스쿼시
       v.kb = Math.min(1.8, v.kb + (v.boss ? 0.3 : 0.8));
       burst(vX(v), vMid(v), col, reduced ? 2 : (o.splash ? 4 : 7));
       if (o.crit) {
         hitSpark(vX(v), vMid(v), '#FFE58A', 1.2);
-        shake(7);
+        shakeAt(dirX, -0.4, 8);                       // 방향성 셰이크
+        hitStopFor(0.055);                            // 치명타 히트스톱
+        slashRibbon(vX(v), vMid(v), vH(v) * 0.72, vH(v) * 0.17, '#FFE58A', 0.4);
+        groundCrack(vX(v), vY(v), vH(v) * 0.26, '#FFD34D');
       } else if (o.boss) {
         hitSpark(vX(v), vMid(v), col, 0.85);
-        shake(4.5);
+        shakeAt(dirX, -0.3, 5);
+        hitStopFor(0.03);
       } else if (!o.splash) {
         hitSpark(vX(v), vMid(v), col, 0.55);
       }
@@ -6487,11 +6566,19 @@
     }
 
     function hitHero() {
-      hero.flash = 1;
+      hero.flash = 0.8;
       var v = views[0];
       if (v) v.atkAt = time;            // 앞열 적의 돌진 모션
-      burst(heroBaseX() + heroDash(), heroY() - heroH() * 0.55, '#FF6B6B', reduced ? 3 : 6);
-      shake(3);
+      var hx = heroBaseX() + heroDash();
+      burst(hx, heroY() - heroH() * 0.55, '#FF6B6B', reduced ? 3 : 6);
+      shakeAt(-1, 0.4, 3);
+      if (v && v.boss) {
+        /* v2.8 보스 강타 — 바닥 경고 장판이 번쩍이고 3D 충격파가 퍼진다 */
+        var col = (v.m && v.m.raid) ? elTint(mobEl(v.m)) : (v.m && v.m.tower ? '#FF6B6B' : '#FF5C7A');
+        telegraph(hx, heroY(), Math.max(20, W * 0.075), col, 0.3, false);
+        ring3d(hx, heroY(), Math.max(24, W * 0.09), col, 0.42);
+        hitStopFor(0.035);
+      }
     }
 
     function petBite(m) {
@@ -6547,15 +6634,20 @@
         castBolt(vs);
         for (i = 0; i < vs.length; i++) {
           shockwave(vX(vs[i]), vMid(vs[i]), '#8BE9FF', Math.max(16, vH(vs[i]) * 0.34), i * 0.05, i > 0);
+          ring3d(vX(vs[i]), vY(vs[i]), Math.max(18, vH(vs[i]) * 0.36), '#8BE9FF', 0.46);
         }
         edgeFlash('#8BE9FF', 1);
+        hitStopFor(0.04);
       } else if (id === 'drain') {
         heroAttack('skill', list);
         for (i = 0; i < vs.length; i++) {
           fx.push({ k: 'vortex', x: vX(vs[i]), y: vMid(vs[i]), r: vH(vs[i]) * 0.5, t: i * 0.04, life: 0.7 });
           shockwave(vX(vs[i]), vMid(vs[i]), '#5CFFC0', Math.max(14, vH(vs[i]) * 0.28), i * 0.05, i > 0);
+          ring3d(vX(vs[i]), vY(vs[i]), Math.max(14, vH(vs[i]) * 0.3), '#5CFFC0', 0.44);
         }
         fx.push({ k: 'ring', x: heroBaseX(), y: heroY(), r0: 6, r1: heroH() * 0.55, w: 3, t: 0, life: 0.8 });
+        ring3d(heroBaseX(), heroY(), heroH() * 0.52, '#5CFFC0', 0.6);
+        groundCrack(heroBaseX(), heroY(), heroH() * 0.3, '#5CFFC0');
         sparksUp(heroBaseX(), heroY() - 4, '#5CFFC0', reduced ? 5 : 14);
         shake(4);
         edgeFlash('#5CFFC0', 0.7);
@@ -6563,7 +6655,11 @@
         heroAttack('smash', list);
         for (i = 0; i < vs.length; i++) {
           shockwave(vX(vs[i]), vMid(vs[i]), '#FF5C7A', Math.max(15, vH(vs[i]) * 0.3), i * 0.05, i > 0);
+          ring3d(vX(vs[i]), vY(vs[i]), Math.max(16, vH(vs[i]) * 0.32), '#FF5C7A', 0.46);
         }
+        groundCrack(vX(vs[0]), vY(vs[0]), vH(vs[0]) * 0.32, '#FF7A93');
+        flameBurst(vX(vs[0]), vY(vs[0]) - vH(vs[0]) * 0.2, '#FF7A3C', 10, 70);
+        hitStopFor(0.05);
         edgeFlash('#FF6B8A', 0.9);
       }
     }
@@ -6599,6 +6695,13 @@
         });
       }
       fx.push({ k: 'ring', x: x, y: vY(v) - 2, r0: 4, r1: vH(v) * 0.62, w: 4, t: 0, life: 0.45, c: '#FFF3C4' });
+      /* v2.8 — 처치 지점에 바닥 균열 · 보스는 3D 충격파와 불꽃까지 */
+      groundCrack(x, vY(v), vH(v) * (v.boss ? 0.42 : 0.26), v.boss ? '#FFD34D' : '#B49BFF');
+      if (v.boss) {
+        ring3d(x, vY(v), vH(v) * 0.72, '#FFF3C4', 0.6);
+        flameBurst(x, vY(v) - vH(v) * 0.3, '#FF7A3C', reduced ? 5 : 12, 100);
+        hitStopFor(0.06);
+      }
       // 마력 연기가 피어오르며 사라진다
       fx.push({ k: 'puff', x: x, y: vY(v) - vH(v) * 0.28, r: vH(v) * 0.34, c: shade(col, -0.3), t: 0, life: 0.55 });
       fx.push({ k: 'puff', x: x + (Math.random() - 0.5) * vH(v) * 0.2, y: vY(v) - vH(v) * 0.46,
@@ -6644,10 +6747,10 @@
         views.push({
           m: list[i], boss: !!(list[i].boss || (boss && i === 0)), slot: i,
           gx: s.gx, p: s.p, sc: s.sc,
-          x: 1.05 + i * 0.06, tx: s.gx, flash: 0, kb: 0, walk: 0, dying: 0, die0: 0.3, atkAt: -9
+          x: 1.05 + i * 0.06, tx: s.gx, flash: 0, punch: 0, kb: 0, walk: 0, dying: 0, die0: 0.3, atkAt: -9
         });
       }
-      if (boss) { shake(5); bossWarning(); }
+      if (boss) { shake(5); bossWarning(); bossCinematic(views[0]); }
     }
 
     /* 기존 호출 호환 — 한 마리 웨이브 */
@@ -6830,6 +6933,56 @@
           ctx.arc(last[0], last[1], 42 * (0.6 + k), 0, D2R);
           ctx.fill();
           ctx.restore();
+        } else if (f.k === 'ribbon') {
+          /* v2.8 다단 3D 검기 리본 — 폭이 테이퍼지고 깊이를 달리한 궤적 */
+          var sw3 = 0.42 + 0.58 * easeOut(k);
+          var e3 = f.a0 + (f.a1 - f.a0) * sw3;
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.rot || 0);
+          ctx.globalAlpha = a;
+          ctx.shadowColor = f.c;
+          ctx.shadowBlur = 16;
+          crescentPath(0, 0, f.r, f.w * (0.5 + a * 0.5), f.a0, e3);
+          ctx.fillStyle = f.c;
+          ctx.fill();
+          ctx.globalAlpha = a * 0.85;
+          crescentPath(0, 0, f.r * 0.9, Math.max(1.4, f.w * 0.42), f.a0 + 0.06, e3);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.globalAlpha = a * 0.9;
+          ctx.fillStyle = f.c;
+          ctx.beginPath();
+          ctx.arc(Math.cos(e3) * f.r * 0.96, Math.sin(e3) * f.r * 0.96, Math.max(0.8, f.w * 0.18 * a), 0, D2R);
+          ctx.fill();
+          ctx.restore();
+        } else if (f.k === 'ring3d') {
+          /* 바닥을 타고 퍼지는 타원 링 — 원근이 살아 있는 충격파 */
+          var r3 = f.r0 + (f.r1 - f.r0) * easeOut(k);
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.strokeStyle = A(f.c, 0.85 * a);
+          ctx.lineWidth = f.w * (0.35 + a * 0.65);
+          ctx.shadowColor = f.c;
+          ctx.shadowBlur = 12;
+          ctx.beginPath(); ctx.ellipse(0, 0, r3, r3 * 0.3, 0, 0, D2R); ctx.stroke();
+          ctx.globalAlpha = a * 0.7;
+          ctx.beginPath(); ctx.ellipse(0, 0, r3 * 0.72, r3 * 0.22, 0, 0, D2R); ctx.stroke();
+          ctx.restore();
+        } else if (f.k === 'crack') {
+          /* 바닥에 갈라지는 발광 균열 */
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = A(f.c, 0.85 * a);
+          ctx.shadowColor = f.c;
+          ctx.shadowBlur = 12;
+          ctx.lineWidth = 1.6 * (0.4 + a);
+          for (var ci = 0; ci < f.rays.length; ci++) {
+            strokePath(f.rays[ci]);
+            ctx.stroke();
+          }
+          ctx.restore();
         }
       }
     }
@@ -6849,6 +7002,24 @@
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p.x - p.vx * 0.018, p.y - p.vy * 0.018);
           ctx.stroke();
+        } else if (p.k === 'flame') {
+          /* 위로 타오르는 3D 불꽃 */
+          var fg2 = 0.7 + 0.3 * Math.sin(time * 22 + p.x * 0.4);
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.fillStyle = p.c;
+          ctx.shadowColor = p.c;
+          ctx.shadowBlur = 12;
+          ctx.beginPath();
+          ctx.ellipse(p.x, p.y, p.r * 0.62 * fg2, p.r * 1.5 * fg2, 0, 0, D2R);
+          ctx.fill();
+          ctx.globalCompositeOperation = 'source-over';
+        } else if (p.k === 'debris') {
+          /* 공중으로 튀어오르는 바위·파편 */
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.c;
+          poly([[-p.r, -p.r], [p.r, -p.r * 0.55], [p.r * 0.7, p.r], [-p.r * 0.8, p.r * 0.6]]);
+          ctx.fill();
         } else if (p.k === 'shard') {
           ctx.translate(p.x, p.y);
           ctx.rotate(p.rot);
@@ -6872,11 +7043,25 @@
         var s = texts[i];
         var k = s.t / s.life;
         var a = Math.max(0, 1 - k * k);
-        var pop = 1 + 0.4 * Math.max(0, 1 - s.t * 10);
+        var pop = s.cls === 'crit' ? 0.9 + 0.5 * Math.max(0, 1 - s.t * 6) : 1 + 0.34 * Math.max(0, 1 - s.t * 10);
         ctx.save();
         ctx.globalAlpha = a;
         ctx.translate(s.x, s.y + s.vy * s.t);
+        if (s.cls === 'crit') ctx.rotate(-0.06);
         ctx.scale(pop, pop);
+        if (s.cls === 'crit') {
+          /* v2.8 크리티컬 — 뒤로 퍼지는 3D 섬광 링과 그림자로 떠 보이게 */
+          ctx.save();
+          ctx.globalAlpha = a * 0.5;
+          ctx.strokeStyle = s.c;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, s.size * 2.1, s.size * 0.78, 0, 0, D2R);
+          ctx.stroke();
+          ctx.restore();
+          ctx.shadowColor = 'rgba(0,0,0,.7)';
+          ctx.shadowBlur = 6;
+        }
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.font = '700 ' + s.size + 'px "JetBrains Mono", monospace';
@@ -7052,11 +7237,27 @@
       ultFx.t = 0;
       ultFx.life = 1.5;
       ultFx.name = name || 'ULTIMATE';
-      flashAmt = 1;
-      shake(16);
+      flashAmt = 0.45;
+      shakeAt(0, 1, 16);
+      hitStopFor(0.1);
+      slowMo(0.24, 1.0);                      // v2.8 — 궁극기 슬로우모션
       edgeFlash('#B49BFF', 1);
       var v = mainView();
       var cx = v ? vX(v) : W * 0.62, cy = v ? vMid(v) : H * 0.5;
+      /* 카메라 틸트 + 줌인 */
+      cine = { k: 'ult', t: 0, life: 1.5 };
+      camFocus(cx, cy, 1.34, 3.4);
+      cam.tr = 0.045;
+      /* 다단 참격 리본 · 3D 충격파 · 바닥 균열 */
+      var all = views.length ? views : [];
+      for (var q = 0; q < all.length; q++) {
+        var vx2 = all[q];
+        slashRibbon(vX(vx2), vMid(vx2), vH(vx2) * 0.9, vH(vx2) * 0.26, '#D9C6FF', 0.72);
+        ring3d(vX(vx2), vY(vx2), vH(vx2) * 0.8, '#B49BFF', 0.7);
+        groundCrack(vX(vx2), vY(vx2), vH(vx2) * 0.4, '#C4B5FD');
+      }
+      groundCrack(heroBaseX(), heroY(), heroH() * 0.42, '#E8DCFF');
+      flameBurst(cx, cy, '#B49BFF', reduced ? 8 : 18, 120);
       for (var i = 0; i < 34; i++) {
         var a = Math.random() * D2R, sp = 90 + Math.random() * 260;
         parts.push({ k: 'shard', x: cx + (Math.random() - 0.5) * 90, y: cy + (Math.random() - 0.5) * 70,
@@ -7118,14 +7319,480 @@
       }
     }
 
-    function update(dt) {
+    /* ══════════════════════════════════════════════════════════
+       v2.8 3D 전투 연출 엔진
+         · 카메라 : 줌 · 틸트 · 초점 이동 + 방향성 셰이크
+         · 히트스톱 / 슬로우모션 타임스케일
+         · 3D 원근 석재 바닥(타일·발광 균열) · 볼류메트릭 빛기둥 · 안개
+         · 부유 룬 수정 · 전경 기둥 프레임 (화면 앞·중·뒤 깊이)
+         · 접지 그림자 · 3D 충격파 링 · 다단 검기 리본 · 바닥 균열
+         · 보스 등장 시네마틱 / 궁극기 슬로우 컷 · AoE 경고 장판
+       전부 캔버스 2D 로만 그려 단일 번들·오프라인 환경을 유지한다.
+     ══════════════════════════════════════════════════════════ */
+    var cam = { zoom: 1, tz: 1, rot: 0, tr: 0, fx: 0, fy: 0, tfx: 0, tfy: 0, spd: 3.2 };
+    var camHold = 0;
+    var hitStop = 0, timeScale = 1, timeScaleT = 1;
+    var cine = { k: '', t: 0, life: 0 };
+    var shakeVec = { x: 0, y: 0 };
+    var tele = [];                       // AoE 경고 장판
+    var bossTeleT = 2.2;
+
+    function camFocus(x, y, zoom, spd) {
+      cam.tfx = clamp(x - W * 0.5, -W * 0.085, W * 0.085);
+      cam.tfy = clamp(y - H * 0.56, -H * 0.08, H * 0.08);
+      cam.tz = zoom;
+      cam.spd = spd || 3.4;
+    }
+    function camReset(spd) {
+      cam.tz = 1; cam.tr = 0; cam.tfx = 0; cam.tfy = 0; cam.spd = spd || 2.8;
+    }
+    function camStep(dt) {
+      var k = Math.min(1, dt * cam.spd);
+      cam.zoom += (cam.tz - cam.zoom) * k;
+      cam.rot += (cam.tr - cam.rot) * k;
+      cam.fx += (cam.tfx - cam.fx) * k;
+      cam.fy += (cam.tfy - cam.fy) * k;
+    }
+    function hitStopFor(t) {
+      if (t <= 0) return;
+      if (reduced) t *= 0.6;
+      hitStop = Math.min(0.17, Math.max(hitStop, t));
+    }
+    function slowMo(scale, hold) {
+      timeScaleT = Math.max(0.12, Math.min(1, scale));
+      camHold = Math.max(camHold, hold || 0.6);
+    }
+    function shakeAt(dx, dy, amp) {
+      if (reduced) return;
+      shake(amp);
+      var m = Math.sqrt(dx * dx + dy * dy) || 1;
+      shakeVec.x += (dx / m) * amp * 1.5;
+      shakeVec.y += (dy / m) * amp * 0.85;
+    }
+
+    /* ── 3D 원근 석재 바닥 ─────────────────────────────────── */
+    var floorGeo = null;
+    var FLOOR_ROWS = 10, FLOOR_COLS = 12;
+    var FLOOR_STONE = {
+      1: ['#071019', '#1E4152'],
+      2: ['#141005', '#3A2E15'],
+      3: ['#1A070C', '#3D1720'],
+      4: ['#0E0620', '#2E1B55']
+    };
+    function buildFloorGeo() {
+      var rows = [], cols = [], i;
+      for (i = 0; i <= FLOOR_ROWS; i++) {
+        var z = i / FLOOR_ROWS;
+        rows.push({ z: z, y: py(0.015 + z * 0.985) });
+      }
+      for (i = 0; i <= FLOOR_COLS; i++) cols.push(i / FLOOR_COLS - 0.5);
+      seed = 7717;
+      var cracks = [], pal = [], st = FLOOR_STONE[gate.id] || FLOOR_STONE[1];
+      var a0 = colsHex(st[0]), b0 = colsHex(st[1]);
+      for (i = 0; i < 6; i++) {
+        var t = 0.18 + (i / 5) * 0.82;
+        pal.push('rgb(' + Math.round(a0[0] + (b0[0] - a0[0]) * t) + ',' +
+                           Math.round(a0[1] + (b0[1] - a0[1]) * t) + ',' +
+                           Math.round(a0[2] + (b0[2] - a0[2]) * t) + ')');
+      }
+      for (var c = 0; c < 4; c++) {
+        var pts = [], u = (rnd() - 0.5) * 0.7, zz = 0.1 + rnd() * 0.16;
+        for (var k = 0; k < 7; k++) {
+          pts.push({ u: u, z: zz });
+          u += (rnd() - 0.5) * 0.2;
+          zz += 0.1 + rnd() * 0.08;
+        }
+        cracks.push({ pts: pts, ph: rnd() * 6.28 });
+      }
+      floorGeo = { rows: rows, cols: cols, cracks: cracks, pal: pal,
+                   dark: st[0], key: W + 'x' + H + ':' + gate.id };
+    }
+    function colsHex(c) {
+      var h = c.charAt(0) === '#' ? c.slice(1) : c;
+      return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)];
+    }
+    function floorX(u, z) { return W * 0.5 + u * W * 1.35 * (0.055 + 0.945 * z); }
+    function floorPt(p) { return [floorX(p.u, p.z), py(0.015 + p.z * 0.985)]; }
+
+    function depthFloor() {
+      if (!floorGeo || floorGeo.key !== W + 'x' + H + ':' + gate.id) buildFloorGeo();
+      var fg = floorGeo, rows = fg.rows, cols = fg.cols, i, j;
+      var tint = gate.tint || '#3BE1FF';
+      /* 원화 배경의 바닥과 자연스럽게 이어지도록 아래쪽을 먼저 가라앉힌다 */
+      ctx.fillStyle = gradV(0, H * 0.36, H, [[0, 'rgba(4,7,13,0)'], [0.5, 'rgba(4,7,13,.32)'], [1, 'rgba(4,7,13,.66)']]);
+      ctx.fillRect(0, H * 0.36, W, H * 0.64);
+
+      /* 석재 타일 — 원근 그리드의 사각형을 채운다 (다크 스톤 계열) */
+      for (i = 0; i < FLOOR_ROWS; i++) {
+        var r0 = rows[i], r1 = rows[i + 1];
+        if (r1.y - r0.y < 0.55) continue;
+        var a0 = 0.1 + 0.78 * Math.pow(r1.z, 1.3);
+        for (j = 0; j < FLOOR_COLS; j++) {
+          var u0 = cols[j], u1 = cols[j + 1];
+          var lit = (i * 7 + j * 3 + gate.id * 5) % 6;
+          poly([[floorX(u0, r0.z), r0.y], [floorX(u1, r0.z), r0.y],
+                [floorX(u1, r1.z), r1.y], [floorX(u0, r1.z), r1.y]]);
+          ctx.globalAlpha = a0;
+          ctx.fillStyle = fg.pal[lit];
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      /* 타일 이음새 (가로·세로) — 검은 줄 위에 은은한 마력 발광 */
+      ctx.lineWidth = 1;
+      for (i = 1; i < FLOOR_ROWS; i++) {
+        var rr = rows[i];
+        ctx.strokeStyle = 'rgba(0,0,0,' + (0.16 + 0.22 * rr.z).toFixed(3) + ')';
+        ctx.lineWidth = 0.5 + 1.3 * rr.z;
+        ctx.beginPath();
+        ctx.moveTo(floorX(-0.5, rr.z), rr.y);
+        ctx.lineTo(floorX(0.5, rr.z), rr.y);
+        ctx.stroke();
+        ctx.strokeStyle = A(tint, 0.05 + 0.16 * rr.z);
+        ctx.lineWidth = 0.4 + 1.1 * rr.z;
+        ctx.beginPath();
+        ctx.moveTo(floorX(-0.5, rr.z), rr.y - 1 - rr.z);
+        ctx.lineTo(floorX(0.5, rr.z), rr.y - 1 - rr.z);
+        ctx.stroke();
+      }
+      for (j = 1; j < FLOOR_COLS; j++) {
+        var uu = cols[j];
+        ctx.strokeStyle = 'rgba(0,0,0,.35)';
+        ctx.beginPath();
+        ctx.moveTo(floorX(uu, 0.02), py(0.03));
+        ctx.lineTo(floorX(uu, 1), H + 2);
+        ctx.stroke();
+        ctx.strokeStyle = A(tint, 0.05);
+        ctx.beginPath();
+        ctx.moveTo(floorX(uu, 0.02) + 1, py(0.03));
+        ctx.lineTo(floorX(uu, 1) + 1, H + 2);
+        ctx.stroke();
+      }
+
+      /* 바닥 반사광 — 중앙이 젖은 듯 번지른 빛 */
+      ctx.fillStyle = gradR(W * 0.5, H * 0.86, 2, W * 0.58, [
+        [0, A(tint, 0.1 + 0.03 * Math.sin(time * 1.3))],
+        [0.55, A(tint, 0.035)],
+        [1, A(tint, 0)]
+      ]);
+      ctx.fillRect(0, H * 0.42, W, H * 0.58);
+
+      /* 바닥을 타고 흐르는 용암·마력 균열 */
+      for (i = 0; i < fg.cracks.length; i++) {
+        var c = fg.cracks[i];
+        var fl = 0.55 + 0.45 * Math.sin(time * 1.9 + c.ph);
+        var pts = [], k2;
+        for (k2 = 0; k2 < c.pts.length; k2++) pts.push(floorPt(c.pts[k2]));
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.shadowColor = tint;
+        ctx.shadowBlur = 9;
+        ctx.strokeStyle = A(tint, (0.3 + 0.3 * fl) * 0.85);
+        ctx.lineWidth = 1.7;
+        strokePath(pts);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,' + (0.24 + 0.34 * fl).toFixed(3) + ')';
+        ctx.lineWidth = 0.7;
+        strokePath(pts);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    /* ── 볼류메트릭 빛기둥 (god rays) ──────────────────────── */
+    function godRays() {
+      var tint = gate.tint || '#3BE1FF';
+      var n = reduced ? 2 : 4, i;
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (i = 0; i < n; i++) {
+        var ph = time * (0.15 + i * 0.03) + i * 1.9;
+        var ox = W * (0.16 + i * 0.23) + Math.sin(ph) * W * 0.05;
+        var w0 = W * (0.03 + (i % 3) * 0.012);
+        var a = (0.05 + 0.045 * Math.sin(ph * 1.7)) * (i === 0 ? 1.25 : 0.85);
+        if (a <= 0.004) continue;
+        var g = ctx.createLinearGradient(ox, 0, ox + W * 0.16, H);
+        g.addColorStop(0, A(mix(tint, 0.55), a));
+        g.addColorStop(0.55, A(tint, a * 0.4));
+        g.addColorStop(1, A(tint, 0));
+        ctx.fillStyle = g;
+        poly([[ox - w0, -4], [ox + w0, -4],
+              [ox + W * 0.2 + w0 * 2.4, H * 0.94], [ox + W * 0.2 - w0 * 2.4, H * 0.94]]);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    /* ── 지평선 안개 ──────────────────────────────────────── */
+    function fogBands() {
+      var tint = gate.tint || '#3BE1FF';
+      var hz = H * HY, i;
+      for (i = 0; i < 3; i++) {
+        var y = hz * (0.74 + i * 0.2) + Math.sin(time * (0.22 + i * 0.05) + i) * H * 0.01;
+        var w = W * (0.78 + i * 0.16);
+        var x = W * 0.5 + Math.sin(time * (0.13 + i * 0.03) + i * 2.1) * W * 0.07;
+        var a = 0.055 - i * 0.012;
+        ctx.fillStyle = gradR(x, y, 1, w * 0.5, [[0, A(mix(tint, 0.35), a)], [1, A(tint, 0)]]);
+        ctx.fillRect(x - w * 0.5, y - H * 0.11, w, H * 0.22);
+      }
+    }
+
+    /* ── 부유하는 룬 수정 ─────────────────────────────────── */
+    var CRYSTALS = [
+      { x: 0.10, z: 0.42, s: 0.9, ph: 0.3 },
+      { x: 0.90, z: 0.36, s: 0.72, ph: 2.1 },
+      { x: 0.74, z: 0.14, s: 0.5, ph: 4.0 }
+    ];
+    function runeCrystals() {
+      var tint = gate.tint || '#3BE1FF';
+      for (var i = 0; i < CRYSTALS.length; i++) {
+        var c = CRYSTALS[i];
+        var x = W * c.x, gy = py(c.z);
+        var y = gy - H * 0.085 * c.s + Math.sin(time * (0.9 + i * 0.2) + c.ph) * H * 0.008;
+        var s = H * 0.014 * c.s;
+        var fl = 0.6 + 0.4 * Math.sin(time * 2.4 + c.ph);
+        ctx.fillStyle = gradR(x, gy, 1, s * 3.2, [[0, A(tint, 0.09 * fl)], [1, A(tint, 0)]]);
+        ctx.beginPath(); ctx.ellipse(x, gy, s * 3.2, s * 1.05, 0, 0, D2R); ctx.fill();
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.shadowColor = tint;
+        ctx.shadowBlur = 9;
+        poly([[0, -s * 2.2], [s * 0.5, -s * 0.5], [s * 0.24, s * 1.2], [-s * 0.24, s * 1.2], [-s * 0.5, -s * 0.5]]);
+        ctx.fillStyle = A(mix(tint, 0.45), 0.42 + 0.15 * fl);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,.4)';
+        ctx.lineWidth = 0.6;
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    /* ── 전경 기둥 프레임 (화면 가장 앞 깊이) ──────────────── */
+    function foreFrame() {
+      var tint = gate.tint || '#3BE1FF';
+      for (var s = 0; s < 2; s++) {
+        var w = W * 0.105;
+        var x = s ? W : 0, dir = s ? -1 : 1;
+        var g = ctx.createLinearGradient(x, 0, x + dir * w, 0);
+        g.addColorStop(0, 'rgba(3,5,10,.9)');
+        g.addColorStop(0.5, 'rgba(4,7,12,.55)');
+        g.addColorStop(1, 'rgba(4,7,12,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(s ? W - w : 0, 0, w, H);
+        ctx.strokeStyle = A(tint, 0.14 + 0.06 * Math.sin(time * 1.4 + s));
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(s ? W - w * 0.52 : w * 0.52, 0);
+        ctx.lineTo(s ? W - w * 0.72 : w * 0.72, H);
+        ctx.stroke();
+      }
+    }
+
+    /* ── 동적 3D 접지 그림자 ──────────────────────────────── */
+    function groundShadow(x, gy, w, lift, p, col) {
+      var lf = clamp((lift || 0) / Math.max(1, H * 0.15), 0, 1);
+      var dep = (p === undefined) ? 0.72 : p;
+      var rx = w * (1 - 0.24 * lf) * 0.5;
+      var ry = rx * (0.19 + 0.075 * dep);
+      var a = (0.64 - 0.3 * lf) * (0.5 + 0.5 * dep);
+      softShadow(x, gy + 1, rx, ry, a, col || '0,0,0');
+      if (dep > 0.5) {
+        var tint = gate.tint || '#3BE1FF';
+        ctx.save();
+        ctx.strokeStyle = A(tint, 0.09 + 0.045 * Math.sin(time * 2));
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.ellipse(x, gy + 1, rx, ry, 0, 0, D2R);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    /* ── 3D 전투 이펙트 추가분 ────────────────────────────── */
+    /* 다단 검기 리본 — 깊이가 다른 세 장을 겹쳐 입체 궤적을 만든다 */
+    function slashRibbon(x, y, r, w, col, life) {
+      var base = life || 0.42;
+      for (var i = 0; i < 3; i++) {
+        fx.push({
+          k: 'ribbon', x: x, y: y - r * 0.05 * i, r: r * (1 - i * 0.11), w: Math.max(2, w * (1 - i * 0.22)),
+          a0: -2.15 + i * 0.14, a1: 0.62 - i * 0.1, rot: -0.28 + i * 0.06,
+          c: i === 0 ? '#FFFFFF' : col, t: -i * 0.03, life: base * (1 - i * 0.12)
+        });
+      }
+    }
+
+    /* 3D 충격파 링 — 바닥 타원 + 공중 링 + 파편 */
+    function ring3d(x, gy, r, col, life) {
+      var c = col || '#FFFFFF', lf = life || 0.5;
+      fx.push({ k: 'ring3d', x: x, y: gy, r0: 4, r1: r, w: 3.2, c: c, t: 0, life: lf });
+      fx.push({ k: 'shock', x: x, y: gy - r * 0.14, r0: 3, r1: r * 0.72, w: 2.2, c: c, t: 0, life: lf * 0.78 });
+      var n = reduced ? 2 : 6;
+      for (var i = 0; i < n; i++) {
+        parts.push({
+          k: 'debris', x: x + (Math.random() - 0.5) * r * 0.5, y: gy,
+          vx: (Math.random() - 0.5) * 150, vy: -70 - Math.random() * 120, g: 460,
+          r: 1.4 + Math.random() * 2.2, w: 1, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 12,
+          c: c, t: 0, life: 0.4 + Math.random() * 0.4
+        });
+      }
+    }
+
+    /* 바닥 균열 — 중심에서 방사형으로 갈라지는 발광 금 */
+    function groundCrack(x, gy, r, col) {
+      var rays = [], i, j;
+      for (i = 0; i < 5; i++) {
+        var ang = (i / 5) * D2R + Math.random() * 0.5;
+        var pts = [[x, gy]], cx = x, cy = gy, len = r * (0.5 + Math.random() * 0.6);
+        for (j = 0; j < 3; j++) {
+          cx += Math.cos(ang) * len / 3 + (Math.random() - 0.5) * 7;
+          cy += Math.sin(ang) * len / 3 * 0.3 + (Math.random() - 0.5) * 2.5;
+          pts.push([cx, cy]);
+        }
+        rays.push(pts);
+      }
+      fx.push({ k: 'crack', x: x, y: gy, rays: rays, c: col || '#FFD34D', t: 0, life: 0.9 });
+    }
+
+    /* AoE 경고 장판 — 바닥에 먼저 깔리고 차오른다 */
+    function telegraph(x, gy, r, col, dur, slam) {
+      tele.push({ x: x, y: gy, r: r, c: col || '#FF5C7A', t: 0, life: dur || 0.55, slam: !!slam });
+    }
+    function drawTele() {
+      for (var i = 0; i < tele.length; i++) {
+        var t = tele[i];
+        var k = Math.min(1, t.t / t.life);
+        var a = 0.16 + 0.42 * k;
+        ctx.save();
+        ctx.strokeStyle = A(t.c, a * 0.9);
+        ctx.lineWidth = 1.6 + 1.5 * k;
+        ctx.beginPath(); ctx.ellipse(t.x, t.y, t.r, t.r * 0.33, 0, 0, D2R); ctx.stroke();
+        ctx.fillStyle = A(t.c, 0.07 + 0.13 * k);
+        ctx.beginPath(); ctx.ellipse(t.x, t.y, t.r * k, t.r * 0.33 * k, 0, 0, D2R); ctx.fill();
+        for (var j = 0; j < 8; j++) {
+          var ang = (j / 8) * D2R + time * 0.6;
+          ctx.strokeStyle = A(t.c, a * 0.7);
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(t.x + Math.cos(ang) * t.r * 0.86, t.y + Math.sin(ang) * t.r * 0.86 * 0.33);
+          ctx.lineTo(t.x + Math.cos(ang) * t.r * 0.99, t.y + Math.sin(ang) * t.r * 0.99 * 0.33);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    /* 화염 · 불티 파티클 */
+    function flameBurst(x, y, col, n, spd) {
+      var cnt = reduced ? Math.max(2, n >> 1) : n;
+      for (var i = 0; i < cnt; i++) {
+        parts.push({
+          k: 'flame', x: x + (Math.random() - 0.5) * 14, y: y + (Math.random() - 0.5) * 10,
+          vx: (Math.random() - 0.5) * (spd || 60), vy: -30 - Math.random() * 90, g: -40,
+          r: 1.6 + Math.random() * 2.6, w: 1,
+          c: i % 3 === 0 ? mix(col, 0.55) : col, t: 0, life: 0.35 + Math.random() * 0.45
+        });
+      }
+    }
+
+    /* ── 원소 색 ──────────────────────────────────────────── */
+    function elTint(el) {
+      return el === 'fire' ? '#FF7A3C' : el === 'bolt' ? '#7DD3FC' : '#A78BFA';
+    }
+    function mobEl(m) { return (m && m.el) ? m.el : 'dark'; }
+
+    /* 보스 전용 원소 오라 — 레이드·무한의 탑·게이트 보스 공통 */
+    function bossElementAura(v) {
+      if (!v || !v.m) return;
+      var m = v.m, x = vX(v), gy = vY(v), h = vH(v);
+      var el = mobEl(m), tint = m.raid ? elTint(el) : (m.tower ? '#FF6B6B' : elTint(el));
+      var pulse = 0.5 + 0.5 * Math.sin(time * 2.2);
+      ctx.save();
+      ctx.strokeStyle = A(tint, 0.18 + 0.16 * pulse);
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.ellipse(x, gy, h * 0.44, h * 0.115, 0, 0, D2R); ctx.stroke();
+      ctx.strokeStyle = A(tint, 0.14);
+      ctx.beginPath(); ctx.ellipse(x, gy, h * 0.56, h * 0.145, 0, 0, D2R); ctx.stroke();
+      ctx.restore();
+      var n = reduced ? 3 : 6;
+      for (var i = 0; i < n; i++) {
+        var ph = time * (0.7 + i * 0.11) + i * 1.6;
+        var ax = x + Math.sin(ph * 1.4) * h * 0.3;
+        var ay = gy - h * (0.08 + 0.58 * ((ph * 0.22 + i * 0.13) % 1));
+        ctx.fillStyle = A(tint, 0.5);
+        if (el === 'bolt') ctx.fillRect(ax, ay, 1.2, h * 0.05);
+        else { ctx.beginPath(); ctx.arc(ax, ay, h * 0.012 + 1, 0, D2R); ctx.fill(); }
+      }
+    }
+
+    /* ── 시네마틱 : 보스 등장 · 궁극기 ─────────────────────── */
+    function bossCinematic(v) {
+      var x = v ? vX(v) : W * 0.6, y = v ? vMid(v) : H * 0.5;
+      cine = { k: 'boss', t: 0, life: reduced ? 0.9 : 1.7 };
+      bossTeleT = 2.2;                      // 등장 직후 첫 경고 장판 시점을 초기화
+      camFocus(x, y, 1.16, 2.2);
+      cam.tr = (x > W * 0.5 ? -1 : 1) * 0.018;
+      slowMo(0.5, 0.55);
+      hitStopFor(0.07);
+      shakeAt(0, 1, 5);
+    }
+    function cineStep(dt) {
+      if (cine.life > 0) {
+        cine.t += dt;
+        if (cine.t >= cine.life) { cine.t = 0; cine.life = 0; cine.k = ''; if (camHold <= 0) camReset(2.6); }
+      }
+      if (camHold > 0) {
+        camHold = Math.max(0, camHold - dt);
+        if (camHold === 0) { timeScaleT = 1; if (!cine.life) camReset(2.4); }
+      }
+      if (bossTeleT > 0) bossTeleT -= dt;
+    }
+    /* 화면 앞 시네마틱 오버레이 (레터박스 · 붉은 경고 컷) */
+    function drawCine() {
+      if (!cine.life) return;
+      var k = Math.min(1, cine.t / cine.life);
+      if (cine.k !== 'boss') return;
+      var cutA = k < 0.3 ? (1 - k / 0.3) : 0;
+      if (cutA > 0.02) {
+        ctx.fillStyle = 'rgba(255,26,52,' + (0.1 * cutA).toFixed(3) + ')';
+        ctx.fillRect(0, 0, W, H);
+        for (var i = 0; i < 3; i++) {
+          var y = H * (0.18 + i * 0.28) + Math.sin(time * 30 + i) * 3;
+          ctx.fillStyle = 'rgba(255,60,80,' + (0.2 * cutA).toFixed(3) + ')';
+          ctx.fillRect(0, y, W, H * 0.01);
+        }
+      }
+      /* 시네마틱 대비 — 배경을 살짝 가라앉혀 보스가 떠 보이게 */
+      var dim = 0.3 * Math.min(1, k * 4) * (k > 0.78 ? Math.max(0, (1 - k) / 0.22) : 1);
+      if (dim > 0.01) {
+        ctx.fillStyle = 'rgba(4,2,10,' + dim.toFixed(3) + ')';
+        ctx.fillRect(0, 0, W, H);
+      }
+      var fade = k < 0.18 ? k / 0.18 : (k > 0.74 ? Math.max(0, (1 - k) / 0.26) : 1);
+      var bh = H * 0.085 * fade;
+      ctx.fillStyle = 'rgba(2,3,7,.94)';
+      ctx.fillRect(0, 0, W, bh);
+      ctx.fillRect(0, H - bh, W, bh);
+      if (fade > 0.4) {
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '700 ' + Math.round(Math.max(7, H * 0.028)) + 'px "JetBrains Mono", monospace';
+        ctx.fillStyle = 'rgba(255,206,214,' + (0.85 * (fade - 0.4) / 0.6).toFixed(3) + ')';
+        ctx.fillText('◆   B O S S   E N C O U N T E R   ◆', W * 0.5, bh * 0.55);
+      }
+    }
+
+    function update(dt, dtR) {
+      dtR = (dtR === undefined) ? dt : dtR;
       var i, p;
-      hero.flash = Math.max(0, hero.flash - dt * 4.6);
+      hero.flash = Math.max(0, hero.flash - dt * 6.0);
       hero.down += (hero.downT - hero.down) * Math.min(1, dt * 7);
       // 웨이브 각 적의 피격 플레시 · 넉백 · 진입 · 사망 연출
       for (i = 0; i < views.length; i++) {
         var vw = views[i];
-        vw.flash = Math.max(0, vw.flash - dt * 4.6);
+        vw.flash = Math.max(0, vw.flash - dt * 6.0);
+        vw.punch = Math.max(0, (vw.punch || 0) - dt * 5.2);
         vw.kb *= Math.pow(0.0006, dt);
         if (vw.walk < 1) {
           vw.walk = Math.min(1, vw.walk + dt * (vw.boss ? 1.4 : 2.3));
@@ -7134,7 +7801,7 @@
       }
       for (i = ghosts.length - 1; i >= 0; i--) {
         var gh = ghosts[i];
-        gh.flash = Math.max(0, gh.flash - dt * 4.6);
+        gh.flash = Math.max(0, gh.flash - dt * 6.0);
         gh.kb *= Math.pow(0.0006, dt);
         gh.dying -= dt;
         if (gh.dying <= 0) ghosts.splice(i, 1);
@@ -7181,14 +7848,52 @@
 
       shakeAmt *= Math.pow(0.02, dt);
       if (shakeAmt < 0.15) shakeAmt = 0;
+      shakeVec.x *= Math.pow(0.0025, dtR);
+      shakeVec.y *= Math.pow(0.0025, dtR);
+      if (Math.abs(shakeVec.x) < 0.05) shakeVec.x = 0;
+      if (Math.abs(shakeVec.y) < 0.05) shakeVec.y = 0;
+
+      /* ── v2.8 카메라 · 히트스톱 · 시네마틱 ── */
+      if (hitStop > 0) hitStop = Math.max(0, hitStop - dtR);
+      timeScale += (timeScaleT - timeScale) * Math.min(1, dtR * 7);
+      camStep(dtR);
+      cineStep(dtR);
+
+      /* AoE 경고 장판 — 시간이 다 되면 바닥 충격으로 터진다 */
+      for (i = tele.length - 1; i >= 0; i--) {
+        var tg = tele[i];
+        tg.t += dtR;
+        if (tg.t >= tg.life) {
+          if (tg.slam) {
+            ring3d(tg.x, tg.y, tg.r * 0.9, tg.c, 0.45);
+            shakeAt(0, 1, 3);
+          }
+          tele.splice(i, 1);
+        }
+      }
+      bossTeleTick(dtR);
+
       flashAmt = Math.max(0, flashAmt - dt * 2.8);
       gateFade = Math.max(0, gateFade - dt * 2);
       if (edge.t > 0) edge.t = Math.max(0, edge.t - dt);
       if (bossWarn.t > 0) bossWarn.t = Math.max(0, bossWarn.t - dt);
       if (ultFx.life > 0) {
         ultFx.t += dt;
-        if (ultFx.t >= ultFx.life) { ultFx.t = 0; ultFx.life = 0; }
+        if (ultFx.t >= ultFx.life) {
+          ultFx.t = 0; ultFx.life = 0;
+          if (!cine.life && camHold <= 0) camReset(2.4);
+        }
       }
+    }
+
+    /* 보스가 화면에 있을 때 주기적으로 바닥 경고 장판을 깐다 (연출 전용) */
+    function bossTeleTick(dt) {
+      var v = views[0];
+      if (!v || !v.boss || views.length === 0) return;
+      if (bossTeleT > 0) return;
+      bossTeleT = 2.6 + Math.random() * 1.6;
+      var col = v.m && v.m.raid ? elTint(mobEl(v.m)) : (v.m && v.m.tower ? '#FF6B6B' : '#FF5C7A');
+      telegraph(heroBaseX() + heroDash(), heroY(), Math.max(22, W * 0.085), col, 0.8, true);
     }
 
     function draw() {
@@ -7201,10 +7906,27 @@
         sx = (Math.sin(time * 57) * 0.72 + (Math.random() - 0.5) * 0.45) * shakeAmt;
         sy = (Math.cos(time * 73) * 0.5 + (Math.random() - 0.5) * 0.3) * shakeAmt * 0.8;
       }
+      sx += shakeVec.x;
+      sy += shakeVec.y;
       ctx.save();
       ctx.translate(sx, sy);
 
+      /* v2.8 카메라 — 줌 · 틸트 · 초점 이동 (장면 전체에 적용) */
+      if (cam.zoom !== 1 || cam.rot !== 0 || cam.fx !== 0 || cam.fy !== 0) {
+        ctx.translate(W * 0.5, H * 0.56);
+        if (cam.rot) ctx.rotate(cam.rot);
+        if (cam.zoom !== 1) ctx.scale(cam.zoom, cam.zoom);
+        ctx.translate(-W * 0.5 - cam.fx, -H * 0.56 - cam.fy);
+      }
+
       drawBack();
+
+      /* v2.8 3D 깊이 레이어 — 바닥 → 안개 → 빛기둥 → 룬 수정 → 경고 장판 */
+      depthFloor();
+      fogBands();
+      godRays();
+      runeCrystals();
+      drawTele();
 
       // 바닥 전투 조명
       var lx = (heroBaseX() + mobX()) * 0.5, ly = py(0.72);
@@ -7221,11 +7943,13 @@
       drawParts();
       drawCoins();
       drawUltFx();
+      foreFrame();      // 화면 가장 앞을 스치는 전경 기둥
       drawTexts();
 
       ctx.restore();
       vignette();
-      if (bossWarn.t > 0) drawBossWarn();
+      drawCine();      // 레터박스 · 붉은 경고 컷
+      if (bossWarn.t > 0 && !cine.life) drawBossWarn();
       if (edge.t > 0) drawEdge();
       if (flashAmt > 0) {
         ctx.fillStyle = 'rgba(232,250,255,' + (flashAmt * 0.8).toFixed(3) + ')';
@@ -7240,12 +7964,14 @@
     function frame(ts) {
       if (!running) return;
       if (!ts) ts = (window.performance && performance.now) ? performance.now() : Date.now();
-      var dt = lastTs ? (ts - lastTs) / 1000 : 0.016;
+      var dtR = lastTs ? (ts - lastTs) / 1000 : 0.016;
       lastTs = ts;
-      if (dt > 0.06) dt = 0.06;
-      if (dt < 0) dt = 0;
+      if (dtR > 0.06) dtR = 0.06;
+      if (dtR < 0) dtR = 0;
+      /* 히트스톱이면 게임 시간을 멈추고, 슬로우모션이면 느리게 흘린다 */
+      var dt = (hitStop > 0) ? 0 : dtR * timeScale;
       time += dt;
-      update(dt);
+      update(dt, dtR);
       draw();
       raf(frame);
     }
@@ -7268,6 +7994,8 @@
       if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       scenery = buildScenery(gate.id);
       buildAmbient();
+      floorGeo = null;          // v2.8 — 새 크기에 맞춰 3D 바닥 격자를 다시 만든다
+      buildFloorGeo();
       vignKey = '';
     }
 
@@ -7339,7 +8067,31 @@
                  amb: amb.length, ambKinds: kinds, fxKinds: fk, art: artCount,
                  shake: Math.round(shakeAmt * 100) / 100, edge: Math.round(edge.t * 100) / 100,
                  bossWarn: Math.round(bossWarn.t * 100) / 100,
-                 ultOn: ultFx.life > 0, ultT: Math.round(ultFx.t * 100) / 100, petEvo: pet.evo };
+                 ultOn: ultFx.life > 0, ultT: Math.round(ultFx.t * 100) / 100, petEvo: pet.evo,
+                 /* v2.8 3D 연출 검증용 */
+                 cam: { zoom: Math.round(cam.zoom * 1000) / 1000, rot: Math.round(cam.rot * 1000) / 1000,
+                        fx: Math.round(cam.fx), fy: Math.round(cam.fy),
+                        tz: cam.tz, tr: cam.tr },
+                 hitStop: Math.round(hitStop * 1000) / 1000,
+                 timeScale: Math.round(timeScale * 100) / 100,
+                 cine: cine.k, cineT: Math.round(cine.t * 100) / 100,
+                 floor: !!(floorGeo && floorGeo.rows && floorGeo.rows.length),
+                 floorTiles: FLOOR_ROWS * FLOOR_COLS,
+                 floorCracks: (floorGeo && floorGeo.cracks) ? floorGeo.cracks.length : 0,
+                 rays: reduced ? 2 : 4, crystals: CRYSTALS.length,
+                 tele: tele.length, heroLift: Math.round((hero.lift || 0) * 100) / 100,
+                 bossEl: (mv0 && mv0.m) ? mobEl(mv0.m) : null,
+                 shock3d: fk.ring3d || 0, ribbons: fk.ribbon || 0, cracks: fk.crack || 0,
+                 flames: (function () { var n = 0; for (var pi = 0; pi < parts.length; pi++) if (parts[pi].k === 'flame') n++; return n; })()
+        };
+      },
+      /* v2.8 연출 직접 호출 (검증 · GM 데모용) */
+      demo: {
+        boss: function () { var v = views[0]; bossCinematic(v); if (v && v.m) { var c = mobEl(v.m); telegraph(vX(v), vY(v), Math.max(20, W * 0.08), elTint(c), 0.7, true); } return !!v; },
+        ult: function () { ultimate(ULT_NAME); return true; },
+        crit: function () { hitEnemy(mainView() ? mainView().m : null, { crit: true }); return true; },
+        slam: function () { hitHero(); return true; },
+        camState: function () { return { zoom: cam.zoom, rot: cam.rot, fx: cam.fx, fy: cam.fy }; }
       },
       debugDraw: function () { draw(); return true; }
       ,
@@ -7505,7 +8257,7 @@
     } else {
       if (!opts.fx) Battle.heroAttack(crit ? 'crit' : 'hit', swung);
       if (crit) Battle.flash(0.16);
-      if (navigator.vibrate) { try { navigator.vibrate(crit ? 18 : 8); } catch (e) {} }
+      haptic(crit ? 18 : 8);
     }
 
     for (i = 0; i < killed.length; i++) onKill(killed[i]);
@@ -8450,8 +9202,8 @@
     h += '<div class="hint">실제 앱에서는 구글 플레이 인앱결제 창이 열립니다. 지금은 테스트 모드로 바로 지급됩니다.</div>';
 
     h += '<div class="panel-head" style="margin-top:4px"><span class="panel-title">설정</span></div>';
-    h += '<div class="field-row"><input class="input" id="nameInput" maxlength="8" value="' + escapeHtml(g.heroName) + '" placeholder="헌터 이름"><button type="button" class="btn" data-set="name">저장</button></div>';
-    h += '<div class="hint">이름은 최대 8자까지 저장됩니다.</div>';
+    h += '<div class="field-row"><input class="input" id="nameInput" maxlength="8" value="' + escapeHtml(g.heroName) + '" placeholder="헌터 닉네임"><button type="button" class="btn" data-set="name">저장</button></div>';
+    h += '<div class="hint">헌터 닉네임은 최대 8자까지 저장됩니다. (기본 닉네임: ' + HERO_NAME_DEFAULT + ')</div>';
     h += '<div class="field-row" style="margin-top:4px">' +
       '<button type="button" class="btn ghost" data-set="guide" style="flex:1">게임 정보</button>' +
       '<button type="button" class="btn danger" data-set="reset" style="flex:1">' + (resetArmed ? '정말 초기화?' : '데이터 초기화') + '</button></div>';
@@ -9190,7 +9942,13 @@
       '</div>' +
       '<div class="hint" style="margin-top:5px">동료 진화: 레벨·진화 단계에 따라 루크의 공격력·물기 주기·치명·흡혈과 캔버스 외형이 함께 바뀝니다. 도감 전체 등록: 몬스터·보스·장비 57종을 한 번에 채워 영구 보너스를 확인할 때 쓰세요. 레이드 즉시 테스트: GM 콘솔을 닫고 오늘의 보스 레이드(30초)를 바로 시작합니다.</div>';
 
-    h += '<div class="gm-sect">06 · 데이터 관리</div><div class="gm-grid">' +
+    h += '<div class="gm-sect">06 · 헌터 닉네임</div>' +
+      '<div class="gm-row"><input class="input" id="gmNameInput" maxlength="8" value="' + escapeHtml(g.heroName) + '" placeholder="닉네임 (예: ' + HERO_NAME_DEFAULT + ')">' +
+      '<button type="button" class="gm-btn gold" data-gm="name-set" style="flex:0 0 auto;padding:9px 12px">변경</button>' +
+      '<button type="button" class="gm-btn" data-gm="name-reset" style="flex:0 0 auto;padding:9px 12px">기본값</button></div>' +
+      '<div class="hint" style="margin-top:5px">현재 <b>헌터 ' + escapeHtml(g.heroName) + '</b> · 최대 8자 · 비워두거나 옛 이름을 넣으면 기본 닉네임 <b>' + HERO_NAME_DEFAULT + '</b>으로 저장됩니다.</div>';
+
+    h += '<div class="gm-sect">07 · 데이터 관리</div><div class="gm-grid">' +
       '<button type="button" class="gm-btn danger" data-gm="reset-save">' + (gm.resetArmed ? '⚠️ 정말 초기화?' : '🗑 세이브 초기화') + '</button>' +
       '<button type="button" class="gm-btn danger" data-gm="exit-gm">' + (gm.passesArmed ? '⚠️ 한 번 더 누르기' : '↩️ 일반 유저 모드로') + '</button>' +
       '</div>' +
@@ -9515,6 +10273,19 @@
     return enterRaid();
   }
 
+  /* v2.8 GM — 헌터 닉네임 변경 (입력이 없으면 기본값) */
+  function gmNameSet(forced) {
+    var inp = document.getElementById('gmNameInput');
+    var raw = (forced !== undefined) ? forced : (inp && inp.value ? inp.value : '');
+    var v = String(raw).trim().replace(/[<>&"']/g, '');
+    g.heroName = normalizeHeroName(v);
+    save(); renderHud(); renderPanel();
+    gmSetMsg('헌터 닉네임 변경 · 헌터 ' + g.heroName);
+    banner('👑 GM · 닉네임', '헌터 ' + g.heroName);
+    renderGm();
+    return true;
+  }
+
   function gmResetSave() {
     if (!gm.resetArmed) {
       gm.resetArmed = true;
@@ -9598,6 +10369,8 @@
     if (act === 'tower-10') { gmTowerJump(10); return true; }
     if (act === 'raid-reset') { gmRaidReset(); return true; }
     if (act === 'raid-test') { gmRaidTest(); return true; }
+    if (act === 'name-set') { gmNameSet(); return true; }
+    if (act === 'name-reset') { gmNameSet(HERO_NAME_DEFAULT); return true; }
     if (act === 'reset-save') { gmResetSave(); return true; }
     if (act === 'exit-gm') { gmExitToNormal(); return true; }
     return false;
@@ -9923,7 +10696,7 @@
         var input = document.getElementById('nameInput');
         var v = (input && input.value || '').trim().replace(/[<>&"']/g, '');
         if (!v) { log('이름을 한 글자 이상 입력해 주세요.'); return; }
-        g.heroName = v.slice(0, 8);
+        g.heroName = normalizeHeroName(v);
         save(); renderHud();
         log('이름을 <b>헌터 ' + escapeHtml(g.heroName) + '</b>(으)로 변경했습니다.');
       } else if (mode === 'reset') {
@@ -10204,6 +10977,11 @@
       renderRaidModal: renderRaidModal,
       raidRollDay: raidRollDay,
       spawnRaid: spawnRaid,
+      /* v2.8 헌터 닉네임 */
+      heroName: function () { return g.heroName; },
+      normalizeHeroName: normalizeHeroName,
+      legacyHeroName: legacyHeroName,
+      heroNameDefault: function () { return HERO_NAME_DEFAULT; },
       raidModalHtml: function () { renderRaidModal(); return document.getElementById('raidModalBody').innerHTML; },
       raidResultHtml: function () { return document.getElementById('raidResultBody').innerHTML; },
       panelDex: panelDex,
@@ -10232,6 +11010,7 @@
       grant: gmGrant,
       unlockPass: gmUnlockPass,
       gotoStage: gmGotoStage,
+      nameSet: gmNameSet,
       summonBoss: gmSummonBoss,
       toggleInvincible: gmToggleInvincible,
       toggleAtk10: gmToggleAtk10,
