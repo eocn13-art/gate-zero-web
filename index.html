@@ -1076,6 +1076,46 @@
   .result-list .r.clickable{cursor:pointer}
   .result-list .r.clickable:active{opacity:.7}
   .result-list .r .r-go{font-style:normal;color:var(--gold);font-size:8px;margin-left:3px}
+  .result-list .r .r-set{font-style:normal;font-size:8px;font-weight:900;margin-left:3px;text-shadow:0 1px 2px #000}
+
+  /* ══ v2.10 직업별 전용 세트 장비 ══════════════════════════ */
+  .set-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:7px 0 2px;padding:7px 9px;
+    border-radius:9px;border:1px solid rgba(107,82,54,.8);background:linear-gradient(180deg,#1A1310,#0A0706);
+    font-size:9px;color:#E7D4BE;line-height:1.3;box-shadow:inset 0 0 14px rgba(0,0,0,.8)}
+  .set-bar .sb-ico{font-size:13px;line-height:1}
+  .set-bar .sb-nm{font-weight:900;letter-spacing:-.01em;color:#FFF1DE}
+  .set-bar .sb-p{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:900;color:var(--gold)}
+  .set-bar .sb-ef{font-size:8px;color:#9BE8FF;letter-spacing:-.01em}
+  .set-bar.none .sb-ef{color:var(--muted)}
+  .set-bar.on{border-color:rgba(242,178,74,.55);box-shadow:0 0 12px rgba(242,178,74,.12),inset 0 0 16px rgba(0,0,0,.85)}
+  .set-bar.mismatch{border-color:rgba(255,92,122,.5)}
+  .set-bar.mismatch .sb-ef{color:#FF9DB0}
+  .set-bar .sb-pips{display:flex;gap:2px;margin-left:auto}
+  .set-bar .sb-pips i{width:9px;height:4px;border-radius:2px;background:rgba(255,255,255,.14)}
+  .set-bar .sb-pips i.on{background:var(--gold);box-shadow:0 0 6px rgba(255,201,77,.7)}
+  .eq-slot.setp{border-color:rgba(242,178,74,.62);box-shadow:inset 0 0 14px rgba(242,178,74,.16)}
+  .eq-slot .eq-set{font-size:6.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+  .bag-cell.b-set{box-shadow:inset 0 0 12px rgba(255,201,77,.28),0 0 9px rgba(255,201,77,.2)}
+  .bag-cell .bc-set{position:absolute;left:2px;bottom:2px;font-size:7px;line-height:1;text-shadow:0 1px 2px #000}
+  /* 상세 모달 — 세트 효과 섹션 */
+  .gd-set{border:1px solid rgba(242,178,74,.4);border-radius:9px;padding:8px 9px;margin-top:4px;
+    background:linear-gradient(180deg,rgba(255,180,120,.08),rgba(0,0,0,.35))}
+  .gd-set.mismatch{border-color:rgba(255,92,122,.45)}
+  .gd-set-head{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:900;color:#FFEBD2}
+  .gd-set-head .gs-ico{font-size:14px;line-height:1}
+  .gd-set-head .gs-p{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold)}
+  .gd-tier{display:flex;align-items:flex-start;gap:6px;margin-top:5px;font-size:8.5px;color:#C9B7A2;line-height:1.35}
+  .gd-tier > span:nth-child(2){flex:1;min-width:0}
+  .gd-tier .gt-n{flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:900;
+    padding:1px 4px;border-radius:4px;border:1px solid rgba(107,82,54,.9);color:var(--muted)}
+  .gd-tier.on{color:#FFEBD2}
+  .gd-tier.on .gt-n{border-color:rgba(242,178,74,.7);color:#FFE0AE;background:rgba(242,178,74,.12)}
+  .gd-tier .gt-ok{flex-shrink:0;font-weight:900;color:#5CFFC0}
+  .gd-tier .gt-no{flex-shrink:0;font-weight:900;color:var(--muted)}
+  .gd-set .gs-note{margin-top:6px;font-size:8px;color:var(--muted);line-height:1.35}
+  .gd-set .gs-note b{color:#FFE0AE}
+  .gd-set.mismatch .gs-note b{color:#FF9DB0}
+  .gd-drow.set .dl{color:#FFB27A}
 
   /* 장비 상세 모달 */
   .gear-detail-card{position:relative;max-width:360px!important;max-height:88vh;overflow-y:auto;
@@ -1707,7 +1747,7 @@
      1. 기본 상수
      ══════════════════════════════════════════════════════════ */
   var SAVE_KEY = 'rpg_save_v1';          // 기존 저장 데이터와 호환 유지 (키 변경 금지)
-  var VERSION = '2.9.1';
+  var VERSION = '2.10.0';
 
   /* ── 진동(haptic) — 사용자가 화면을 한 번 만진 뒤에만 울린다.
      만지기 전에 호출하면 브라우저가 콘솔 에러를 남기므로 막아 둔다. */
@@ -1935,6 +1975,100 @@
     weapon: ['atk'], helmet: ['def', 'hp'], armor: ['def', 'hp'],
     gloves: ['atk', 'crit'], boots: ['hp', 'def'], artifact: ['crit', 'gold']
   };
+  /* ══════════════════════════════════════════════════════════
+     v2.10 — 직업별 전용 세트 장비 4세트 × 6피스 = 24종
+        · 각 직업의 전투 스타일에 맞춘 무기·투구·갑옷·장갑·부츠·아티팩트
+        · 2 / 4 / 6 피스 단계 효과 (그 직업이 착용할 때만 발동)
+     ══════════════════════════════════════════════════════════ */
+  var SET_TIERS = [2, 4, 6];
+  var SET_DROP_CHANCE = 0.18;          // 전설 소환 시 현재 직업 세트 피스 등장 확률
+  var GEAR_SETS = {
+    flame: {
+      id: 'flame', cls: 'warrior', name: '화염 군주의 맹세', short: '화염 군주',
+      icon: '🔥', color: '#FF7A3C',
+      tagline: '화염 대검과 판금으로 전열을 통째로 태우는 검사 전용 세트',
+      pieces: {
+        weapon:   { name: '화염 군주의 대검',    type: 'sword' },
+        helmet:   { name: '화염 군주의 투구' },
+        armor:    { name: '화염 군주의 판금갑주' },
+        gloves:   { name: '화염 군주의 건틀릿' },
+        boots:    { name: '화염 군주의 그리브' },
+        artifact: { name: '화염 군주의 인장' }
+      },
+      tier: {
+        2: { atkPct: 0.12, hpPct: 0.12, text: '공격력 +12% · 생명력 +12%' },
+        4: { splashAdd: 1, dmgCut: 0.12, text: '기본 공격 스플래시 대상 +1 · 받는 피해 -12%' },
+        6: { wave: 0.60, ultPct: 0.30, text: '기본 공격마다 화염 파동(공격력 60% 광역) · 궁극기 피해 +30%' }
+      }
+    },
+    arcana: {
+      id: 'arcana', cls: 'mage', name: '심연 성좌의 비전', short: '심연 성좌',
+      icon: '🔮', color: '#B49BFF',
+      tagline: '심연의 별빛을 끌어내 스킬을 연쇄로 터뜨리는 법사 전용 세트',
+      pieces: {
+        weapon:   { name: '심연 성좌의 지팡이', type: 'staff' },
+        helmet:   { name: '심연 성좌의 관' },
+        armor:    { name: '심연 성좌의 로브' },
+        gloves:   { name: '심연 성좌의 오브' },
+        boots:    { name: '심연 성좌의 성흔' },
+        artifact: { name: '심연 성좌의 성배' }
+      },
+      tier: {
+        2: { skillPct: 0.25, critPct: 8, text: '스킬 피해 +25% · 치명타 +8%p' },
+        4: { cdCut: 0.20, text: '스킬 쿨타임 -20%' },
+        6: { star: 0.45, ultPct: 0.30, text: '스킬 시전 시 추가 유성(스킬 피해 45%) · 궁극기 피해 +30%' }
+      }
+    },
+    falcon: {
+      id: 'falcon', cls: 'archer', name: '폭풍 매의 추적자', short: '폭풍 매',
+      icon: '🏹', color: '#35E3A5',
+      tagline: '폭풍을 등에 업고 사거리 밖에서 꿰뚫는 궁수 전용 세트',
+      pieces: {
+        weapon:   { name: '폭풍 매의 장궁',   type: 'bow' },
+        helmet:   { name: '폭풍 매의 깃관' },
+        armor:    { name: '폭풍 매의 사냥복' },
+        gloves:   { name: '폭풍 매의 장갑' },
+        boots:    { name: '폭풍 매의 부츠' },
+        artifact: { name: '폭풍 매의 깃털' }
+      },
+      tier: {
+        2: { critPct: 10, aspd: 0.12, text: '치명타 +10%p · 공격 속도 +12%' },
+        4: { splashAdd: 1, critDmg: 0.35, text: '관통 대상 +1 · 치명타 피해 +35%p' },
+        6: { pierce: 2.50, pierceEvery: 3, text: '3타마다 폭풍 관통 화살(공격력 250%) 발동' }
+      }
+    },
+    shadow: {
+      id: 'shadow', cls: 'dagger', name: '그림자 암살자의 서약', short: '그림자 암살자',
+      icon: '🗡️', color: '#FF5C7A',
+      tagline: '그림자에 녹아들어 급소만 긁어내는 단검 전용 세트',
+      pieces: {
+        weapon:   { name: '그림자 암살자의 쌍단검', type: 'dagger' },
+        helmet:   { name: '그림자 암살자의 두건' },
+        armor:    { name: '그림자 암살자의 망토' },
+        gloves:   { name: '그림자 암살자의 손아귀' },
+        boots:    { name: '그림자 암살자의 발걸음' },
+        artifact: { name: '그림자 암살자의 인장' }
+      },
+      tier: {
+        2: { aspd: 0.15, critDmg: 0.30, text: '공격 속도 +15% · 치명타 피해 +30%p' },
+        4: { dmgCut: 0.10, dash: 0.80, dashCd: 4000, text: '그림자 돌진(4초마다 첫 공격 +180%) · 받는 피해 -10%' },
+        6: { shadowCut: 0.70, ultGain: 6, text: '치명타 시 그림자 추가 베기(피해 70%) · 치명타마다 궁극기 게이지 +6' }
+      }
+    }
+  };
+  var SET_IDS = ['flame', 'arcana', 'falcon', 'shadow'];
+  var SET_BY_CLASS = { warrior: 'flame', mage: 'arcana', archer: 'falcon', dagger: 'shadow' };
+  var SET_PIECE_COUNT = SET_IDS.length * SLOT_IDS.length;      // 24종
+  /* 세트 피스 기본 능력치 — 같은 부위 전설 장비보다 한 단계 강한 고정값 */
+  var SET_PIECE_STATS = {
+    weapon:   { atk: 63 },
+    helmet:   { def: 24, hp: 56 },
+    armor:    { def: 34, hp: 94 },
+    gloves:   { atk: 26, crit: 8 },
+    boots:    { hp: 80, def: 19 },
+    artifact: { crit: 8, gold: 12 }
+  };
+
   var GEAR_COUNT = (function () {
     var n = 0, t, gi, gn, sl;
     for (t in WEAPON_TYPES) {
@@ -1946,7 +2080,7 @@
       sl = oth[oi];
       for (gi = 0; gi < GRADES.length; gi++) n += GEAR_NAMES[sl][GRADES[gi].g].length;
     }
-    return n;
+    return n + SET_PIECE_COUNT;      // v2.10 — 직업 전용 세트 24종 포함
   })();
   function weaponTypeByName(name) {
     for (var t in WEAPON_TYPES) {
@@ -2048,6 +2182,15 @@
         for (n = 0; n < list.length; n++) {
           DEX_GEAR.push({ key: sl + ':' + list[n], name: list[n], slot: sl, grade: gn });
         }
+      }
+    }
+    /* v2.10 — 직업별 전용 세트 장비 24종 */
+    for (var si2 = 0; si2 < SET_IDS.length; si2++) {
+      var sd2 = GEAR_SETS[SET_IDS[si2]];
+      for (var sj = 0; sj < SLOT_IDS.length; sj++) {
+        var ssl = SLOT_IDS[sj];
+        DEX_GEAR.push({ key: 'set:' + sd2.id + ':' + ssl, name: sd2.pieces[ssl].name,
+                        slot: ssl, grade: '전설', set: sd2.id });
       }
     }
   })();
@@ -2252,6 +2395,7 @@
       }
       it.plus = clampPlus(it.plus);
       if (sl === 'weapon' && (!it.type || !WEAPON_TYPES[it.type])) it.type = weaponTypeByName(it.name);
+      if (it.set && !GEAR_SETS[it.set]) delete it.set;      // v2.10 알 수 없는 세트 표식 제거
     }
     if (CLASS_IDS.indexOf(s.classId) < 0) s.classId = CLASS_DEFAULT;   // v2.9 직업 저장 호환
     /* v2.9.1 장비 보관함(인벤토리) — 기존 저장에는 없으므로 빈 배열로 병합하고 깨진 항목은 버린다 */
@@ -2270,6 +2414,7 @@
       }
       bit.plus = clampPlus(bit.plus);
       if (bit.slot === 'weapon' && (!bit.type || !WEAPON_TYPES[bit.type])) bit.type = weaponTypeByName(bit.name);
+      if (bit.set && !GEAR_SETS[bit.set]) delete bit.set;    // v2.10 알 수 없는 세트 표식 제거
       if (typeof bit.uid !== 'string' || !bit.uid) bit.uid = 'b' + (bagClean.length + 1);
       bagClean.push(bit);
     }
@@ -2426,8 +2571,106 @@
   /* ── v2.9 직업 보조 ─────────────────────────────────────── */
   function heroClass() { return (g && CLASSES[g.classId]) ? CLASSES[g.classId] : CLASSES[CLASS_DEFAULT]; }
   function classSpec(id) { return CLASSES[id] || null; }
-  function attackInterval() { return heroClass().interval; }
+  function attackInterval() { return Math.max(300, Math.round(heroClass().interval * (1 - setBonus().aspd))); }
   function weaponAffinity(it) { return !!(it && it.type && it.type === heroClass().weapon); }
+
+  /* ══════════════════════════════════════════════════════════
+     v2.10 — 직업별 전용 세트 판정 · 2/4/6 세트 효과 집계
+        · 세트 효과는 세트의 직업과 현재 직업이 일치할 때만 발동
+        · 대표 세트 = 가장 많이 착용한 세트 (동률이면 현재 직업 세트)
+     ══════════════════════════════════════════════════════════ */
+  function gearSetDef(it) {
+    return (it && it.set && GEAR_SETS[it.set]) ? GEAR_SETS[it.set] : null;
+  }
+  function classSetId() { return SET_BY_CLASS[(g && g.classId) || CLASS_DEFAULT] || 'flame'; }
+  function isSetPiece(it) { return !!gearSetDef(it); }
+  /* 세트 피스 1개 생성 — 부위·세트가 정해지면 능력치도 고정(결정적) */
+  function setPiece(slot, setId) {
+    var def = GEAR_SETS[setId];
+    if (!def || SLOT_IDS.indexOf(slot) < 0 || !def.pieces[slot]) return null;
+    var st = SET_PIECE_STATS[slot] || {}, k;
+    var it = { name: def.pieces[slot].name, grade: '전설', plus: 0, set: setId };
+    for (k in st) { if (Object.prototype.hasOwnProperty.call(st, k)) it[k] = st[k]; }
+    if (slot === 'weapon') it.type = def.pieces[slot].type || 'sword';
+    return it;
+  }
+  /* 현재 장착된 세트별 피스 수 — { flame: 3, ... } */
+  function setPieceCounts() {
+    var out = {}, i, sl, d;
+    for (i = 0; i < SLOT_IDS.length; i++) {
+      sl = SLOT_IDS[i];
+      d = gearSetDef(itemOf(sl));
+      if (d) out[d.id] = (out[d.id] || 0) + 1;
+    }
+    return out;
+  }
+  /* 해당 부위에 it 를 끼웠을 때의 그 세트 피스 수 (비교·모달 미리보기용) */
+  function setCountAfter(slot, it) {
+    var def = gearSetDef(it), n = 0, i, sl;
+    if (!def) return 0;
+    for (i = 0; i < SLOT_IDS.length; i++) {
+      sl = SLOT_IDS[i];
+      if (sl === slot) continue;
+      var d = gearSetDef(itemOf(sl));
+      if (d && d.id === def.id) n++;
+    }
+    return n + 1;
+  }
+  function setEmptyBonus() {
+    return { atkPct: 0, hpPct: 0, critPct: 0, critDmg: 0, aspd: 0, skillPct: 0, ultPct: 0,
+             cdCut: 0, splashAdd: 0, dmgCut: 0, wave: 0, star: 0, pierce: 0, pierceEvery: 0,
+             shadowCut: 0, ultGain: 0, dash: 0, dashCd: 0,
+             pieces: 0, setId: '', match: false, tiers: [], def: null };
+  }
+  function setAddTier(b, t) {
+    if (!t) return;
+    var pk = ['atkPct', 'hpPct', 'critPct', 'critDmg', 'aspd', 'skillPct', 'ultPct', 'cdCut',
+              'dmgCut', 'wave', 'star', 'pierce', 'shadowCut', 'dash'], i;
+    for (i = 0; i < pk.length; i++) if (t[pk[i]]) b[pk[i]] += t[pk[i]];
+    if (t.splashAdd) b.splashAdd += t.splashAdd;
+    if (t.ultGain) b.ultGain += t.ultGain;
+    if (t.pierceEvery) b.pierceEvery = Math.max(b.pierceEvery, t.pierceEvery);
+    if (t.dash) b.dashCd = Math.max(b.dashCd, t.dashCd || 4000);
+  }
+  /* 지금 장착 상태의 대표 세트 + 활성 단계 + 집계된 수치 */
+  function activeSetInfo() {
+    var counts = setPieceCounts();
+    var best = '', bestN = 0, i, id, n, prefer = classSetId();
+    for (i = 0; i < SET_IDS.length; i++) {
+      id = SET_IDS[i];
+      n = counts[id] || 0;
+      if (!n) continue;
+      if (n > bestN || (n === bestN && id === prefer)) { best = id; bestN = n; }
+    }
+    if (!best) return null;
+    var def = GEAR_SETS[best];
+    var match = def.cls === (g && g.classId);
+    var b = setEmptyBonus();
+    b.setId = best;
+    b.def = def;
+    b.pieces = bestN;
+    b.match = match;
+    for (i = 0; i < SET_TIERS.length; i++) {
+      if (bestN < SET_TIERS[i]) continue;
+      b.tiers.push(SET_TIERS[i]);
+      if (match) setAddTier(b, def.tier[SET_TIERS[i]]);
+    }
+    b.className = CLASSES[def.cls] ? CLASSES[def.cls].name : '';
+    return b;
+  }
+  function setBonus() { return activeSetInfo() || setEmptyBonus(); }
+  function setTierText(setId, tier) {
+    var def = GEAR_SETS[setId];
+    return (def && def.tier[tier]) ? def.tier[tier].text : '';
+  }
+  /* 세트 요약 문구 — 예: '화염 군주 4/6 · 2세트·4세트 활성' */
+  function setBonusText() {
+    var b = setBonus();
+    if (!b.def) return '';
+    var on = [];
+    for (var i = 0; i < b.tiers.length; i++) on.push(b.tiers[i] + '세트');
+    return b.def.short + ' ' + b.pieces + '/6 · ' + (b.match ? (on.length ? on.join('·') + ' 활성' : '2세트 미달') : '직업 불일치');
+  }
 
   function itemOf(slot) {
     if (!g) return {};
@@ -2531,6 +2774,7 @@
     var sc = (it.atk || 0) * 2.2 + (it.def || 0) * 1.6 + (it.hp || 0) * 0.28 +
              (it.crit || 0) * 7 + (it.gold || 0) * 2;
     if (slot === 'weapon' && weaponAffinity(it)) sc *= 1.12;
+    if (it.set && GEAR_SETS[it.set]) sc *= (it.set === classSetId() ? 1.15 : 1.03);   // v2.10 세트 피스 우선
     return sc + clampPlus(it.plus) * 2;
   }
   function enhCostAt(slot, p) {
@@ -2621,7 +2865,7 @@
     return Math.min(SKILL_MAX, Math.max(1, Math.round(v)));
   }
   function skillMultAt(id, lv) { return SKILLS[id].mult * (1 + SKILL_DMG * (lv - 1)); }
-  function skillCdAt(id, lv) { return Math.round(SKILLS[id].cd * (1 - SKILL_CD * (lv - 1))); }
+  function skillCdAt(id, lv) { return Math.round(SKILLS[id].cd * (1 - SKILL_CD * (lv - 1)) * (1 - setBonus().cdCut)); }
   function skillHealAt(id, lv) { return (SKILLS[id].heal || 0) * (1 + SKILL_HEAL * (lv - 1)); }
   function skillMult(id) { return skillMultAt(id, skillLv(id)); }
   function skillCd(id) { return skillCdAt(id, skillLv(id)); }
@@ -2808,7 +3052,7 @@
   function combatPowerIf(slot, it) { return withSlotItem(slot, it, combatPower); }
   function skillPowerIf(slot, it) {
     var cls = heroClass();
-    return Math.round(atkPowerIf(slot, it) * skillMult('smash') * (1 + (cls.skillBonus || 0)));
+    return Math.round(atkPowerIf(slot, it) * skillMult('smash') * (1 + (cls.skillBonus || 0)) * (1 + setBonus().skillPct));
   }
 
   /* ── 장비 상세 모달 제어 ────────────────────────────────── */
@@ -2856,6 +3100,57 @@
     var sign = n > 0 ? '▲ +' : '▼ -';
     return '<b class="' + (n > 0 ? 'up' : 'down') + '">' + sign + gdNumText(Math.abs(n)) + (unit || '') + '</b>';
   }
+  /* v2.10 — 장비 상세의 세트 효과 섹션 (현재 N/6 · 2/4/6세트 활성 여부) */
+  function gearSetSectionHtml(slot, it, equipped) {
+    var def = gearSetDef(it);
+    if (!def) return '';
+    var n = equipped ? (setPieceCounts()[def.id] || 0) : setCountAfter(slot, it);
+    var match = def.cls === (g && g.classId);
+    var owner = CLASSES[def.cls];
+    var h = '<div class="gd-sect">세트 효과 <small>' + def.icon + ' ' + escapeHtml(def.name) + ' · ' + n + '/6</small></div>';
+    h += '<div class="gd-set' + (match ? '' : ' mismatch') + '">';
+    h += '<div class="gd-set-head"><span class="gs-ico">' + def.icon + '</span>' +
+      '<span>' + escapeHtml(def.name) + '</span><span class="gs-p">' + n + '/6</span></div>';
+    for (var i = 0; i < SET_TIERS.length; i++) {
+      var t = SET_TIERS[i], have = n >= t, act = have && match;
+      h += '<div class="gd-tier' + (act ? ' on' : '') + '">' +
+        '<span class="gt-n">' + t + '세트</span>' +
+        '<span>' + setTierText(def.id, t) + '</span>' +
+        '<span class="' + (act ? 'gt-ok">✓ 활성'
+          : (match ? 'gt-no">✗ ' + (t - n) + '피스 부족' : 'gt-no">✗ 직업 불일치')) + '</span></div>';
+    }
+    h += '<div class="gs-note">' + (match
+      ? '<b>직업 일치 시너지</b> · ' + owner.icon + ' ' + owner.name + ' 전용 세트 — 세트 효과가 그대로 발동합니다'
+      : '<b>직업 불일치</b> · ' + (owner ? owner.icon + ' ' + owner.name : '') + ' 전용 세트 — 현재 직업 ' +
+        heroClass().icon + ' ' + heroClass().name + ' 에서는 세트 효과가 발동하지 않습니다 (장비 능력치만 적용)') +
+      '</div>';
+    h += '</div>';
+    return h;
+  }
+  /* v2.10 — 비교 카드의 세트 피스 증감 안내 */
+  function setCompareRowHtml(slot, it, cur) {
+    var def = gearSetDef(it), curDef = gearSetDef(cur);
+    if (!def && !curDef) return '';
+    var before, after, gained = [], lost = [], i;
+    if (def) {
+      before = setPieceCounts()[def.id] || 0;
+      after = setCountAfter(slot, it);
+      for (i = 0; i < SET_TIERS.length; i++) {
+        if (after >= SET_TIERS[i] && before < SET_TIERS[i]) gained.push(SET_TIERS[i]);
+        if (before >= SET_TIERS[i] && after < SET_TIERS[i]) lost.push(SET_TIERS[i]);
+      }
+      return '<div class="gd-drow set"><span class="dl">' + def.icon + ' 세트 피스</span>' +
+        '<em>' + def.short + ' ' + before + '/6</em><i>→</i><em>' + def.short + ' ' + after + '/6</em>' +
+        (gained.length ? '<b class="up">▲ +' + gained.join('·') + '세트 활성</b>'
+          : (lost.length ? '<b class="down">▼ -' + lost.join('·') + '세트 해제</b>'
+            : '<b class="same">– 단계 변동 없음</b>')) + '</div>';
+    }
+    before = setPieceCounts()[curDef.id] || 0;
+    return '<div class="gd-drow set"><span class="dl">' + curDef.icon + ' 세트 피스</span>' +
+      '<em>' + curDef.short + ' ' + before + '/6</em><i>→</i><em>세트 이탈</em>' +
+      '<b class="down">▼ ' + before + '피스 해제</b></div>';
+  }
+
   function gearDetailHtml() {
     var d = gearDetailItem();
     if (!d) return '';
@@ -2910,6 +3205,9 @@
       h += '<div class="gd-job"><span class="gd-job-ico">⚔️</span><span>' +
         '<b>직업 전용 보너스는 무기 계열 일치 시 +10%</b> · 현재 직업 ' + cls.icon + ' ' + cls.name + ' 주 무기: <b>' + cls.weaponType + '</b> (장비 자체는 직업 보너스 없음)</span></div>';
     }
+
+    /* ── v2.10 세트 효과 섹션 ── */
+    h += gearSetSectionHtml(slot, it, d.equipped);
 
     /* ── 비교 카드: 현재 장착(왼쪽) vs 선택 장비(오른쪽) — 미장착 장비를 열었을 때 ── */
     if (!d.equipped) {
@@ -2969,6 +3267,7 @@
       var curCp = combatPowerIf(slot, curItemForCalc), selCp = combatPowerIf(slot, it);
       h += '<div class="gd-drow cp"><span class="dl">전투력(CP)</span>' +
         '<em>' + fmt(curCp) + '</em><i>→</i><em>' + fmt(selCp) + '</em>' + gdDeltaHtml(selCp - curCp, '') + '</div>';
+      h += setCompareRowHtml(slot, it, hasCur ? cur : null);    // v2.10 세트 피스 증감
       h += '</div>';
 
       /* 비교 결과 바로 아래 — 한 번의 탭으로 바로 교체 착용 */
@@ -3048,18 +3347,18 @@
   }
 
   function heroMaxHp() {
-    return Math.round((80 + g.hpLv * 25 + g.lv * 15 + gearHp()) * heroClass().hpMult * (1 + dexBonus().hp));
+    return Math.round((80 + g.hpLv * 25 + g.lv * 15 + gearHp()) * heroClass().hpMult * (1 + dexBonus().hp) * (1 + setBonus().hpPct));
   }
   function petAtkBonus() { return g.pet.owned ? 0.06 * g.pet.lv * petEvoSpec().atk : 0; }
   function atkPower() {
     var base = (8 + g.atkLv * 4 + g.lv * 2 + gearAtk()) * heroClass().atkMult;
     if (buffOn()) base *= 2;
-    var out = Math.round(base * (1 + petAtkBonus()) * (1 + dexBonus().atk));
+    var out = Math.round(base * (1 + petAtkBonus()) * (1 + dexBonus().atk) * (1 + setBonus().atkPct));
     if (gm.atk10) out *= GM_ATK_MULT;   // 👑 GM 전용: 공격력 10배 (세션 한정)
     return out;
   }
   function critChance() {
-    return Math.min(70, Math.round((8 + g.critLv * 3 + gearCrit() + petCrit() + dexBonus().crit + heroClass().critBonus) * 10) / 10);
+    return Math.min(85, Math.round((8 + g.critLv * 3 + gearCrit() + petCrit() + dexBonus().crit + heroClass().critBonus + setBonus().critPct) * 10) / 10);
   }
   function goldBonus() {
     return (1 + g.luckLv * 0.06 + gearGold() / 100 + dexBonus().gold) * (buffOn() ? 2 : 1);
@@ -3191,6 +3490,8 @@
 
   /* ── 3) 궁극기(필살기) ─────────────────────────────────── */
   var ult = { g: 0 };
+  /* v2.10 세트 효과 상태 — 그림자 돌진 시각 · 폭풍 관통 화살 타수 */
+  var setDashAt = 0, setPierceCount = 0;
   function ultGauge() { return Math.round(ult.g); }
   function ultReady() { return ult.g >= ULT_MAX && !dead && !!mob; }
   function addUlt(n) {
@@ -7356,6 +7657,7 @@
       else if (cls === 'pet') { size = 13; color = '#C4B5FD'; }
       else if (cls === 'weak') { size = 18; color = '#FF9F1C'; }
       else if (cls === 'gain') { size = 12; color = '#FFC94D'; }
+      else if (cls === 'setfx') { size = 16; color = '#FFB27A'; }
       var y = (cls === 'gain') ? a.y - 3 : a.top + a.h * a.frac * 0.14 + (Math.random() - 0.5) * 8;
       texts.push({
         x: clamp(a.x + (Math.random() - 0.5) * 20, 26, W - 20), y: y,
@@ -7849,6 +8151,84 @@
           ctx.beginPath(); ctx.moveTo(-sl2, 0); ctx.lineTo(sl2, 0); ctx.stroke();
           ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = Math.max(1.2, f.w * 0.22 * a);
           ctx.beginPath(); ctx.moveTo(-sl2 * 0.86, 0); ctx.lineTo(sl2 * 0.86, 0); ctx.stroke();
+          ctx.restore();
+        } else if (f.k === 'setcut') {
+          /* v2.10 그림자 암살자 — 보랏빗 추가 베기 */
+          var ck = 0.35 + 0.65 * easeOut(k), cl = f.r * ck;
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.rot || 0);
+          ctx.globalAlpha = a;
+          ctx.shadowColor = f.c; ctx.shadowBlur = 14; ctx.lineCap = 'round';
+          ctx.strokeStyle = f.c;
+          ctx.lineWidth = f.w * (0.5 + a * 0.5);
+          ctx.beginPath(); ctx.moveTo(-cl, 0); ctx.lineTo(cl, 0); ctx.stroke();
+          ctx.restore();
+        } else if (f.k === 'setwave') {
+          /* v2.10 화염 군주 — 퍼져 나가는 화염 파동 */
+          var wk = easeOut(k);
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          var wg = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * (0.55 + wk));
+          wg.addColorStop(0, A(f.c, 0.45 * a)); wg.addColorStop(1, A(f.c, 0));
+          ctx.fillStyle = wg;
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r * (0.55 + wk), 0, D2R); ctx.fill();
+          for (var wr = 0; wr < 2; wr++) {
+            var wrad = f.r * (0.35 + wk * (1 + wr * 0.4));
+            ctx.globalAlpha = a * (0.85 - wr * 0.35);
+            ctx.strokeStyle = f.c; ctx.lineWidth = Math.max(1.4, f.r * 0.1 * (1 - wk * 0.7));
+            ctx.beginPath(); ctx.ellipse(f.x, f.y, wrad, wrad * 0.42, 0, 0, D2R); ctx.stroke();
+          }
+          ctx.restore();
+        } else if (f.k === 'setstar') {
+          /* v2.10 심연 성좌 — 낙하하는 벌 */
+          var stk = easeOut(k), sr = f.r * (0.45 + stk * 1.2);
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          var sg = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, sr);
+          sg.addColorStop(0, 'rgba(255,255,255,.95)');
+          sg.addColorStop(0.3, A(f.c, 0.9));
+          sg.addColorStop(1, A(f.c, 0));
+          ctx.fillStyle = sg;
+          ctx.beginPath(); ctx.arc(f.x, f.y, sr, 0, D2R); ctx.fill();
+          ctx.strokeStyle = A(f.c, a); ctx.lineWidth = 2;
+          for (var sp = 0; sp < 4; sp++) {
+            var sang = sp * Math.PI / 2 + stk * 0.8, sln = sr * (1.1 + 0.2 * sp);
+            ctx.beginPath();
+            ctx.moveTo(f.x - Math.cos(sang) * sln, f.y - Math.sin(sang) * sln);
+            ctx.lineTo(f.x + Math.cos(sang) * sln, f.y + Math.sin(sang) * sln);
+            ctx.stroke();
+          }
+          ctx.restore();
+        } else if (f.k === 'setpierce') {
+          /* v2.10 폭풍 매 — 꿰뚫는 관통 화살 */
+          var pk = easeOut(k);
+          var px = f.x0 + (f.x1 - f.x0) * pk, py = f.y0 + (f.y1 - f.y0) * pk;
+          var pbk = Math.max(0, pk - 0.32);
+          var pbx = f.x0 + (f.x1 - f.x0) * pbk, pby = f.y0 + (f.y1 - f.y0) * pbk;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0.15, 1 - k);
+          ctx.shadowColor = f.c; ctx.shadowBlur = 16; ctx.lineCap = 'round';
+          ctx.strokeStyle = f.c; ctx.lineWidth = f.w;
+          ctx.beginPath(); ctx.moveTo(pbx, pby); ctx.lineTo(px, py); ctx.stroke();
+          ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = Math.max(1, f.w * 0.35);
+          ctx.beginPath(); ctx.moveTo(pbx, pby); ctx.lineTo(px, py); ctx.stroke();
+          ctx.restore();
+        } else if (f.k === 'setdash') {
+          /* v2.10 그림자 돌진 — 잔상을 남기는 돌진 궤적 */
+          var dk2 = easeOut(k);
+          var dx = f.x + (f.x1 - f.x) * dk2, dy = f.y + (f.y1 - f.y) * dk2;
+          ctx.save();
+          ctx.strokeStyle = f.c; ctx.lineCap = 'round';
+          ctx.shadowColor = f.c; ctx.shadowBlur = 12;
+          for (var dq = 0; dq < 3; dq++) {
+            ctx.globalAlpha = a * (0.55 - dq * 0.15);
+            ctx.lineWidth = Math.max(1, 5 - dq * 1.4);
+            ctx.beginPath();
+            ctx.moveTo(f.x, f.y + dq * 4);
+            ctx.lineTo(dx, dy + dq * 2);
+            ctx.stroke();
+          }
           ctx.restore();
         } else if (f.k === 'slash') {
           var sweep = 0.45 + 0.55 * easeOut(k);
@@ -9058,6 +9438,33 @@
       raf(frame);
     }
 
+    /* v2.10 세트 효과 전용 연출 — 세트별 고유 이펙트 */
+    function setFx(kind, color, list) {
+      var vs = (list && list.length) ? list : [];
+      if (!vs.length) { var mv = mainView(); if (mv) vs = [mv.m]; }
+      for (var i = 0; i < vs.length; i++) {
+        var v = viewOf(vs[i]);
+        if (!v) continue;
+        var x = vX(v), y = vMid(v), hh = vH(v), gy = vY(v);
+        if (kind === 'setwave') {
+          fx.push({ k: 'setwave', x: x, y: y, r: Math.max(24, hh * 0.62), c: color, t: -i * 0.04, life: 0.5 });
+          if (i === 0) ring3d(x, gy, Math.max(18, hh * 0.42), color, 0.48);
+        } else if (kind === 'setstar') {
+          fx.push({ k: 'setstar', x: x, y: y, r: Math.max(18, hh * 0.42), c: color, t: -i * 0.05, life: 0.5 });
+        } else if (kind === 'setpierce') {
+          fx.push({ k: 'setpierce', x0: heroBaseX() + heroDash(), y0: heroY() - heroH() * 0.55,
+                    x1: x, y1: y, w: Math.max(3, hh * 0.05), c: color, t: -i * 0.03, life: 0.3 });
+        } else if (kind === 'setcut') {
+          fx.push({ k: 'setcut', x: x, y: y, r: hh * 0.72, w: Math.max(2, hh * 0.12), rot: 0.7, c: color, t: 0, life: 0.3 });
+          fx.push({ k: 'setcut', x: x, y: y, r: hh * 0.72, w: Math.max(2, hh * 0.12), rot: -0.7, c: '#F5E6FF', t: -0.04, life: 0.3 });
+        } else if (kind === 'setdash') {
+          fx.push({ k: 'setdash', x: heroBaseX() + heroDash(), y: heroY() - heroH() * 0.5, x1: x, y1: y, c: color, t: 0, life: 0.28 });
+        }
+      }
+      edgeFlash(color, 0.55);
+      shake(4);
+    }
+
     return {
       init: init,
       spawnMob: spawnMob,
@@ -9069,6 +9476,7 @@
       hitHero: hitHero,
       heroAttack: heroAttack,
       petBite: petBite,
+      setFx: setFx,
       skill: skill,
       popup: popup,
       popupAt: popupAt,
@@ -9268,12 +9676,20 @@
     if (!list.length) return 0;
 
     var cls = heroClass();
+    var sb = setBonus();                                             // v2.10 직업별 세트 효과
     var isBasic = !opts.pet && !opts.aoe && !opts.skill && !opts.ult;
     var hits = isBasic ? Math.max(1, cls.hits || 1) : 1;            // v2.9 단검 2연타
-    var critMult = cls.critDmg || 1.8;                              // v2.9 단검 치명 폭발 2.2배
-    var splashN = isBasic ? Math.max(1, cls.splashN || 3) : 3;      // v2.9 궁수 사거리(관통 4명)
+    var critMult = (cls.critDmg || 1.8) + sb.critDmg;               // v2.9 단검 2.2배 · v2.10 세트 치명 피해
+    var splashN = isBasic ? Math.max(1, (cls.splashN || 3) + sb.splashAdd) : 3;   // v2.9 궁수 관통 4명 · v2.10 관통 +1
     var splashK = isBasic ? (cls.splashK || SPLASH) : SPLASH;
-    if (opts.skill || opts.ult) mult *= (1 + (cls.skillBonus || 0)); // v2.9 법사 스킬 피해 +35%
+    if (opts.skill) mult *= (1 + (cls.skillBonus || 0)) * (1 + sb.skillPct);      // v2.9 법사 +35% · v2.10 세트 스킬 피해
+    else if (opts.ult) mult *= (1 + (cls.skillBonus || 0)) * (1 + sb.ultPct);     // v2.10 세트 궁극기 피해
+    /* v2.10 그림자 돌진(4세트) — 4초마다 기본 공격 1회가 크게 터진다 */
+    var dashFired = false;
+    if (isBasic && sb.dash > 0) {
+      var dnow = Date.now();
+      if (dnow >= setDashAt + (sb.dashCd || 4000)) { setDashAt = dnow; mult *= (1 + sb.dash); dashFired = true; }
+    }
 
     var gen0 = waveGen;
     var total = 0, killed = [], swung = [], petTarget = null, anyCrit = false;
@@ -9309,7 +9725,15 @@
         else if (mult > 1) Battle.popupAt(tg.e, (big ? '💥 ' : '') + '-' + fmt(dmg), 'skill');
         else Battle.popupAt(tg.e, (big ? '💥 ' : '') + '-' + fmt(dmg), big ? 'crit' : '');
         Battle.hitEnemy(tg.e, { crit: big, boss: tg.e.boss, splash: tg.k < 1 || em > 1 });
-        if (!opts.pet) addUlt(crit ? ULT_GAIN_CRIT : ULT_GAIN_HIT);
+        /* v2.10 그림자 암살자 6세트 — 치명타에 그림자 추가 베기 */
+        if (crit && sb.shadowCut > 0) {
+          var cut = Math.max(1, Math.round(dmg * sb.shadowCut));
+          tg.e.hp = Math.max(0, tg.e.hp - cut);
+          total += cut;
+          Battle.popupAt(tg.e, '🗡 -' + fmt(cut), 'setfx');
+          Battle.setFx('setcut', '#B49BFF', [tg.e]);
+        }
+        if (!opts.pet) addUlt((crit ? ULT_GAIN_CRIT : ULT_GAIN_HIT) + (crit ? sb.ultGain : 0));
         if (tg.e.hp <= 0 && killed.indexOf(tg.e) < 0) killed.push(tg.e);
       }
     }
@@ -9321,15 +9745,45 @@
     } else {
       if (!opts.fx) Battle.heroAttack(anyCrit ? 'crit' : 'hit', swung);
       if (anyCrit) Battle.flash(0.16);
+      if (dashFired) Battle.setFx('setdash', '#FF5C7A', swung);
       haptic(anyCrit ? 18 : 8);
     }
 
     for (i = 0; i < killed.length; i++) onKill(killed[i]);
 
+    /* v2.10 — 6세트 추가 광역: 화염 파동(검사) · 폭풍 관통 화살(궁수) */
+    if (isBasic && !opts.pet) {
+      if (sb.wave > 0) total += setEffectWave(sb.wave, 'fire', '#FF7A3C', 'setwave', '🔥 ');
+      if (sb.pierceEvery > 0) {
+        setPierceCount = (setPierceCount + 1) % sb.pierceEvery;
+        if (setPierceCount === 0) total += setEffectWave(sb.pierce, 'bolt', '#8BE9FF', 'setpierce', '⚡ ');
+      }
+    }
+
     mob = primaryTarget();
     // 방금 전투로 무리가 통째로 교체됐다면 새 무리의 반격은 없다
     if (!opts.noCounter && !dead && waveGen === gen0 && aliveList().length) counterAttack();
     renderBattle();
+    return total;
+  }
+
+  /* v2.10 세트 효과 광역 피해 — 기본 공격·스킬과 별도로 한 번 더 터지는 추가 타격 */
+  function setEffectWave(ratio, el, color, kind, label) {
+    var list = aliveList();
+    if (!list.length || !(ratio > 0)) return 0;
+    var total = 0, killedList = [], i, dmg, em;
+    for (i = 0; i < list.length; i++) {
+      em = elemMult(el, list[i]);
+      dmg = Math.max(1, Math.round(atkPower() * ratio * em * (0.94 + Math.random() * 0.12)));
+      list[i].hp = Math.max(0, list[i].hp - dmg);
+      total += dmg;
+      Battle.popupAt(list[i], (label || '') + '-' + fmt(dmg), 'setfx');
+      Battle.hitEnemy(list[i], { splash: i > 0 });
+      if (list[i].hp <= 0 && killedList.indexOf(list[i]) < 0) killedList.push(list[i]);
+    }
+    Battle.setFx(kind || 'setwave', color, list);
+    if (raidOn && total > 0) raidAddDamage(total);
+    for (i = 0; i < killedList.length; i++) onKill(killedList[i]);
     return total;
   }
 
@@ -9342,11 +9796,15 @@
       atk += list[1 + Math.floor(Math.random() * (list.length - 1))].atk * 0.55;
     }
     if (gmInvincible()) { pop('heroBox', '무적', 'heal'); return; }   // 👑 GM 무적
-    var dmg = Math.max(1, Math.round(atk - gearDef()));   // 방어구가 피해를 줄인다
+    var dmg = incomingDamage(atk);
     heroHp = Math.max(0, heroHp - dmg);
     pop('heroBox', '-' + fmt(dmg), '');
     Battle.hitHero();
     if (heroHp <= 0) die();
+  }
+  /* v2.10 — 적 공격 1회를 맞았을 때의 피해량 (방어력 · 세트 피해감소 반영) */
+  function incomingDamage(atk) {
+    return Math.max(1, Math.round((atk - gearDef()) * (1 - setBonus().dmgCut)));
   }
 
   function die() {
@@ -9521,6 +9979,15 @@
       Battle.skill('smash', aliveList());
       var dmgS = dealDamage(mult, { fx: true, aoe: true, skill: true, el: SKILL_EL[id] });
       log('🔥 <b>강타</b>' + tag + ' · ' + fmt(dmgS) + ' 피해');
+      save();
+    }
+    /* v2.10 심연 성좌 6세트 — 스킬을 쓸 때마다 추가 유성이 떨어진다 */
+    var sbSk = setBonus();
+    if (sbSk.star > 0) {
+      var starDmg = setEffectWave(mult * sbSk.star, 'dark', '#B49BFF', 'setstar', '☄ ');
+      var logEl = document.getElementById('battleLog');
+      log((logEl ? logEl.innerHTML : '') +
+        '<br>🌟 <b>심연 성좌 · 추가 유성</b> · ' + fmt(starDmg) + ' 피해');
       save();
     }
     renderBattle();
@@ -9930,7 +10397,9 @@
     }
     h += '</div>';
     h += '<div class="hint">직업을 바꾸면 아레나 스프라이트 · 장비창 전신 일러스트 · 공격 모션과 투사체/참격 연출이 즉시 바뀝니다. ' +
-      '직업의 주 무기 계열(대검 · 마법 지팡이 · 장궁 · 쌍단검)과 장착 무기가 일치하면 무기 공격력 +10% 전용 보너스가 붙습니다.</div>';
+      '직업의 주 무기 계열(대검 · 마법 지팡이 · 장궁 · 쌍단검)과 장착 무기가 일치하면 무기 공격력 +10% 전용 보너스가 붙습니다.<br>' +
+      '전용 세트: ' + cls.icon + ' <b>' + GEAR_SETS[SET_BY_CLASS[cls.id]].icon + ' ' + GEAR_SETS[SET_BY_CLASS[cls.id]].name + '</b> — ' +
+      GEAR_SETS[SET_BY_CLASS[cls.id]].tagline + ' (2·4·6세트 효과)</div>';
     return h;
   }
 
@@ -9943,23 +10412,46 @@
   }
 
   function eqSlotHtml(slot) {
-    var it = itemOf(slot), p = plusOf(slot), sd = slotDef(slot);
-    return '<div class="eq-slot' + (p > 0 ? ' up' : '') + '" data-eq-slot="' + slot + '" role="button" tabindex="0" aria-label="' + sd.label + ' ' + escapeHtml(it.name || '') + ' 상세 스탯 보기">' +
+    var it = itemOf(slot), p = plusOf(slot), sd = slotDef(slot), sdef = gearSetDef(it);
+    return '<div class="eq-slot' + (p > 0 ? ' up' : '') + (sdef ? ' setp' : '') + '" data-eq-slot="' + slot + '" role="button" tabindex="0" aria-label="' + sd.label + ' ' + escapeHtml(it.name || '') + ' 상세 스탯 보기">' +
       '<i class="ico eq-ico art-' + gearIcon(slot, it) + '"></i>' +
       '<span class="eq-lb">' + sd.label + '</span>' +
       '<span class="eq-nm">' + escapeHtml(it.name || '-') + '</span>' +
+      (sdef ? '<span class="eq-set" style="color:' + sdef.color + '">' + sdef.icon + ' 세트</span>' : '') +
       '<span class="eq-pl">+' + p + '</span></div>';
   }
   /* v2.9.1 장비 보관함(인벤토리) 한 칸 — 누르면 상세 스탯·비교 창이 열린다 */
   function bagCellHtml(it) {
     var slot = it.slot, p = clampPlus(it.plus);
     var wt = (slot === 'weapon' && it.type && WEAPON_TYPES[it.type]) ? WEAPON_TYPES[it.type] : null;
-    return '<button type="button" class="bag-cell b-' + it.grade + '" data-bag="' + escapeHtml(it.uid) + '" aria-label="' + slotLabel(slot) + ' ' + escapeHtml(it.name) + ' 상세 보기">' +
+    var sdef = gearSetDef(it);
+    return '<button type="button" class="bag-cell b-' + it.grade + (sdef ? ' b-set' : '') + '" data-bag="' + escapeHtml(it.uid) + '" aria-label="' + slotLabel(slot) + ' ' + escapeHtml(it.name) + ' 상세 보기">' +
       '<i class="ico art-' + gearIcon(slot, it) + '"></i>' +
       '<span class="bc-slot">' + slotLabel(slot) + '</span>' +
       (wt ? '<span class="bc-type">' + wt.label + '</span>' : '') +
+      (sdef ? '<span class="bc-set" style="color:' + sdef.color + '">' + sdef.icon + '</span>' : '') +
       '<span class="bc-grade g-' + it.grade + '" title="' + it.grade + '"></span>' +
       '<span class="bc-plus">+' + p + '</span></button>';
+  }
+  /* v2.10 장비 패널 상단 — 지금 활성화된 세트 효과 요약 바 */
+  function setSummaryBarHtml() {
+    var b = setBonus(), i, pips = '';
+    if (!b.def) {
+      return '<div class="set-bar none"><span class="sb-ico">✨</span>' +
+        '<span class="sb-nm">직업별 전용 세트</span>' +
+        '<span class="sb-ef">6피스를 모으면 2 · 4 · 6세트 효과가 열립니다</span></div>';
+    }
+    var on = [];
+    for (i = 0; i < b.tiers.length; i++) on.push(b.tiers[i] + '세트');
+    for (i = 0; i < 6; i++) pips += '<i class="' + (i < b.pieces ? 'on' : '') + '"></i>';
+    return '<div class="set-bar on' + (b.match ? '' : ' mismatch') + '">' +
+      '<span class="sb-ico">' + b.def.icon + '</span>' +
+      '<span class="sb-nm">' + escapeHtml(b.def.name) + '</span>' +
+      '<span class="sb-p">' + b.pieces + '/6</span>' +
+      '<span class="sb-pips">' + pips + '</span>' +
+      '<span class="sb-ef">' + (b.match
+        ? (on.length ? on.join('·') + ' 활성' : '2세트까지 ' + (2 - b.pieces) + '피스 남음')
+        : '직업 불일치 · 효과 미발동') + '</span></div>';
   }
   function statRowHtml(ico, label, val) {
     return '<div class="stat-row"><i class="ico art-' + ico + '" style="width:15px;height:15px"></i>' +
@@ -9977,6 +10469,7 @@
 
     h += '<div class="panel-head"><span class="panel-title">장비 · 합성</span>' +
       '<span class="panel-sub">전투력 ' + fmt(combatPower()) + ' · 🎴 ' + fmt(g.ticket || 0) + '</span></div>';
+    h += setSummaryBarHtml();      // v2.10 직업별 세트 효과 요약
 
     /* ── 1. 장비 합성 (룬석 3개 + 골드 → 상위 등급) ── */
     h += '<div class="cf"><div class="cf-title">장비 합성</div>';
@@ -10122,13 +10615,16 @@
       var rows = lastRolls.slice(0, 10).map(function (r, ri) {
         var canOpen = !!(r.equipped || (r.uid && findBag(r.uid)));
         var stateTxt = r.equipped ? '장착' : (r.stored ? '보관' : '분해 +' + fmt(r.melt || 0));
+        var rsd = (r.setId && GEAR_SETS[r.setId]) ? GEAR_SETS[r.setId] : null;
         return '<div class="r' + (canOpen ? ' clickable' : '') + '"' + (canOpen ? ' data-roll="' + ri + '" role="button" tabindex="0"' : '') + '>' +
           '<b class="g-' + r.grade + '">[' + r.grade + '] ' + escapeHtml(r.name) + '</b>' +
+          (rsd ? '<em class="r-set" style="color:' + rsd.color + '">' + rsd.icon + ' 세트</em>' : '') +
           '<span style="color:var(--muted)">' + slotLabel(r.slot) + ' · ' + stateTxt + (canOpen ? ' <em class="r-go">상세 ›</em>' : '') + '</span></div>';
       }).join('');
       h += '<div class="result-list">' + rows + '</div>';
     }
     h += '<div class="hint">👆 장착 슬롯 · 보석 인벤토리 · 보관함 · 강화 목록 · 소환 결과의 장비를 누르면 상세 스탯과 비교 창이 열립니다<br>' +
+      '세트: 직업별 전용 6피스(무기·투구·갑옷·장갑·부츠·아티팩트) · 2·4·6세트 효과는 그 직업이 착용할 때만 발동<br>' +
       '합성: 룬석 3개 + 골드 → 상위 등급 장비 확정 제작 (I 100% · II 65% · III 40%, 축복의 정수 +15%)<br>' +
       '룬석: 몬스터 처치 12% · 보스 확정 2개 · 층이 높을수록 상위 룬석<br>' +
       '등급: 일반 55% · 고급 28% · 희귀 12% · 영웅 4.5% · 전설 0.5%<br>' +
@@ -10821,6 +11317,8 @@
     var st = g.stage, sc = gr.scale, it, names, name;
     /* v2.9 — 무기 4계열(대검 · 마법 지팡이 · 장궁 · 쌍단검) 중 하나 + 3계열 이상의 부위별 새 장비 */
     if (['weapon', 'helmet', 'armor', 'gloves', 'boots', 'artifact'].indexOf(slot) < 0) slot = 'weapon';
+    /* v2.10 — 전설 등급이면 일정 확률로 현재 직업 전용 세트 피스 등장 */
+    if (gr.g === '전설' && Math.random() < SET_DROP_CHANCE) return setPiece(slot, classSetId());
     if (slot === 'weapon') {
       var wtypes = ['sword', 'staff', 'bow', 'dagger'];
       var wt = wtypes[Math.floor(Math.random() * wtypes.length)];
@@ -10876,6 +11374,7 @@
     var cur = itemOf(slot);
     dexGear(it);                       // v2.6 장비 도감 자동 등록
     var res = { slot: slot, name: it.name, grade: it.grade, main: mainStatText(slot, it), plus: clampPlus(it.plus) };
+    if (it.set && GEAR_SETS[it.set]) res.setId = it.set;      // v2.10 세트 피스 표시
     if (!cur || !cur.name || itemScore(slot, it) > itemScore(slot, cur)) {
       if (cur && cur.name) {
         var oldUid = bagPush(slot, cur);          // 기존 장착 장비는 버리지 않고 보관함으로
@@ -11097,6 +11596,7 @@
 
   function gmBodyHtml() {
     var invLeft = gmInvLeft();
+    var scn = setPieceCounts();
     var h = '';
 
     h += '<div class="gm-sect">01 · 재화 지급</div><div class="gm-grid">' +
@@ -11157,6 +11657,18 @@
       '<button type="button" class="gm-btn' + (g.classId === 'dagger' ? ' on' : '') + '" data-gm="class-dagger">🗡️ 단검 · 어쌔신 <small>' + (g.classId === 'dagger' ? '사용 중 ✓' : '쌍단검') + '</small></button>' +
       '</div>' +
       '<div class="hint" style="margin-top:5px">직업 변경 즉시 아레나 스프라이트 · 장비창 전신 일러스트 · 공격 연출이 바뀝니다.</div>';
+
+    h += '<div class="gm-sect">05-C · 직업별 전용 세트 장비 (v2.10)</div><div class="gm-grid">' +
+      '<button type="button" class="gm-btn gold" data-gm="set-current">✨ 현재 직업 6세트 풀착용 <small>' +
+        heroClass().icon + ' ' + heroClass().name + ' · ' + GEAR_SETS[classSetId()].short + ' 6/6</small></button>' +
+      '<button type="button" class="gm-btn' + (scn.flame ? ' on' : '') + '" data-gm="set-flame">🔥 화염 군주의 맹세 <small>검사 · ' + (scn.flame || 0) + '/6</small></button>' +
+      '<button type="button" class="gm-btn' + (scn.arcana ? ' on' : '') + '" data-gm="set-arcana">🔮 심연 성좌의 비전 <small>법사 · ' + (scn.arcana || 0) + '/6</small></button>' +
+      '<button type="button" class="gm-btn' + (scn.falcon ? ' on' : '') + '" data-gm="set-falcon">🏹 폭풍 매의 추적자 <small>궁수 · ' + (scn.falcon || 0) + '/6</small></button>' +
+      '<button type="button" class="gm-btn' + (scn.shadow ? ' on' : '') + '" data-gm="set-shadow">🗡️ 그림자 암살자의 서약 <small>단검 · ' + (scn.shadow || 0) + '/6</small></button>' +
+      '<button type="button" class="gm-btn" data-gm="set-off">🧹 세트 해제 <small>일반 전설 장비로</small></button>' +
+      '</div>' +
+      '<div class="hint" style="margin-top:5px">세트 효과는 세트의 직업과 현재 직업이 일치할 때만 발동합니다(2·4·6피스). 지금: ' +
+        escapeHtml(setBonusText() || '장착된 세트 없음') + '</div>';
 
     h += '<div class="gm-sect">06 · 헌터 닉네임</div>' +
       '<div class="gm-row"><input class="input" id="gmNameInput" maxlength="8" value="' + escapeHtml(g.heroName) + '" placeholder="닉네임 (예: ' + HERO_NAME_DEFAULT + ')">' +
@@ -11633,6 +12145,57 @@
     return true;
   }
 
+  /* v2.10 GM — 직업별 전용 세트 6피스 장착 / 해제
+     · applySetPieces 는 상태만 바꾸는 순수 함수 (GM·검증 공용) */
+  function applySetPieces(setId) {
+    var def = GEAR_SETS[setId], n = 0, i, it;
+    if (!def) return 0;
+    for (i = 0; i < SLOT_IDS.length; i++) {
+      it = setPiece(SLOT_IDS[i], setId);
+      if (it) { setItem(SLOT_IDS[i], it); n++; }
+    }
+    heroHp = Math.min(heroHp, heroMaxHp());
+    return n;
+  }
+  function gmGrantSet(setId) {
+    var def = GEAR_SETS[setId];
+    if (!gm.authed || !def) return false;
+    var n = applySetPieces(setId);
+    if (!n) return false;
+    save(); renderHud(); renderPanel();
+    gmSetMsg('세트 장비 6피스 장착 · ' + def.icon + ' ' + def.name + ' (' + def.pieces.weapon.name + ' 외 5)');
+    banner('✨ GM · 세트 장비 지급', def.icon + ' ' + def.name + ' 6/6 · ' + (def.cls === g.classId ? '직업 일치' : '직업 불일치'));
+    log('👑 GM · <b>' + def.name + '</b> 6피스 세트 장착 — ' + def.tagline);
+    haptic([10, 24, 14]);
+    if (gm.uiOpen) renderGm();
+    return true;
+  }
+  function gmReleaseSet() {
+    var n = 0, i;
+    for (i = 0; i < SLOT_IDS.length; i++) {
+      var sl = SLOT_IDS[i], cur = itemOf(sl);
+      if (!gearSetDef(cur)) continue;
+      var gr = gradeOf('전설'), base = { grade: '전설', plus: 0 };
+      base.name = (GEAR_NAMES[sl] || ARMOR_NAMES)['전설'][0];
+      if (sl === 'weapon') { base.type = heroClass().weapon; base.atk = Math.round(gr.atk * 0.9); }
+      else if (sl === 'helmet') { base.def = Math.round(gr.def * 0.7); base.hp = Math.round(gr.hp * 0.6); }
+      else if (sl === 'armor') { base.def = gr.def; base.hp = gr.hp; }
+      else if (sl === 'gloves') { base.atk = Math.round(gr.atk * 0.45); base.crit = Math.round(gr.crit * 0.8); }
+      else if (sl === 'boots') { base.hp = Math.round(gr.hp * 0.85); base.def = Math.round(gr.def * 0.55); }
+      else { base.crit = gr.crit; base.gold = gr.gold; }
+      setItem(sl, base);
+      n++;
+    }
+    if (!n) { gmSetMsg('장착 중인 세트 장비가 없습니다.'); return false; }
+    heroHp = Math.min(heroHp, heroMaxHp());
+    save(); renderHud(); renderPanel();
+    gmSetMsg('세트 해제 · ' + n + '부위를 일반 전설 장비로 교체했습니다.');
+    banner('🧹 세트 해제', n + '부위를 일반 전설 장비로 교체');
+    log('👑 GM · 세트 해제 — ' + n + '부위를 일반 전설 장비로 교체했습니다.');
+    if (gm.uiOpen) renderGm();
+    return true;
+  }
+
   function gmResetSave() {
     if (!gm.resetArmed) {
       gm.resetArmed = true;
@@ -11715,6 +12278,9 @@
     if (act === 'name-set') { gmNameSet(); return true; }
     if (act === 'name-reset') { gmNameSet(HERO_NAME_DEFAULT); return true; }
     if (act.indexOf('class-') === 0) { gmSetClass(act.slice(6)); return true; }
+    if (act === 'set-current') { gmGrantSet(classSetId()); return true; }
+    if (act === 'set-off') { gmReleaseSet(); return true; }
+    if (act.indexOf('set-') === 0 && GEAR_SETS[act.slice(4)]) { gmGrantSet(act.slice(4)); return true; }
     if (act === 'reset-save') { gmResetSave(); return true; }
     if (act === 'exit-gm') { gmExitToNormal(); return true; }
     return false;
@@ -12460,6 +13026,33 @@
       gearCount: function () { return GEAR_COUNT; },
       gearNames: function () { return GEAR_NAMES; },
       weaponTypes: function () { return WEAPON_TYPES; },
+      /* v2.10 직업별 전용 세트 장비 */
+      gearSets: function () { return GEAR_SETS; },
+      setIds: function () { return SET_IDS.slice(); },
+      setTiers: function () { return SET_TIERS.slice(); },
+      setPieceCount: function () { return SET_PIECE_COUNT; },
+      setPiece: setPiece,
+      setPieceCounts: setPieceCounts,
+      setCountAfter: setCountAfter,
+      activeSetInfo: activeSetInfo,
+      setBonus: setBonus,
+      setBonusText: setBonusText,
+      setTierText: setTierText,
+      classSetId: classSetId,
+      gearSetDef: gearSetDef,
+      setSummaryBarHtml: setSummaryBarHtml,
+      gearSetSectionHtml: gearSetSectionHtml,
+      setCompareRowHtml: setCompareRowHtml,
+      setEffectWave: setEffectWave,
+      incomingDamage: incomingDamage,
+      equipSet: function (setId) {
+        var n = applySetPieces(setId);
+        if (!n) return 0;
+        save(); renderHud(); renderPanel();
+        return n;
+      },
+      gmGrantSet: gmGrantSet,
+      gmReleaseSet: gmReleaseSet,
       gearIcon: gearIcon,
       itemOf: itemOf,
       setItem: setItem,
@@ -12526,6 +13119,8 @@
       summonBoss: gmSummonBoss,
       toggleInvincible: gmToggleInvincible,
       toggleAtk10: gmToggleAtk10,
+      setGrant: gmGrantSet,
+      releaseSet: gmReleaseSet,
       enhanceAll: gmEnhanceAll,
       skillAll: gmSkillAll,
       resetSave: gmResetSave,
