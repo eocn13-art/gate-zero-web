@@ -1094,9 +1094,11 @@
   .set-bar .sb-pips i{width:9px;height:4px;border-radius:2px;background:rgba(255,255,255,.14)}
   .set-bar .sb-pips i.on{background:var(--gold);box-shadow:0 0 6px rgba(255,201,77,.7)}
   .eq-slot.setp{border-color:rgba(242,178,74,.62);box-shadow:inset 0 0 14px rgba(242,178,74,.16)}
-  .eq-slot .eq-set{font-size:6.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+  .eq-slot .eq-set{font-size:6.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap;
+    max-width:100%;overflow:hidden;text-overflow:ellipsis}
   .bag-cell.b-set{box-shadow:inset 0 0 12px rgba(255,201,77,.28),0 0 9px rgba(255,201,77,.2)}
-  .bag-cell .bc-set{position:absolute;left:2px;bottom:2px;font-size:7px;line-height:1;text-shadow:0 1px 2px #000}
+  .bag-cell .bc-set{position:absolute;left:2px;bottom:2px;font-size:6.5px;font-weight:900;line-height:1;
+    text-shadow:0 1px 2px #000;max-width:calc(100% - 4px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   /* 상세 모달 — 세트 효과 섹션 */
   .gd-set{border:1px solid rgba(242,178,74,.4);border-radius:9px;padding:8px 9px;margin-top:4px;
     background:linear-gradient(180deg,rgba(255,180,120,.08),rgba(0,0,0,.35))}
@@ -1984,7 +1986,7 @@
   var SET_DROP_CHANCE = 0.18;          // 전설 소환 시 현재 직업 세트 피스 등장 확률
   var GEAR_SETS = {
     flame: {
-      id: 'flame', cls: 'warrior', name: '화염 군주의 맹세', short: '화염 군주',
+      id: 'flame', cls: 'warrior', name: '화염 군주의 맹세', short: '화염 군주', badge: '화염 군주',
       icon: '🔥', color: '#FF7A3C',
       tagline: '화염 대검과 판금으로 전열을 통째로 태우는 검사 전용 세트',
       pieces: {
@@ -2002,7 +2004,7 @@
       }
     },
     arcana: {
-      id: 'arcana', cls: 'mage', name: '심연 성좌의 비전', short: '심연 성좌',
+      id: 'arcana', cls: 'mage', name: '심연 성좌의 비전', short: '심연 성좌', badge: '심연 성좌',
       icon: '🔮', color: '#B49BFF',
       tagline: '심연의 별빛을 끌어내 스킬을 연쇄로 터뜨리는 법사 전용 세트',
       pieces: {
@@ -2020,7 +2022,7 @@
       }
     },
     falcon: {
-      id: 'falcon', cls: 'archer', name: '폭풍 매의 추적자', short: '폭풍 매',
+      id: 'falcon', cls: 'archer', name: '폭풍 매의 추적자', short: '폭풍 매', badge: '폭풍 매',
       icon: '🏹', color: '#35E3A5',
       tagline: '폭풍을 등에 업고 사거리 밖에서 꿰뚫는 궁수 전용 세트',
       pieces: {
@@ -2038,7 +2040,7 @@
       }
     },
     shadow: {
-      id: 'shadow', cls: 'dagger', name: '그림자 암살자의 서약', short: '그림자 암살자',
+      id: 'shadow', cls: 'dagger', name: '그림자 암살자의 서약', short: '그림자 암살자', badge: '그림자',
       icon: '🗡️', color: '#FF5C7A',
       tagline: '그림자에 녹아들어 급소만 긁어내는 단검 전용 세트',
       pieces: {
@@ -10417,7 +10419,7 @@
       '<i class="ico eq-ico art-' + gearIcon(slot, it) + '"></i>' +
       '<span class="eq-lb">' + sd.label + '</span>' +
       '<span class="eq-nm">' + escapeHtml(it.name || '-') + '</span>' +
-      (sdef ? '<span class="eq-set" style="color:' + sdef.color + '">' + sdef.icon + ' 세트</span>' : '') +
+      (sdef ? '<span class="eq-set" style="color:' + sdef.color + '">' + sdef.icon + ' ' + (sdef.badge || '세트') + '</span>' : '') +
       '<span class="eq-pl">+' + p + '</span></div>';
   }
   /* v2.9.1 장비 보관함(인벤토리) 한 칸 — 누르면 상세 스탯·비교 창이 열린다 */
@@ -10428,8 +10430,8 @@
     return '<button type="button" class="bag-cell b-' + it.grade + (sdef ? ' b-set' : '') + '" data-bag="' + escapeHtml(it.uid) + '" aria-label="' + slotLabel(slot) + ' ' + escapeHtml(it.name) + ' 상세 보기">' +
       '<i class="ico art-' + gearIcon(slot, it) + '"></i>' +
       '<span class="bc-slot">' + slotLabel(slot) + '</span>' +
-      (wt ? '<span class="bc-type">' + wt.label + '</span>' : '') +
-      (sdef ? '<span class="bc-set" style="color:' + sdef.color + '">' + sdef.icon + '</span>' : '') +
+      (sdef ? '<span class="bc-type bc-set" style="color:' + sdef.color + '">' + sdef.icon + ' ' + (sdef.badge || '세트') + '</span>'
+        : (wt ? '<span class="bc-type">' + wt.label + '</span>' : '')) +
       '<span class="bc-grade g-' + it.grade + '" title="' + it.grade + '"></span>' +
       '<span class="bc-plus">+' + p + '</span></button>';
   }
@@ -10618,7 +10620,7 @@
         var rsd = (r.setId && GEAR_SETS[r.setId]) ? GEAR_SETS[r.setId] : null;
         return '<div class="r' + (canOpen ? ' clickable' : '') + '"' + (canOpen ? ' data-roll="' + ri + '" role="button" tabindex="0"' : '') + '>' +
           '<b class="g-' + r.grade + '">[' + r.grade + '] ' + escapeHtml(r.name) + '</b>' +
-          (rsd ? '<em class="r-set" style="color:' + rsd.color + '">' + rsd.icon + ' 세트</em>' : '') +
+          (rsd ? '<em class="r-set" style="color:' + rsd.color + '">' + rsd.icon + ' ' + (rsd.badge || '세트') + ' 세트</em>' : '') +
           '<span style="color:var(--muted)">' + slotLabel(r.slot) + ' · ' + stateTxt + (canOpen ? ' <em class="r-go">상세 ›</em>' : '') + '</span></div>';
       }).join('');
       h += '<div class="result-list">' + rows + '</div>';
