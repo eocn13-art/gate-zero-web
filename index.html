@@ -7305,18 +7305,6 @@
       rg.addColorStop(1, 'rgba(120,60,220,0)');
       ctx.fillStyle = rg;
       ctx.fillRect(0, 0, W, H);
-      if (k < 0.55) {
-        ctx.save();
-        ctx.globalAlpha = Math.min(1, (0.55 - k) / 0.2);
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.font = '900 ' + Math.round(H * 0.11) + 'px "Black Han Sans", sans-serif';
-        ctx.fillStyle = '#F3EAFF';
-        ctx.shadowColor = '#B49BFF';
-        ctx.shadowBlur = 18;
-        ctx.fillText(ultFx.name, W * 0.5, H * 0.42);
-        ctx.restore();
-      }
     }
 
     /* ══════════════════════════════════════════════════════════
