@@ -1,6 +1,9 @@
 /* 게이트 제로 — 오프라인 캐시 (PWA 전용)
-   내용을 바꿀 때는 CACHE 이름의 버전을 올리세요. 그러지 않으면 예전 페이지가 계속 보입니다. */
-const CACHE = 'gate-zero-v3.1.2-perf';
+   내용을 바꿀 때는 CACHE 이름의 버전을 올리세요. 그러지 않으면 예전 페이지가 계속 보입니다.
+   v3.1.3 — network-first(cache: 'no-store') 로 전환: 온라인일 때는 항상 새 페이지를 받고,
+   오프라인일 때만 캐시로 폴백한다. 구버전 index.html 이 캐시에 남아 “게임이 멈춘 옛 코드”가
+   계속 도는 일을 막는다. */
+const CACHE = 'gate-zero-v3.1.3-pace';
 const ASSETS = [
   './',
   './index.html',
@@ -30,32 +33,17 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // 페이지(HTML)는 항상 새 것을 먼저 받는다 — 게임을 고치면 바로 반영되도록
-  const isDoc = event.request.mode === 'navigate' ||
-    url.pathname === '/' || url.pathname.endsWith('/index.html');
-  if (isDoc) {
-    event.respondWith(
-      fetch(event.request)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put('./index.html', copy));
-          return res;
-        })
-        .catch(() => caches.match('./index.html'))
-    );
-    return;
-  }
-  // 나머지(아이콘·CSS·JS)는 캐시 우선 — 오프라인에서도 뜨도록
+  /* 모든 같은-출처 요청: 네트워크 우선(HTTP 캐시도 무시) → 성공하면 캐시 갱신, 실패(오프라인) 시 캐시 폴백 */
   event.respondWith(
-    caches.match(event.request).then((hit) => {
-      if (hit) return hit;
-      return fetch(event.request)
-        .then((res) => {
+    fetch(event.request, { cache: 'no-store' })
+      .then((res) => {
+        if (res && res.ok) {
           const copy = res.clone();
           caches.open(CACHE).then((cache) => cache.put(event.request, copy));
-          return res;
-        })
-        .catch(() => caches.match('./index.html'));
-    })
+        }
+        return res;
+      })
+      .catch(() => caches.match(event.request, { ignoreSearch: true })
+        .then((hit) => hit || caches.match('./index.html')))
   );
 });
