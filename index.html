@@ -2166,7 +2166,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
      1. 기본 상수
      ══════════════════════════════════════════════════════════ */
   var SAVE_KEY = 'rpg_save_v1';          // 기존 저장 데이터와 호환 유지 (키 변경 금지)
-  var VERSION = '3.1.0';
+  var VERSION = '3.1.1';
 
   /* ── 진동(haptic) — 사용자가 화면을 한 번 만진 뒤에만 울린다.
      만지기 전에 호출하면 브라우저가 콘솔 에러를 남기므로 막아 둔다. */
@@ -11608,7 +11608,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
                   weapon: null, weaponType: 'sword',
                   weaponMat: null, armorMat: null, trimMat: null, glowSprite: null, glowLight: null,
                   auraRing: null, setRing: null, setBeam: null, maxRays: null, shieldMesh: null,
-                  domeMesh: null, ringCounter: null, staffOrb: null, orbs: [], lastGearSig: '' };
+                  domeMesh: null, ringCounter: null, staffOrb: null, orbs: [], lastGearSig: '',
+                  capeSegs: [], scarfSegs: [] };
     var pet3 = { grp: null, species: '', evo: -1, x: -1.4, z: 5, rot: 0, biteT: 0, biteTarget: null, breathT: 0, parts: {}, kind: '' };
     var cam = { pos: null, look: null, baseX: 0, baseY: 13.2, baseZ: 11.6, yaw: 0, zoom: 1, zoomSmooth: 1,
                 zoomDisp: 1, fxZoom: 1, fxZoomUntil: 0, fxYaw: 0, shake: 0, seq: 0 };
@@ -11655,6 +11656,11 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       GEO.torus = new T.TorusGeometry(1, 0.045, 6, 32);
       GEO.torusThick = new T.TorusGeometry(1, 0.09, 8, 36);
       GEO.hemi = new T.SphereGeometry(1, 16, 10, 0, D2R, 0, Math.PI / 2);
+      /* v3.1.1 — 헌터 입체 조형용 기본형 (캡슐·돔·곡면 셸) */
+      GEO.capsule = new T.CapsuleGeometry(0.5, 1, 4, 12);
+      GEO.dome = new T.SphereGeometry(0.5, 14, 9, 0, D2R, 0, Math.PI * 0.56);
+      GEO.shell = new T.CylinderGeometry(0.5, 0.5, 1, 16, 1, true, -0.66, 1.32);
+      GEO.shellBack = new T.CylinderGeometry(0.5, 0.5, 1, 16, 1, true, Math.PI - 0.95, 1.9);
       _v1 = new T.Vector3(); _v2 = new T.Vector3(); _v3 = new T.Vector3(); _q1 = new T.Quaternion();
     }
     function basicMat(color, opacity, additive, side) {
@@ -11931,6 +11937,94 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
          궁수: 레인저 후드 · 망토 · 화살통 · 곡선 장궁+화살
          단검: 어새신 복면/후드 · 스플릿 망토 · 쌍수 곡도
        ══════════════════════════════════════════════════════════ */
+    /* ══════════════════════════════════════════════════════════
+       v3.1.1 — 헌터 입체 조형 헬퍼 (지오메트리 캐시)
+         · Lathe(테이퍼 곡면) · 베벨 Extrude · CatmullRom Tube
+       ══════════════════════════════════════════════════════════ */
+    var HGEO = {};
+    function hLathe(key, pts, seg, phiStart, phiLen) {
+      if (!HGEO[key]) {
+        var lv = [];
+        for (var i = 0; i < pts.length; i++) lv.push(new T.Vector2(pts[i][0], pts[i][1]));
+        HGEO[key] = new T.LatheGeometry(lv, seg || 18, phiStart === undefined ? 0 : phiStart, phiLen === undefined ? D2R : phiLen);
+      }
+      return HGEO[key];
+    }
+    function hExtrude(key, pts, depth, bevel) {
+      if (!HGEO[key]) {
+        var sh = new T.Shape();
+        sh.moveTo(pts[0][0], pts[0][1]);
+        for (var i = 1; i < pts.length; i++) sh.lineTo(pts[i][0], pts[i][1]);
+        sh.closePath();
+        var b = bevel === undefined ? 0.015 : bevel;
+        var geo = new T.ExtrudeGeometry(sh, { depth: depth || 0.04, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelSegments: 2, curveSegments: 4, steps: 1 });
+        geo.translate(0, 0, -(depth || 0.04) / 2);
+        HGEO[key] = geo;
+      }
+      return HGEO[key];
+    }
+    function hTube(key, pts, radius, seg, radial) {
+      if (!HGEO[key]) {
+        var tv = [];
+        for (var i = 0; i < pts.length; i++) tv.push(new T.Vector3(pts[i][0], pts[i][1], pts[i][2]));
+        HGEO[key] = new T.TubeGeometry(new T.CatmullRomCurve3(tv), seg || 28, radius || 0.04, radial || 6, false);
+      }
+      return HGEO[key];
+    }
+
+    /* ── v3.1.1 성능: 같은 관절 안에서 같은 재질의 메쉬를 하나로 합쳐 draw call 을 줄인다 ── */
+    function bakeJointMeshes(root) {
+      var i, j;
+      for (i = 0; i < root.children.length; i++) {
+        if (root.children[i].isGroup) bakeJointMeshes(root.children[i]);
+      }
+      var buckets = {}, order = [];
+      for (i = 0; i < root.children.length; i++) {
+        var o = root.children[i];
+        if (!o.isMesh || o.userData.keep || !o.geometry) continue;
+        var key = o.material.uuid;
+        if (!buckets[key]) { buckets[key] = []; order.push(key); }
+        buckets[key].push(o);
+      }
+      for (i = 0; i < order.length; i++) {
+        var list = buckets[order[i]];
+        if (list.length < 2) continue;
+        var pos = [], nor = [], uv = [], shadow = false;
+        for (j = 0; j < list.length; j++) {
+          var m = list[j];
+          var gm = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+          m.updateMatrix();
+          gm.applyMatrix4(m.matrix);
+          var pa = gm.attributes.position.array, na = gm.attributes.normal ? gm.attributes.normal.array : null;
+          var ua = gm.attributes.uv ? gm.attributes.uv.array : null;
+          for (var k = 0; k < pa.length; k++) pos.push(pa[k]);
+          if (na) for (k = 0; k < na.length; k++) nor.push(na[k]); else for (k = 0; k < pa.length; k++) nor.push(0);
+          var vcount = pa.length / 3;
+          if (ua) for (k = 0; k < ua.length; k++) uv.push(ua[k]); else for (k = 0; k < vcount * 2; k++) uv.push(0);
+          if (m.castShadow) shadow = true;
+          gm.dispose();
+        }
+        var geo = new T.BufferGeometry();
+        geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+        geo.setAttribute('normal', new T.Float32BufferAttribute(nor, 3));
+        geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+        var merged = new T.Mesh(geo, list[0].material);
+        merged.castShadow = shadow;
+        for (j = 0; j < list.length; j++) root.remove(list[j]);
+        root.add(merged);
+      }
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       v3.1.1 — 헌터 입체형 3D 조형 (직업 4종)
+         · 각진 박스 탈피: Lathe 테이퍼 몸통 · 구형 관절 · 플레이트 셸
+         · 머리: 둥근 두상 + 턱선 + 발광 눈 + 직업별 입체 투구/후드/고깔모자
+         · 상체: 잘록한 허리·넓은 가슴 테이퍼 흉갑 + 2겹 곡면 견갑 + 벨트·테살
+         · 팔·다리: 상완-팔꿈치-전완-건틀릿 / 허벅지-무릎-정강이-부츠 곡면 관절
+         · 망토·스카프: 다단 곡면 세그먼트가 바람에 펄럭임(updateHero 애니)
+         · 4직업 실루엣: 검사 대검+곡면 방패 · 법사 고깔모자+로브+지팡이+궤도 오브
+                         궁수 후드+화살통+리커브 장궁 · 단검 복면+긴 스카프+쌍곡도
+       ══════════════════════════════════════════════════════════ */
     function buildHeroModel(cls) {
       hero3.cls = cls;
       if (hero3.grp) { scene.remove(hero3.grp); hero3.grp.traverse(function (o) { if (o.material && o.material.dispose && !o.userData.sharedMat) o.material.dispose(); }); }
@@ -11938,250 +12032,507 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       var accent = new T.Color(c.color || '#FF7A3C');
       var grp = new T.Group();
       var body = new T.Group(); grp.add(body);
-      var armorMat = stdMat(0x33405a, { rough: 0.38, metal: 0.72, emissive: 0x000000, ei: 0 });
-      var plate2 = stdMat(0x1e2739, { rough: 0.48, metal: 0.6 });
-      var darkMat = stdMat(0x121826, { rough: 0.82, metal: 0.16 });
-      var trimMat = stdMat(accent, { rough: 0.4, metal: 0.45, emissive: accent, ei: 0.75 });
-      var skinMat = stdMat(0xd6ad8a, { rough: 0.85 });
-      var leatherMat = stdMat(0x4a3324, { rough: 0.8 });
-      var goldMat = stdMat(0xd9a441, { rough: 0.3, metal: 0.9, emissive: 0xd9a441, ei: 0.3 });
-      var clothMat = stdMat(accent.clone().multiplyScalar(0.42), { rough: 0.9, emissive: accent, ei: 0.18 });
-      var capeMat = stdMat(accent.clone().multiplyScalar(0.34), { rough: 0.92, emissive: accent, ei: 0.12 });
-      capeMat.side = T.DoubleSide;
-      var eyeMat = new T.MeshBasicMaterial({ color: accent.clone().lerp(new T.Color(0xffffff), 0.4) });
+
+      /* ── 머티리얼 팔레트 (양면 셸 허용 · 곡면 조명용) ────── */
+      var armorMat = stdMat(0x4e6088, { rough: 0.42, metal: 0.55, emissive: 0x05080f, ei: 0.25 }); armorMat.side = T.DoubleSide;
+      var plate2 = stdMat(0x2b3854, { rough: 0.52, metal: 0.45, emissive: 0x04060c, ei: 0.2 }); plate2.side = T.DoubleSide;
+      var darkMat = stdMat(0x11172a, { rough: 0.86, metal: 0.14 }); darkMat.side = T.DoubleSide;
+      var trimMat = stdMat(accent, { rough: 0.4, metal: 0.5, emissive: accent, ei: 0.75 }); trimMat.side = T.DoubleSide;
+      var skinMat = stdMat(0xd8b08e, { rough: 0.86 });
+      var leatherMat = stdMat(0x4a3324, { rough: 0.82 }); leatherMat.side = T.DoubleSide;
+      var leather2 = stdMat(0x31231a, { rough: 0.86 }); leather2.side = T.DoubleSide;
+      var goldMat = stdMat(0xd9a441, { rough: 0.3, metal: 0.9, emissive: 0xd9a441, ei: 0.3 }); goldMat.side = T.DoubleSide;
+      var steelMat = stdMat(0xd2dcec, { rough: 0.26, metal: 0.8 });
+      var clothMat = stdMat(accent.clone().multiplyScalar(0.42), { rough: 0.9, emissive: accent, ei: 0.18 }); clothMat.side = T.DoubleSide;
+      var capeMat = stdMat(accent.clone().multiplyScalar(0.34), { rough: 0.92, emissive: accent, ei: 0.12 }); capeMat.side = T.DoubleSide;
+      var darkCloth = stdMat(0x1b2338, { rough: 0.88, emissive: accent, ei: 0.07 }); darkCloth.side = T.DoubleSide;
+      var eyeMat = new T.MeshBasicMaterial({ color: accent.clone().lerp(new T.Color(0xffffff), 0.45) });
+      var woodMat = stdMat(0x35283f, { rough: 0.62, metal: 0.28 });
+      var hairMat = stdMat(0x8d87ad, { rough: 0.88 });
       var weaponMat = null, staffOrb = null;
       var weapon = new T.Group();
       var orbsList = [];
+      var capeSegs = [], scarfSegs = [];
 
       function put(parent, geo, mat, sx, sy, sz, x, y, z) {
         var m = new T.Mesh(geo, mat); m.scale.set(sx, sy, sz); m.position.set(x, y, z);
-        m.castShadow = (sx * sy * sz > 0.12);   /* v3.1 — 큰 파츠만 그림자 (성능) */
+        m.castShadow = (sx * sy * sz > 0.12);
         parent.add(m); return m;
       }
       function joint(parent, x, y, z) { var q = new T.Group(); q.position.set(x, y, z); parent.add(q); return q; }
       function tilt(m, rx, ry, rz) { m.rotation.set((rx || 0) + m.rotation.x, (ry || 0) + m.rotation.y, (rz || 0) + m.rotation.z); return m; }
+      function spin(m, rx, ry, rz) { m.rotation.set(rx || 0, ry || 0, rz || 0); return m; }
 
-      /* ── 골반 · 허리 ─────────────────────────────────────── */
-      put(body, GEO.box, plate2, 0.42, 0.2, 0.28, 0, 0.96, 0);
-      put(body, GEO.box, leatherMat, 0.46, 0.1, 0.31, 0, 1.03, 0);
-      put(body, GEO.box, trimMat, 0.12, 0.11, 0.05, 0, 1.03, 0.165);
+      /* 직업별 재질 배분 */
+      var PAL = {
+        warrior: { torso: armorMat, abdomen: plate2, thigh: plate2, cuisse: armorMat, greave: armorMat, shell: armorMat, knee: plate2, boot: leather2, toe: armorMat, arm: plate2, fore: armorMat, hand: leatherMat, pauldron: armorMat },
+        mage:    { torso: clothMat, abdomen: clothMat, thigh: clothMat, cuisse: clothMat, greave: clothMat, shell: clothMat, knee: clothMat, boot: leather2, toe: trimMat, arm: clothMat, fore: clothMat, hand: clothMat, pauldron: clothMat },
+        archer:  { torso: leatherMat, abdomen: leather2, thigh: leather2, cuisse: leatherMat, greave: leatherMat, shell: leatherMat, knee: leather2, boot: leather2, toe: leather2, arm: clothMat, fore: leatherMat, hand: leatherMat, pauldron: leatherMat },
+        dagger:  { torso: darkCloth, abdomen: darkCloth, thigh: darkCloth, cuisse: plate2, greave: plate2, shell: plate2, knee: plate2, boot: darkCloth, toe: trimMat, arm: darkCloth, fore: plate2, hand: leather2, pauldron: plate2 }
+      }[cls] || {};
+      if (!PAL.torso) PAL = { torso: armorMat, abdomen: plate2, thigh: plate2, cuisse: armorMat, greave: armorMat, shell: armorMat, knee: plate2, boot: leather2, toe: armorMat, arm: plate2, fore: armorMat, hand: leatherMat, pauldron: armorMat };
 
-      /* ── 다리: 허벅지 → 무릎(shin) → 정강이 → 부츠 ─────── */
+      /* ══════════ 골반 · 허리 ══════════ */
+      var hipGeo = hLathe('hip', [[0.30, 0], [0.46, 0.15], [0.50, 0.45], [0.46, 0.78], [0.40, 1.0]], 12);
+      put(body, hipGeo, plate2, 0.42, 0.27, 0.31, 0, 0.78, 0);
+      /* 허리 벨트 · 버클 (원환 + 팔면체 버클) */
+      put(body, GEO.torusThick, leatherMat, 0.215, 0.165, 0.52, 0, 1.035, 0).rotation.x = Math.PI / 2;
+      put(body, GEO.oct, goldMat, 0.115, 0.125, 0.07, 0, 1.04, 0.158);
+      put(body, GEO.sph, trimMat, 0.055, 0.055, 0.05, 0, 1.04, 0.192);
+      /* 테살(허리갑옷) — 베벨 곡면 판 */
+      var tassetGeo = hExtrude('tasset', [[-0.13, 0.34], [0.13, 0.34], [0.115, 0.08], [0.0, -0.08], [-0.115, 0.08]], 0.05, 0.02);
+      function addTasset(ang, x, z, mat, sx, sy) {
+        var m = put(body, tassetGeo, mat, sx || 1, sy || 1, 1, x, 0.705, z);
+        m.rotation.y = ang; m.rotation.x = -0.07;
+        return m;
+      }
+
+      /* ══════════ 다리: 허벅지 → 무릎(관절) → 정강이 → 부츠 ══════════ */
+      var thighGeo = hLathe('thigh', [[0.30, 0], [0.42, 0.12], [0.50, 0.5], [0.48, 0.85], [0.42, 1.0]], 10);
+      var shinGeo = hLathe('shin', [[0.26, 0], [0.36, 0.22], [0.41, 0.5], [0.38, 0.8], [0.30, 1.0]], 10);
       function buildLeg(side) {
         var leg = joint(body, side * 0.15, 0.95, 0);
-        put(leg, GEO.cyl, plate2, 0.2, 0.42, 0.2, 0, -0.21, 0);
-        put(leg, GEO.box, armorMat, 0.16, 0.3, 0.06, 0, -0.2, 0.115);
+        put(leg, GEO.sph, plate2, 0.25, 0.24, 0.25, 0, -0.01, 0);                              // 고관절 구면
+        put(leg, thighGeo, PAL.thigh, 0.235, 0.42, 0.225, 0, -0.42, 0);                        // 허벅지 테이퍼
+        put(leg, GEO.shell, PAL.cuisse, 0.255, 0.29, 0.25, 0, -0.245, -0.005);                 // 허벅지 앞 곡면 갑판
+        put(leg, GEO.torus, goldMat, 0.115, 0.112, 0.32, 0, -0.085, 0).rotation.x = Math.PI / 2; // 허벅지 띠
         var shin = joint(leg, 0, -0.42, 0);
-        put(shin, GEO.cyl, armorMat, 0.165, 0.4, 0.165, 0, -0.2, 0);
-        put(shin, GEO.sph, trimMat, 0.16, 0.15, 0.12, 0, 0.0, 0.09);
-        put(shin, GEO.box, plate2, 0.2, 0.15, 0.34, 0, -0.43, 0.07);
-        put(shin, GEO.box, trimMat, 0.21, 0.05, 0.36, 0, -0.36, 0.07);
+        put(shin, GEO.sph, PAL.knee, 0.19, 0.175, 0.19, 0, 0, 0);                              // 무릎 구형 관절
+        put(shin, GEO.sph, armorMat, 0.155, 0.165, 0.11, 0, 0.005, 0.082);                     // 무릎 보호대(곡면)
+        tilt(put(shin, GEO.cone, goldMat, 0.05, 0.13, 0.05, 0, 0.02, 0.138), Math.PI / 2, 0, 0); // 무릎 돌기
+        put(shin, shinGeo, PAL.greave, 0.20, 0.40, 0.21, 0, -0.42, 0);                         // 정강이 테이퍼
+        put(shin, GEO.shell, PAL.shell, 0.215, 0.31, 0.225, 0, -0.28, -0.002);                 // 정강이 앞 곡면 판
+        put(shin, GEO.torus, trimMat, 0.103, 0.106, 0.32, 0, -0.085, 0).rotation.x = Math.PI / 2;  // 무릎 아래 링
+        put(shin, GEO.torus, goldMat, 0.107, 0.112, 0.36, 0, -0.402, 0).rotation.x = Math.PI / 2;   // 발목 링
+        /* 부츠 — 캡슐 곡면 발 + 앞코 캡 + 밑창 */
+        put(shin, GEO.capsule, PAL.boot, 0.20, 0.32, 0.17, 0, -0.44, 0.065).rotation.x = Math.PI / 2;
+        put(shin, GEO.sph, PAL.toe, 0.155, 0.115, 0.13, 0, -0.46, 0.19);                       // 앞코 캡
+        put(shin, GEO.box, darkMat, 0.195, 0.045, 0.36, 0, -0.505, 0.065);                     // 창(밑창)
         return { leg: leg, shin: shin };
       }
       var LL = buildLeg(-1), LR = buildLeg(1);
 
-      /* ── 몸통 · 흉갑 ─────────────────────────────────────── */
+      /* ══════════ 몸통 · 흉갑 (잘록한 허리 · 넓은 가슴 테이퍼) ══════════ */
       var torso = joint(body, 0, 1.02, 0);
-      put(torso, GEO.cyl, plate2, 0.4, 0.3, 0.3, 0, 0.1, 0);
-      put(torso, GEO.box, armorMat, 0.56, 0.46, 0.36, 0, 0.42, 0);
-      put(torso, GEO.box, armorMat, 0.46, 0.2, 0.4, 0, 0.18, 0);
-      put(torso, GEO.box, trimMat, 0.2, 0.26, 0.05, 0, 0.44, 0.185);
-      put(torso, GEO.box, plate2, 0.58, 0.08, 0.38, 0, 0.63, 0);
+      var waistGeo = hLathe('waist', [[0.34, 0], [0.42, 0.25], [0.47, 0.6], [0.50, 1.0]], 12);
+      var chestGeo = hLathe('chest', [[0.32, 0], [0.42, 0.14], [0.49, 0.42], [0.50, 0.66], [0.47, 0.85], [0.36, 1.0]], 14);
+      put(torso, waistGeo, PAL.abdomen, 0.34, 0.20, 0.26, 0, 0.0, 0);                          // 허리 (잘록)
+      put(torso, chestGeo, PAL.torso, 0.54, 0.50, 0.345, 0, 0.12, 0);                          // 흉갑 (넓은 가슴)
+      if (cls !== 'mage') {
+        put(torso, GEO.sph, PAL.torso, 0.20, 0.19, 0.10, -0.10, 0.455, 0.135);                 // 좌흉판
+        put(torso, GEO.sph, PAL.torso, 0.20, 0.19, 0.10, 0.10, 0.455, 0.135);                  // 우흉판
+        put(torso, GEO.sph, PAL.abdomen, 0.29, 0.075, 0.10, 0, 0.335, 0.122);                  // 복근판 1
+        put(torso, GEO.sph, PAL.abdomen, 0.27, 0.07, 0.095, 0, 0.255, 0.113);                  // 복근판 2
+        put(torso, GEO.sph, PAL.abdomen, 0.24, 0.065, 0.085, 0, 0.185, 0.10);                  // 복근판 3
+      }
+      /* 목 · 고르게(목가리개) — 법사·단검은 가린 목, 궁수·검사는 피부 */
+      put(torso, GEO.cyl, (cls === 'mage' || cls === 'dagger') ? darkMat : skinMat, 0.145, 0.17, 0.145, 0, 0.655, 0);
+      put(torso, GEO.torusThick, trimMat, 0.165, 0.14, 0.36, 0, 0.615, 0).rotation.x = Math.PI / 2;
 
-      /* ── 견갑(어깨) ──────────────────────────────────────── */
+      /* ══════════ 견갑 (곡면 돔 2겹 + 테두리 링) ══════════ */
       var pL = joint(torso, -0.36, 0.62, 0), pR = joint(torso, 0.36, 0.62, 0);
-      put(pL, GEO.sph, armorMat, 0.36, 0.28, 0.38, 0, 0, 0);
-      put(pR, GEO.sph, armorMat, 0.36, 0.28, 0.38, 0, 0, 0);
-      put(pL, GEO.box, armorMat, 0.37, 0.07, 0.4, 0, 0.07, 0);
-      put(pR, GEO.box, armorMat, 0.37, 0.07, 0.4, 0, 0.07, 0);
-      put(pL, GEO.sph, trimMat, 0.11, 0.07, 0.11, 0, 0.17, 0);
-      put(pR, GEO.sph, trimMat, 0.11, 0.07, 0.11, 0, 0.17, 0);
+      function basePauldron(p, side) {
+        put(p, GEO.dome, PAL.pauldron, 0.35, 0.225, 0.38, side * 0.015, -0.03, 0);           // 큰 돔
+        put(p, GEO.dome, plate2, 0.245, 0.16, 0.275, side * 0.035, 0.06, 0);                  // 위층 돔
+        put(p, GEO.torus, goldMat, 0.163, 0.178, 0.34, side * 0.015, -0.038, 0).rotation.x = Math.PI / 2;  // 테두리 링
+        put(p, GEO.torus, trimMat, 0.072, 0.082, 0.26, side * 0.06, 0.122, 0).rotation.x = Math.PI / 2;    // 정수리 링
+      }
+      basePauldron(pL, -1); basePauldron(pR, 1);
 
-      /* ── 팔: 상완(arm) → 팔꿈치(fore) → 손 ──────────────── */
-      var armL = joint(torso, -0.4, 0.58, 0), armR = joint(torso, 0.4, 0.58, 0);
-      function buildArm(arm) {
-        put(arm, GEO.sph, trimMat, 0.2, 0.14, 0.2, 0, 0.0, 0);
-        put(arm, GEO.cyl, armorMat, 0.17, 0.3, 0.17, 0, -0.15, 0);
-        var fore = joint(arm, 0, -0.3, 0);
-        put(fore, GEO.cyl, plate2, 0.15, 0.3, 0.15, 0, -0.15, 0);
-        put(fore, GEO.box, armorMat, 0.17, 0.14, 0.17, 0, -0.26, 0);
-        put(fore, GEO.sph, leatherMat, 0.16, 0.16, 0.16, 0, -0.36, 0);
+      /* ══════════ 팔: 상완 → 팔꿈치(관절) → 전완 → 건틀릿 ══════════ */
+      var armL = joint(torso, -0.40, 0.58, 0), armR = joint(torso, 0.40, 0.58, 0);
+      var foreGeo = hLathe('fore', [[0.30, 0], [0.36, 0.2], [0.44, 0.55], [0.42, 0.82], [0.34, 1.0]], 9);
+      function buildArm(arm, side) {
+        put(arm, GEO.sph, PAL.arm, 0.20, 0.18, 0.20, 0, 0, 0);                                 // 어깨 구면
+        put(arm, GEO.capsule, PAL.arm, 0.155, 0.32, 0.155, 0, -0.15, 0);                       // 상완 캡슐
+        put(arm, GEO.torus, goldMat, 0.075, 0.075, 0.30, 0, -0.265, 0).rotation.x = Math.PI / 2; // 상완 띠
+        var fore = joint(arm, 0, -0.30, 0);
+        put(fore, GEO.sph, plate2, 0.155, 0.15, 0.155, 0, 0, 0);                               // 팔꿈치 구면 관절
+        put(fore, GEO.sph, armorMat, 0.135, 0.13, 0.10, 0, 0.005, -0.085);                     // 팔꿈치 보호대
+        tilt(put(fore, GEO.cone, goldMat, 0.05, 0.14, 0.05, 0, 0.01, -0.14), -Math.PI / 2, 0, 0); // 팔꿈치 가시
+        put(fore, foreGeo, PAL.fore, 0.155, 0.30, 0.155, 0, -0.30, 0);                         // 전완 테이퍼
+        put(fore, GEO.torus, trimMat, 0.078, 0.078, 0.32, 0, -0.075, 0).rotation.x = Math.PI / 2;  // 팔꿈치 아래 링
+        put(fore, GEO.torus, goldMat, 0.066, 0.066, 0.30, 0, -0.245, 0).rotation.x = Math.PI / 2;  // 손목 링
+        put(fore, GEO.capsule, PAL.hand, 0.155, 0.155, 0.16, 0, -0.365, 0.01);                 // 건틀릿 손
+        put(fore, GEO.sph, trimMat, 0.07, 0.06, 0.06, 0, -0.37, 0.078);                        // 손등 장식
         return fore;
       }
-      var foreL = buildArm(armL), foreR = buildArm(armR);
+      var foreL = buildArm(armL, -1), foreR = buildArm(armR, 1);
 
-      /* ── 목 · 머리 ──────────────────────────────────────── */
-      put(torso, GEO.cyl, skinMat, 0.14, 0.12, 0.14, 0, 0.68, 0);
+      /* ══════════ 머리: 둥근 두상 + 턱선 + 귀 + 빛나는 눈 ══════════ */
       var headGrp = joint(torso, 0, 0.76, 0);
-      put(headGrp, GEO.sph, skinMat, 0.34, 0.38, 0.34, 0, 0.14, 0.01);
-      /* 눈 (기본) */
-      put(headGrp, GEO.box, darkMat, 0.07, 0.045, 0.04, -0.075, 0.16, 0.165);
-      put(headGrp, GEO.box, darkMat, 0.07, 0.045, 0.04, 0.075, 0.16, 0.165);
+      put(headGrp, GEO.sph, skinMat, 0.30, 0.33, 0.30, 0, 0.135, 0.012);                       // 두상
+      put(headGrp, GEO.sph, skinMat, 0.235, 0.20, 0.24, 0, 0.055, 0.045);                      // 턱선
+      put(headGrp, GEO.sph, skinMat, 0.055, 0.09, 0.055, -0.148, 0.135, 0.005);                // 귀
+      put(headGrp, GEO.sph, skinMat, 0.055, 0.09, 0.055, 0.148, 0.135, 0.005);
+      put(headGrp, GEO.sph, darkMat, 0.095, 0.072, 0.04, -0.074, 0.155, 0.135);                // 눈두덩 그늘
+      put(headGrp, GEO.sph, darkMat, 0.095, 0.072, 0.04, 0.074, 0.155, 0.135);
+      put(headGrp, GEO.sph, eyeMat, 0.068, 0.042, 0.035, -0.074, 0.152, 0.152);                // 발광 눈
+      put(headGrp, GEO.sph, eyeMat, 0.068, 0.042, 0.035, 0.074, 0.152, 0.152);
+      put(headGrp, GEO.cone, skinMat, 0.05, 0.085, 0.05, 0, 0.115, 0.158).rotation.x = 1.35;   // 코
 
-      /* ── 망토 (뒤) ──────────────────────────────────────── */
-      var cape = joint(torso, 0, 0.62, -0.2);
-      var capeL = put(cape, GEO.box, capeMat, 0.34, 1.02, 0.04, -0.17, -0.5, 0); capeL.rotation.y = 0.32;
-      var capeR = put(cape, GEO.box, capeMat, 0.34, 1.02, 0.04, 0.17, -0.5, 0); capeR.rotation.y = -0.32;
-      put(cape, GEO.box, trimMat, 0.5, 0.05, 0.06, 0, -0.99, 0.02);
-      cape.rotation.x = 0.16;
+      /* ══════════ 망토 루트 (다단 곡면 체인) ══════════ */
+      var cape = joint(torso, 0, 0.63, -0.185);
+      function addCape(widths, mat, opt) {
+        opt = opt || {};
+        var h = opt.h || 0.28, ov = opt.ov || 0.05, bow = opt.bow || 0.62;
+        var cur = cape;
+        for (var i = 0; i < widths.length; i++) {
+          if (i > 0) cur = joint(cur, 0, -h + ov, 0);
+          var w = widths[i];
+          var seg = put(cur, GEO.shellBack, mat, w, h, w * bow, 0, -h / 2 + ov * 0.5, 0);
+          if (opt.shadow && i < 2) seg.castShadow = true;
+          if (i >= 1) capeSegs.push({ j: cur, base: opt.curl || 0.05, amp: opt.amp || 0.07, ph: i * 0.85 });
+        }
+        put(cur, GEO.shellBack, opt.trim || trimMat, widths[widths.length - 1] * 0.985, 0.04, widths[widths.length - 1] * bow * 0.99, 0, -h + ov * 0.5 - 0.005, 0);
+        return cur;
+      }
 
+      /* ══════════════════════════════════════════════════════
+         직업별 입체 조형
+         ══════════════════════════════════════════════════════ */
       if (cls === 'warrior') {
-        /* ⚔️ 검사 — 중갑 투구 · 바이저 · 어깨 스파이크 · 대검 · 방패 */
-        var redCape = stdMat(0x8e2a2a, { rough: 0.9, emissive: 0xb3261e, ei: 0.24 });
-        redCape.side = T.DoubleSide;
-        cape.children[0].material = redCape; cape.children[1].material = redCape; cape.children[2].material = goldMat;
-        /* 헬름 */
-        put(headGrp, GEO.sph, armorMat, 0.44, 0.4, 0.44, 0, 0.2, 0);
-        put(headGrp, GEO.box, darkMat, 0.36, 0.1, 0.08, 0, 0.16, 0.2);
-        put(headGrp, GEO.box, trimMat, 0.08, 0.04, 0.03, -0.09, 0.16, 0.245);
-        put(headGrp, GEO.box, trimMat, 0.08, 0.04, 0.03, 0.09, 0.16, 0.245);
-        put(headGrp, GEO.box, armorMat, 0.74, 0.32, 0.08, 0, 0.08, 0.12);        // 볼가드
-        put(headGrp, GEO.box, plate2, 0.07, 0.22, 0.06, 0, 0.12, 0.22);          // 코가드
-        put(headGrp, GEO.box, trimMat, 0.075, 0.34, 0.56, 0, 0.46, -0.03);       // 투구 볏
-        put(headGrp, GEO.cone, trimMat, 0.16, 0.3, 0.5, 0, 0.44, 0.22).rotation.x = -0.5;
-        tilt(put(headGrp, GEO.cone, goldMat, 0.1, 0.34, 0.1, -0.28, 0.44, 0), 0, 0, 0.9);
-        tilt(put(headGrp, GEO.cone, goldMat, 0.1, 0.34, 0.1, 0.28, 0.44, 0), 0, 0, -0.9);
-        /* 어깨 스파이크 */
-        tilt(put(pL, GEO.cone, goldMat, 0.15, 0.44, 0.15, -0.12, 0.2, 0), 0, 0, 0.6);
-        tilt(put(pR, GEO.cone, goldMat, 0.15, 0.44, 0.15, 0.12, 0.2, 0), 0, 0, -0.6);
-        tilt(put(pL, GEO.cone, trimMat, 0.11, 0.32, 0.11, -0.26, 0.1, 0), 0, 0, 1.1);
-        tilt(put(pR, GEO.cone, trimMat, 0.11, 0.32, 0.11, 0.26, 0.1, 0), 0, 0, -1.1);
-        /* 허리 테살 */
-        put(body, GEO.box, armorMat, 0.2, 0.32, 0.07, -0.2, 0.83, 0.14).rotation.x = 0.2;
-        put(body, GEO.box, armorMat, 0.2, 0.32, 0.07, 0.2, 0.83, 0.14).rotation.x = 0.2;
-        put(body, GEO.box, trimMat, 0.2, 0.34, 0.06, 0, 0.82, 0.18).rotation.x = 0.2;
-        /* 3D 대검 (오른손) */
-        weaponMat = new T.MeshStandardMaterial({ color: 0xc8d4e6, roughness: 0.25, metalness: 0.9, emissive: accent, emissiveIntensity: 0.9 });
-        put(weapon, GEO.cylLo, leatherMat, 0.075, 0.42, 0.075, 0, 0.0, 0);
-        put(weapon, GEO.oct, goldMat, 0.15, 0.15, 0.15, 0, -0.26, 0);
-        put(weapon, GEO.box, goldMat, 0.58, 0.1, 0.14, 0, 0.24, 0);
-        tilt(put(weapon, GEO.cone, goldMat, 0.12, 0.2, 0.14, -0.34, 0.26, 0), 0, 0, -0.55);
-        tilt(put(weapon, GEO.cone, goldMat, 0.12, 0.2, 0.14, 0.34, 0.26, 0), 0, 0, 0.55);
-        put(weapon, GEO.box, weaponMat, 0.22, 1.5, 0.07, 0, 1.05, 0);
-        put(weapon, GEO.cone, weaponMat, 0.22, 0.4, 0.07, 0, 1.98, 0);
-        put(weapon, GEO.box, trimMat, 0.05, 1.3, 0.09, 0, 1.0, 0);
+        /* ⚔️ 검사 — 풀플레이트 곡면 흉갑 · 날개형 바이저 투구 · 붉은 곡면 망토 · 대검 · 곡면 방패 */
+        var redCape = stdMat(0x8e2424, { rough: 0.9, emissive: 0xb3261e, ei: 0.26 }); redCape.side = T.DoubleSide;
+        /* 흉갑 장식: 목선 골드 띠 · 가슴 문장 · 가슴 아래 띠 */
+        put(torso, GEO.torus, goldMat, 0.225, 0.152, 0.32, 0, 0.575, 0).rotation.x = Math.PI / 2;
+        put(torso, hExtrude('w_emblem', [[0, 0.15], [0.075, 0.03], [0.03, 0.0], [0, -0.17], [-0.03, 0.0], [-0.075, 0.03]], 0.045, 0.018), goldMat, 1, 1, 1, 0, 0.45, 0.175);
+        put(torso, GEO.oct, trimMat, 0.075, 0.095, 0.05, 0, 0.45, 0.214);
+        put(torso, GEO.torus, goldMat, 0.25, 0.168, 0.28, 0, 0.34, 0).rotation.x = Math.PI / 2;
+        /* 큰 견갑 + 스파이크 */
+        function warrPauldron(p, side) {
+          put(p, GEO.dome, armorMat, 0.40, 0.32, 0.42, side * 0.02, -0.035, 0);
+          put(p, GEO.dome, plate2, 0.29, 0.23, 0.32, side * 0.04, 0.055, 0);
+          tilt(put(p, GEO.cone, goldMat, 0.14, 0.44, 0.14, side * 0.10, 0.23, 0), 0, 0, -side * 0.55);
+          tilt(put(p, GEO.cone, trimMat, 0.10, 0.34, 0.10, side * 0.23, 0.13, 0), 0, 0, -side * 1.05);
+          put(p, GEO.oct, trimMat, 0.10, 0.12, 0.10, side * 0.05, 0.19, 0);
+          put(p, GEO.torus, goldMat, 0.186, 0.20, 0.42, side * 0.02, -0.04, 0).rotation.x = Math.PI / 2;
+        }
+        warrPauldron(pL, -1); warrPauldron(pR, 1);
+        /* 상박 갑판(아머 레임) */
+        put(armL, GEO.shell, armorMat, 0.20, 0.20, 0.20, -0.01, -0.125, 0.0);
+        put(armR, GEO.shell, armorMat, 0.20, 0.20, 0.20, 0.01, -0.125, 0.0);
+        /* 테살(허리갑옷) 6장 */
+        addTasset(0, 0, 0.135, armorMat, 1.05, 1.05);
+        put(body, hExtrude('w_tassetTrim', [[-0.035, 0.30], [0.035, 0.30], [0.03, 0.06], [0, -0.02], [-0.03, 0.06]], 0.055, 0.012), goldMat, 1.1, 1.1, 1, 0, 0.70, 0.142).rotation.x = -0.07;
+        addTasset(-0.85, -0.155, 0.078, armorMat, 0.98, 1.0);
+        addTasset(0.85, 0.155, 0.078, armorMat, 0.98, 1.0);
+        addTasset(-1.55, -0.205, -0.015, armorMat, 0.92, 0.95);
+        addTasset(1.55, 0.205, -0.015, armorMat, 0.92, 0.95);
+        addTasset(Math.PI, 0, -0.125, plate2, 1.2, 1.0);
+        /* 무릎 추가 가시 */
+        tilt(put(LL.shin, GEO.cone, trimMat, 0.065, 0.20, 0.065, 0, 0.04, 0.155), Math.PI / 2, 0, 0);
+        tilt(put(LR.shin, GEO.cone, trimMat, 0.065, 0.20, 0.065, 0, 0.04, 0.155), Math.PI / 2, 0, 0);
+        /* 붉은 곡면 망토 (4단 펄럭임) + 어깨 고정 브로치 */
+        addCape([0.74, 0.84, 0.92, 0.98], redCape, { h: 0.30, bow: 0.60, trim: goldMat, curl: 0.06, amp: 0.075, shadow: true });
+        put(torso, GEO.oct, goldMat, 0.10, 0.10, 0.06, -0.225, 0.56, 0.135);
+        put(torso, GEO.oct, goldMat, 0.10, 0.10, 0.06, 0.225, 0.56, 0.135);
+
+        /* ── 날개형 바이저 투구 ── */
+        put(headGrp, GEO.sph, armorMat, 0.45, 0.43, 0.47, 0, 0.20, -0.01);                    // 투구 돔
+        put(headGrp, GEO.shell, darkMat, 0.40, 0.105, 0.44, 0, 0.148, 0);                     // 곡면 바이저 슬릿
+        put(headGrp, GEO.box, trimMat, 0.075, 0.035, 0.03, -0.078, 0.15, 0.205);              // 바이저 빛(좌)
+        put(headGrp, GEO.box, trimMat, 0.075, 0.035, 0.03, 0.078, 0.15, 0.205);               // 바이저 빛(우)
+        put(headGrp, GEO.sph, armorMat, 0.17, 0.20, 0.15, -0.115, 0.065, 0.10);               // 볼가드(좌)
+        put(headGrp, GEO.sph, armorMat, 0.17, 0.20, 0.15, 0.115, 0.065, 0.10);                // 볼가드(우)
+        put(headGrp, GEO.sph, armorMat, 0.24, 0.13, 0.19, 0, 0.015, 0.095);                   // 턱가드
+        put(headGrp, GEO.box, plate2, 0.055, 0.24, 0.06, 0, 0.13, 0.215);                     // 코가드
+        put(headGrp, GEO.torus, goldMat, 0.22, 0.175, 0.34, 0, 0.335, 0).rotation.x = 0.14;   // 이마 골드 띠
+        put(headGrp, GEO.oct, trimMat, 0.085, 0.11, 0.05, 0, 0.36, 0.185);                    // 이마 보석
+        /* 날개 장식 3겹 (양쪽) */
+        function wing(side) {
+          tilt(put(headGrp, GEO.cone, goldMat, 0.085, 0.40, 0.045, side * 0.25, 0.335, -0.02), -0.15, 0, -side * 1.12);
+          tilt(put(headGrp, GEO.cone, goldMat, 0.07, 0.32, 0.04, side * 0.27, 0.25, -0.08), -0.25, 0, -side * 1.35);
+          tilt(put(headGrp, GEO.cone, trimMat, 0.055, 0.26, 0.035, side * 0.25, 0.17, -0.13), -0.35, 0, -side * 1.55);
+        }
+        wing(-1); wing(1);
+        /* 투구 볏(낮은 곡면 크레스트) + 뒤 목가리개 */
+        var crest = put(headGrp, hExtrude('w_crest', [[-0.155, 0.0], [0.10, 0.02], [0.075, 0.085], [0.02, 0.135], [-0.055, 0.105], [-0.125, 0.055]], 0.05, 0.016), trimMat, 1, 1, 1, 0, 0.455, -0.045); crest.rotation.y = Math.PI / 2; crest.rotation.x = -0.18;
+        put(headGrp, GEO.shellBack, armorMat, 0.40, 0.19, 0.42, 0, 0.04, -0.02);
+
+        /* ── 입체 양손 대검 (날 · 혈조 · 가드 · 포멜) ── */
+        weaponMat = new T.MeshStandardMaterial({ color: 0xc8d4e6, roughness: 0.24, metalness: 0.92, emissive: accent, emissiveIntensity: 0.9 });
+        var bladeGeo = hExtrude('w_blade', [[-0.115, 0], [0.115, 0], [0.125, 0.9], [0.105, 1.32], [0.0, 1.74], [-0.105, 1.32], [-0.125, 0.9]], 0.055, 0.028);
+        put(weapon, GEO.capsule, leatherMat, 0.085, 0.46, 0.085, 0, 0.0, 0);                   // 그립
+        put(weapon, GEO.torus, goldMat, 0.045, 0.045, 0.5, 0, 0.10, 0).rotation.x = Math.PI / 2;
+        put(weapon, GEO.torus, goldMat, 0.045, 0.045, 0.5, 0, -0.10, 0).rotation.x = Math.PI / 2;
+        put(weapon, GEO.sph, goldMat, 0.17, 0.16, 0.17, 0, -0.28, 0);                          // 포멜
+        put(weapon, GEO.oct, trimMat, 0.10, 0.13, 0.10, 0, -0.355, 0);
+        put(weapon, GEO.sph, goldMat, 0.22, 0.12, 0.20, 0, 0.25, 0);                           // 가드 중앙
+        tilt(put(weapon, GEO.cone, goldMat, 0.105, 0.36, 0.13, -0.25, 0.29, 0), 0, 0, 1.25);   // 퀼리온(좌)
+        tilt(put(weapon, GEO.cone, goldMat, 0.105, 0.36, 0.13, 0.25, 0.29, 0), 0, 0, -1.25);   // 퀼리온(우)
+        put(weapon, GEO.sph, goldMat, 0.10, 0.10, 0.10, -0.405, 0.345, 0);
+        put(weapon, GEO.sph, goldMat, 0.10, 0.10, 0.10, 0.405, 0.345, 0);
+        put(weapon, GEO.oct, trimMat, 0.09, 0.11, 0.09, 0, 0.25, 0.135);                       // 가드 보석
+        var wBlade = put(weapon, bladeGeo, weaponMat, 1, 1, 1, 0, 0.30, 0); wBlade.castShadow = true;
+        put(weapon, GEO.box, trimMat, 0.035, 1.12, 0.022, 0, 0.94, 0.064);                     // 혈조(앞)
+        put(weapon, GEO.box, trimMat, 0.035, 1.12, 0.022, 0, 0.94, -0.064);                    // 혈조(뒤)
+        put(weapon, GEO.box, goldMat, 0.26, 0.05, 0.11, 0, 0.345, 0);                          // 블레이드 칼라
         weapon.position.set(0, -0.36, 0.08); weapon.rotation.x = -0.3;
         foreR.add(weapon);
-        /* 방패 (왼손) */
-        var shield = joint(foreL, 0, -0.34, 0.14);
-        shield.rotation.y = 0.22;
-        put(shield, GEO.box, armorMat, 0.72, 0.94, 0.1, 0, 0, 0);
-        put(shield, GEO.box, trimMat, 0.1, 0.92, 0.13, 0, 0, 0);
-        put(shield, GEO.box, trimMat, 0.68, 0.1, 0.13, 0, 0, 0);
-        put(shield, GEO.sph, goldMat, 0.2, 0.2, 0.16, 0, 0, 0.07);
-        hero3.shieldMesh = hero3.shieldMesh;
+
+        /* ── 곡면 엠블럼 방패 (부분 Lathe 곡면 + 골드 띠 + 문장) ── */
+        var shield = joint(foreL, 0, -0.34, 0.10); shield.rotation.y = 0.16; shield.rotation.x = -0.06;
+        var shGeo = hLathe('w_shield', [[0.50, 0.0], [0.50, 0.14], [0.47, 0.34], [0.40, 0.58], [0.28, 0.80], [0.10, 0.95], [0.03, 1.0]], 14, -0.72, 1.44);
+        var sh = put(shield, shGeo, armorMat, 0.84, 0.86, 0.84, 0, -0.43, -0.28); sh.castShadow = true;
+        var shBand = hLathe('w_shieldBand', [[0.50, 0.46], [0.515, 0.47], [0.515, 0.56], [0.50, 0.57]], 14, -0.72, 1.44);
+        put(shield, shBand, goldMat, 0.86, 0.86, 0.86, 0, -0.43, -0.287);
+        var shEdgeL = hLathe('w_shieldEdgeL', [[0.51, 0.0], [0.51, 1.0]], 2, -0.78, 0.11);
+        var shEdgeR = hLathe('w_shieldEdgeR', [[0.51, 0.0], [0.51, 1.0]], 2, 0.67, 0.11);
+        put(shield, shEdgeL, goldMat, 0.86, 0.86, 0.86, 0, -0.43, -0.287);
+        put(shield, shEdgeR, goldMat, 0.86, 0.86, 0.86, 0, -0.43, -0.287);
+        put(shield, GEO.sph, goldMat, 0.22, 0.22, 0.15, 0, 0.02, 0.115);                       // 보스(중앙 돌기)
+        put(shield, GEO.oct, trimMat, 0.10, 0.15, 0.07, 0, 0.02, 0.185);                       // 문장 보석
+        tilt(put(shield, GEO.cone, goldMat, 0.07, 0.26, 0.05, -0.16, 0.06, 0.10), 0, 0, 1.2);  // 문장 날개(좌)
+        tilt(put(shield, GEO.cone, goldMat, 0.07, 0.26, 0.05, 0.16, 0.06, 0.10), 0, 0, -1.2);  // 문장 날개(우)
+
       } else if (cls === 'mage') {
-        /* 🔮 법사 — 마법사 모자 · 룬 로브 · 부유 마력 오브 · 장식 지팡이 */
-        var robeMat = stdMat(accent.clone().multiplyScalar(0.34), { rough: 0.8, emissive: accent, ei: 0.2 });
-        put(body, GEO.cone, robeMat, 0.94, 1.4, 0.94, 0, 0.64, 0);
-        put(body, GEO.cyl, trimMat, 0.84, 0.05, 0.84, 0, 0.1, 0);
-        put(body, GEO.box, trimMat, 0.14, 1.0, 0.05, 0, 0.58, 0.28).rotation.x = -0.2;
-        put(body, GEO.torus, trimMat, 0.32, 0.32, 0.32, 0, 1.03, 0).rotation.x = Math.PI / 2;
-        put(torso, GEO.sph, clothMat, 0.74, 0.32, 0.56, 0, 0.66, 0);
-        put(armL, GEO.sph, clothMat, 0.26, 0.2, 0.26, 0, 0, 0);
-        put(armR, GEO.sph, clothMat, 0.26, 0.2, 0.26, 0, 0, 0);
-        put(foreL, GEO.cone, clothMat, 0.28, 0.42, 0.28, 0, -0.16, 0);
-        put(foreR, GEO.cone, clothMat, 0.28, 0.42, 0.28, 0, -0.16, 0);
-        /* 후드 + 얼굴 어둠 + 빛나는 눈 */
-        put(headGrp, GEO.sph, clothMat, 0.48, 0.46, 0.5, 0, 0.2, -0.02);
-        put(headGrp, GEO.sph, darkMat, 0.32, 0.34, 0.3, 0, 0.16, 0.09);
-        put(headGrp, GEO.sph, eyeMat, 0.07, 0.06, 0.05, -0.09, 0.17, 0.235);
-        put(headGrp, GEO.sph, eyeMat, 0.07, 0.06, 0.05, 0.09, 0.17, 0.235);
-        /* 마법사 모자 */
-        put(headGrp, GEO.cyl, clothMat, 0.9, 0.05, 0.9, 0, 0.44, 0);
-        put(headGrp, GEO.cyl, trimMat, 0.5, 0.07, 0.5, 0, 0.48, 0);
-        tilt(put(headGrp, GEO.cone, clothMat, 0.56, 0.78, 0.56, 0, 0.84, -0.04), -0.16, 0, 0.16);
-        put(headGrp, GEO.sph, eyeMat, 0.1, 0.1, 0.1, 0.16, 1.12, -0.14);
-        /* 장식 지팡이 (오른손) */
-        weaponMat = new T.MeshStandardMaterial({ color: accent, roughness: 0.2, metalness: 0.2, emissive: accent, emissiveIntensity: 1.8 });
-        put(weapon, GEO.cylLo, stdMat(0x2b2233, { rough: 0.6, metal: 0.3 }), 0.085, 2.05, 0.085, 0, 0.5, 0);
-        put(weapon, GEO.cyl, goldMat, 0.12, 0.16, 0.12, 0, 0.04, 0);
-        put(weapon, GEO.torus, goldMat, 0.2, 0.2, 0.2, 0, 1.5, 0).rotation.x = Math.PI / 2;
-        tilt(put(weapon, GEO.cone, goldMat, 0.1, 0.42, 0.1, -0.2, 1.68, 0), 0, 0, 0.55);
-        tilt(put(weapon, GEO.cone, goldMat, 0.1, 0.42, 0.1, 0.2, 1.68, 0), 0, 0, -0.55);
-        staffOrb = put(weapon, GEO.oct, weaponMat, 0.46, 0.5, 0.46, 0, 1.66, 0);
-        put(weapon, GEO.torus, trimMat, 0.36, 0.36, 0.36, 0, 1.66, 0).rotation.x = Math.PI / 2;
-        var gs = makeGlowSprite(accent, 1.9, 0.9); gs.position.y = 1.66; weapon.add(gs);
-        weapon.position.set(0, -0.36, 0.1); weapon.rotation.x = 0.5;
+        /* 🔮 법사 — 챙이 휜 고깔 마법사 모자 + 룬 띠 · 다층 로브 스커트 · 어깨 룬 숄더 · 보석 지팡이 + 궤도 오브 */
+        var robeMat = stdMat(accent.clone().multiplyScalar(0.36), { rough: 0.82, emissive: accent, ei: 0.22 }); robeMat.side = T.DoubleSide;
+        var robeDark = stdMat(accent.clone().multiplyScalar(0.22), { rough: 0.86, emissive: accent, ei: 0.14 }); robeDark.side = T.DoubleSide;
+        /* 다층 로브 스커트 (Lathe 곡면) */
+        var skirtGeo = hLathe('m_skirt', [[0.50, 0.0], [0.47, 0.12], [0.42, 0.32], [0.35, 0.58], [0.27, 0.82], [0.21, 1.0]], 14);
+        var sk = put(body, skirtGeo, robeMat, 0.84, 0.96, 0.76, 0, 0.06, 0); sk.castShadow = true;
+        put(body, GEO.torus, goldMat, 0.386, 0.35, 0.30, 0, 0.102, 0).rotation.x = Math.PI / 2;   // 밑단 골드 띠
+        var overGeo = hLathe('m_overskirt', [[0.50, 0.0], [0.44, 0.30], [0.34, 0.72], [0.25, 1.0]], 12);
+        var ov = put(body, overGeo, robeDark, 0.68, 0.54, 0.60, 0, 0.53, 0); ov.castShadow = true;
+        put(body, GEO.torus, trimMat, 0.312, 0.278, 0.34, 0, 0.565, 0).rotation.x = Math.PI / 2;   // 오버 스커트 밑단 룬 띠
+        /* 앞 여밈(탭) 띠 + 룬 보석 3 */
+        var tab = put(body, hExtrude('m_tabard', [[-0.085, 0.62], [0.085, 0.62], [0.095, 0.0], [0.0, -0.12], [-0.095, 0.0]], 0.045, 0.018), robeDark, 1, 1, 1, 0, 0.40, 0.285);
+        tab.rotation.x = 0.09;
+        put(tab, GEO.oct, trimMat, 0.07, 0.10, 0.05, 0, 0.14, 0.04);
+        put(tab, GEO.oct, trimMat, 0.06, 0.08, 0.05, 0, 0.36, 0.04);
+        put(tab, GEO.oct, trimMat, 0.055, 0.075, 0.05, 0, 0.54, 0.04);
+        /* 허리 룬 허리띠 + 버클 */
+        put(torso, GEO.torusThick, trimMat, 0.20, 0.16, 0.62, 0, 0.045, 0).rotation.x = Math.PI / 2;
+        put(torso, GEO.oct, goldMat, 0.12, 0.13, 0.06, 0, 0.045, 0.165);
+        /* 어깨 망토(숄) — 테이퍼 곡면 레이어 */
+        var shawlGeo = hLathe('m_shawl', [[0.50, 0.0], [0.46, 0.25], [0.36, 0.62], [0.22, 1.0]], 12);
+        var shawl = put(torso, shawlGeo, robeMat, 0.72, 0.27, 0.54, 0, 0.39, -0.01); shawl.castShadow = true;
+        put(torso, GEO.torus, goldMat, 0.185, 0.138, 0.36, 0, 0.652, -0.01).rotation.x = Math.PI / 2;   // 숄 목선
+        /* 어깨 룬 숄더 */
+        function mageShoulder(p, side) {
+          put(p, GEO.dome, robeMat, 0.41, 0.27, 0.43, side * 0.02, 0.0, 0);
+          put(p, GEO.torus, goldMat, 0.18, 0.195, 0.40, side * 0.02, 0.008, 0).rotation.x = Math.PI / 2;
+          put(p, GEO.oct, trimMat, 0.125, 0.155, 0.125, side * 0.05, 0.175, 0);
+          put(p, GEO.torus, trimMat, 0.092, 0.10, 0.26, side * 0.05, 0.118, 0).rotation.x = Math.PI / 2;
+        }
+        mageShoulder(pL, -1); mageShoulder(pR, 1);
+        /* 소매 끝 넓은 커프스 */
+        put(foreL, GEO.torus, goldMat, 0.082, 0.082, 0.36, 0, -0.255, 0).rotation.x = Math.PI / 2;
+        put(foreR, GEO.torus, goldMat, 0.082, 0.082, 0.36, 0, -0.255, 0).rotation.x = Math.PI / 2;
+        /* 짧은 로브 망토 (뒤) */
+        addCape([0.62, 0.74], robeDark, { h: 0.30, bow: 0.58, trim: goldMat, curl: 0.04, amp: 0.06 });
+
+        /* 깊은 후드 + 어둠 얼굴 + 빛나는 눈 + 은발 */
+        put(headGrp, GEO.sph, robeMat, 0.46, 0.44, 0.44, 0, 0.19, -0.07);
+        put(headGrp, GEO.sph, darkMat, 0.255, 0.29, 0.20, 0, 0.15, 0.075);                    // 얼굴 그늘(후드 안)
+        put(headGrp, GEO.sph, darkMat, 0.24, 0.20, 0.20, 0, 0.065, 0.085);                     // 입·턱 가리는 어둠
+        put(headGrp, GEO.sph, eyeMat, 0.062, 0.045, 0.04, -0.058, 0.163, 0.172);
+        put(headGrp, GEO.sph, eyeMat, 0.062, 0.045, 0.04, 0.058, 0.163, 0.172);
+        put(headGrp, GEO.shellBack, robeDark, 0.235, 0.21, 0.28, 0, 0.165, 0.02);             // 후드 앞 테두리(얼굴 둘레)
+        tilt(put(headGrp, GEO.capsule, hairMat, 0.05, 0.26, 0.06, -0.148, 0.03, 0.10), 0, 0, 0.12);
+        tilt(put(headGrp, GEO.capsule, hairMat, 0.05, 0.26, 0.06, 0.148, 0.03, 0.10), 0, 0, -0.12);
+        put(headGrp, GEO.torus, goldMat, 0.166, 0.172, 0.32, 0, 0.265, 0.015).rotation.x = 0.22;  // 이마 서클릿
+        put(headGrp, GEO.oct, trimMat, 0.07, 0.095, 0.05, 0, 0.276, 0.185);
+
+        /* 챙이 휜 고깔 마법사 모자 + 룬 띠 */
+        var brimGeo = hLathe('m_brim', [[0.10, 1.0], [0.24, 0.92], [0.38, 0.66], [0.47, 0.30], [0.50, 0.0], [0.50, 0.30]], 16);
+        var brim = put(headGrp, brimGeo, robeMat, 0.70, 0.19, 0.70, 0, 0.375, -0.03); brim.castShadow = true;
+        put(headGrp, GEO.torus, goldMat, 0.173, 0.173, 0.26, 0, 0.43, -0.03).rotation.x = Math.PI / 2;   // 챙 골드 띠
+        var hatJ = joint(headGrp, 0, 0.455, -0.03); hatJ.rotation.x = -0.28;
+        var crownGeo = hLathe('m_crown', [[0.50, 0.0], [0.46, 0.16], [0.36, 0.42], [0.24, 0.70], [0.13, 0.88], [0.05, 0.98], [0.0, 1.0]], 12);
+        var crown = put(hatJ, crownGeo, robeMat, 0.56, 0.46, 0.56, 0, 0, 0); crown.castShadow = true;
+        put(hatJ, GEO.torus, trimMat, 0.225, 0.225, 0.36, 0, 0.055, 0).rotation.x = Math.PI / 2;     // 룬 띠
+        put(hatJ, GEO.oct, trimMat, 0.09, 0.11, 0.05, 0, 0.065, 0.215);
+        var tipJ = joint(hatJ, 0, 0.43, 0); tipJ.rotation.set(-0.42, 0, 0.32);
+        var tipGeo = hLathe('m_hattip', [[0.50, 0.0], [0.38, 0.30], [0.24, 0.65], [0.10, 0.90], [0.0, 1.0]], 12);
+        put(tipJ, tipGeo, robeMat, 0.22, 0.36, 0.22, 0, 0, 0);
+        put(tipJ, GEO.torus, goldMat, 0.075, 0.075, 0.4, 0, 0.165, 0).rotation.x = Math.PI / 2;
+        put(tipJ, GEO.sph, eyeMat, 0.09, 0.09, 0.09, 0, 0.37, 0);                              // 별빛 구슬
+
+        /* ── 보석 세팅 지팡이 + 공전 마력 오브 ── */
+        weaponMat = new T.MeshStandardMaterial({ color: accent, roughness: 0.2, metalness: 0.25, emissive: accent, emissiveIntensity: 1.8 });
+        put(weapon, hLathe('m_shaft', [[0.36, 0.0], [0.42, 0.12], [0.36, 0.35], [0.5, 0.72], [0.42, 1.0]], 8), woodMat, 0.085, 2.05, 0.085, 0, -0.55, 0);
+        put(weapon, GEO.capsule, leatherMat, 0.11, 0.42, 0.11, 0, 0.0, 0);                    // 손잡이 그립
+        put(weapon, GEO.torus, goldMat, 0.058, 0.058, 0.44, 0, 0.20, 0).rotation.x = Math.PI / 2;
+        put(weapon, GEO.torus, goldMat, 0.058, 0.058, 0.44, 0, -0.20, 0).rotation.x = Math.PI / 2;
+        put(weapon, GEO.torus, goldMat, 0.05, 0.05, 0.44, 0, 0.90, 0).rotation.x = Math.PI / 2;
+        put(weapon, GEO.sph, goldMat, 0.16, 0.14, 0.16, 0, 1.50, 0);                           // 지팡이 머리 받침
+        staffOrb = put(weapon, GEO.oct, weaponMat, 0.36, 0.46, 0.36, 0, 1.80, 0);              // 룬 보석
+        staffOrb.userData.keep = true;
+        put(weapon, GEO.torus, goldMat, 0.21, 0.26, 0.34, 0, 1.80, 0);                         // 세로 고리
+        put(weapon, GEO.torus, goldMat, 0.21, 0.21, 0.30, 0, 1.80, 0).rotation.x = Math.PI / 2; // 가로 고리
+        tilt(put(weapon, GEO.cone, goldMat, 0.085, 0.42, 0.085, -0.20, 1.92, 0), 0, 0, 0.55);
+        tilt(put(weapon, GEO.cone, goldMat, 0.085, 0.42, 0.085, 0.20, 1.92, 0), 0, 0, -0.55);
+        tilt(put(weapon, GEO.cone, goldMat, 0.075, 0.34, 0.075, 0, 1.98, -0.16), -0.45, 0, 0);
+        put(weapon, GEO.torus, trimMat, 0.30, 0.30, 0.3, 0, 1.80, 0).rotation.x = Math.PI / 2; // 룬 링
+        var gs = makeGlowSprite(accent, 1.9, 0.9); gs.position.y = 1.80; weapon.add(gs);
+        weapon.position.set(0, -0.36, 0.10); weapon.rotation.x = 0.5;
         foreR.add(weapon);
-        /* 궤도 마력 오브 2개 */
+        /* 궤도 마력 오브 2개 (보석 + 고리 + 글로우) */
         for (var oi = 0; oi < 2; oi++) {
-          var ob = put(grp, GEO.oct, new T.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.9, blending: T.AdditiveBlending, depthWrite: false }), 0.26, 0.26, 0.26, 0, 1.4, 0);
-          ob.castShadow = false; orbsList.push(ob);
+          var og = new T.Group();
+          var core = put(og, GEO.oct, new T.MeshBasicMaterial({ color: accent.clone().lerp(new T.Color(0xffffff), 0.1), transparent: true, opacity: 0.78, blending: T.AdditiveBlending, depthWrite: false }), 0.17, 0.17, 0.17, 0, 0, 0);
+          core.castShadow = false;
+          var oRing = put(og, GEO.torus, new T.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.65, blending: T.AdditiveBlending, depthWrite: false }), 0.135, 0.135, 0.16, 0, 0, 0);
+          oRing.castShadow = false;
+          og.add(makeGlowSprite(accent, 0.62, 0.55));
+          grp.add(og); orbsList.push(og);
         }
+
       } else if (cls === 'archer') {
-        /* 🏹 궁수 — 레인저 후드 · 망토 · 화살통 · 곡선 장궁 + 화살 */
-        var rg = stdMat(0x2a5548, { rough: 0.85, emissive: accent, ei: 0.1 });
-        var rgCape = stdMat(0x1f4236, { rough: 0.9, emissive: accent, ei: 0.08 }); rgCape.side = T.DoubleSide;
-        cape.children[0].material = rgCape; cape.children[1].material = rgCape;
-        put(torso, GEO.box, leatherMat, 0.5, 0.38, 0.38, 0, 0.42, 0);            // 가죽 흉갑
-        put(torso, GEO.box, trimMat, 0.1, 0.6, 0.4, -0.1, 0.42, 0.03).rotation.z = 0.62;  // 가슴끈
-        put(pL, GEO.sph, leatherMat, 0.34, 0.22, 0.34, 0, 0, 0);
-        put(foreL, GEO.box, leatherMat, 0.19, 0.16, 0.19, 0, -0.16, 0);          // 팔꿈치 가죽
-        put(foreL, GEO.box, trimMat, 0.2, 0.04, 0.2, 0, -0.1, 0);
-        /* 후드 */
-        put(headGrp, GEO.sph, rg, 0.46, 0.46, 0.48, 0, 0.2, -0.02);
-        tilt(put(headGrp, GEO.cone, rg, 0.2, 0.5, 0.2, 0, 0.36, -0.2), -1.0, 0, 0);
-        put(headGrp, GEO.sph, skinMat, 0.3, 0.3, 0.3, 0, 0.1, 0.06);
-        put(headGrp, GEO.box, darkMat, 0.3, 0.1, 0.06, 0, 0.03, 0.19);           // 반가면
-        put(headGrp, GEO.box, eyeMat, 0.06, 0.03, 0.03, -0.075, 0.14, 0.205);
-        put(headGrp, GEO.box, eyeMat, 0.06, 0.03, 0.03, 0.075, 0.14, 0.205);
-        tilt(put(headGrp, GEO.cone, trimMat, 0.07, 0.44, 0.07, 0.18, 0.44, -0.1), -0.5, 0, -0.6);   // 깃털
-        /* 화살통 (등) */
-        var quiv = joint(torso, 0.14, 0.5, -0.26); quiv.rotation.set(0.25, 0, -0.28);
-        put(quiv, GEO.cyl, leatherMat, 0.17, 0.66, 0.17, 0, 0, 0);
-        put(quiv, GEO.torus, trimMat, 0.11, 0.11, 0.11, 0, 0.32, 0).rotation.x = Math.PI / 2;
-        for (var qi = 0; qi < 4; qi++) {
-          put(quiv, GEO.cylLo, stdMat(0xd9c9a0, { rough: 0.7 }), 0.03, 0.5, 0.03, -0.06 + qi * 0.04, 0.5, (qi % 2 ? 0.03 : -0.03));
-          put(quiv, GEO.cone, trimMat, 0.07, 0.14, 0.07, -0.06 + qi * 0.04, 0.76, (qi % 2 ? 0.03 : -0.03));
+        /* 🏹 궁수 — 깊은 레인저 후드 · 망토 · 가죽 흉갑 + 횡단 벨트 · 화살통 · 리커브 장궁 */
+        var rg = stdMat(0x2a5548, { rough: 0.86, emissive: accent, ei: 0.1 }); rg.side = T.DoubleSide;
+        var rgDark = stdMat(0x1c3b32, { rough: 0.9, emissive: accent, ei: 0.07 }); rgDark.side = T.DoubleSide;
+        var featherMat = stdMat(0x7fe8c0, { rough: 0.5, emissive: accent, ei: 0.5 }); featherMat.side = T.DoubleSide;
+        /* 가죽 흉갑 장식: 허리 벨트 + 버클 + 대각 가슴끈 + 작은 가슴 띠 */
+        put(torso, GEO.torusThick, leather2, 0.235, 0.17, 0.34, 0, 0.19, 0).rotation.x = Math.PI / 2;
+        put(torso, GEO.oct, goldMat, 0.11, 0.12, 0.06, 0, 0.19, 0.168);
+        put(torso, GEO.torus, trimMat, 0.235, 0.168, 0.26, 0, 0.50, 0).rotation.x = Math.PI / 2;
+        var sA = put(torso, GEO.box, leather2, 0.07, 0.30, 0.055, -0.115, 0.47, 0.165); sA.rotation.z = 0.62; sA.rotation.x = -0.06;
+        var sB = put(torso, GEO.box, leather2, 0.07, 0.30, 0.055, 0.0, 0.33, 0.19); sB.rotation.z = 0.62;
+        var sC = put(torso, GEO.box, leather2, 0.07, 0.28, 0.055, 0.105, 0.20, 0.165); sC.rotation.z = 0.62;
+        put(torso, GEO.oct, trimMat, 0.085, 0.10, 0.05, 0.0, 0.33, 0.218);
+        /* 어깨 망토(카울) + 왼쪽 가죽 견갑 장식 */
+        put(torso, GEO.dome, rg, 0.68, 0.24, 0.52, 0, 0.51, -0.02);
+        put(torso, GEO.torus, trimMat, 0.255, 0.17, 0.26, 0, 0.595, -0.02).rotation.x = Math.PI / 2;
+        tilt(put(pL, GEO.cone, trimMat, 0.11, 0.38, 0.11, -0.20, 0.14, 0), 0, 0, 1.0);
+        put(pR, GEO.torus, goldMat, 0.11, 0.115, 0.34, 0.03, 0.10, 0).rotation.x = Math.PI / 2;
+        /* 테살 (가죽) */
+        addTasset(-0.85, -0.155, 0.078, leatherMat, 0.95, 0.92);
+        addTasset(0.85, 0.155, 0.078, leatherMat, 0.95, 0.92);
+        addTasset(-1.55, -0.205, -0.015, leather2, 0.85, 0.85);
+        addTasset(1.55, 0.205, -0.015, leather2, 0.85, 0.85);
+        /* 등 화살통 + 깃털 달린 화살 5발 */
+        var quiv = joint(torso, 0.15, 0.52, -0.235); quiv.rotation.set(0.22, 0.0, -0.34);
+        put(quiv, hLathe('a_quiver', [[0.42, 0.0], [0.5, 0.2], [0.5, 0.9], [0.46, 1.0]], 9), leatherMat, 0.17, 0.68, 0.17, 0, -0.32, 0);
+        put(quiv, GEO.torus, goldMat, 0.088, 0.088, 0.42, 0, 0.34, 0).rotation.x = Math.PI / 2;
+        put(quiv, GEO.torus, trimMat, 0.088, 0.088, 0.30, 0, 0.16, 0).rotation.x = Math.PI / 2;
+        /* 화살 패임 방지용 내부 바닥 */ put(quiv, GEO.cyl, darkMat, 0.16, 0.02, 0.16, 0, 0.325, 0);
+        for (var qi = 0; qi < 5; qi++) {
+          var qa = qi * 1.2566, qx = Math.cos(qa) * 0.042, qz = Math.sin(qa) * 0.042;
+          put(quiv, GEO.cylLo, stdMat(0xd9c9a0, { rough: 0.7 }), 0.022, 0.46, 0.022, qx, 0.52, qz);
+          tilt(put(quiv, GEO.cone, featherMat, 0.075, 0.16, 0.05, qx * 1.25, 0.745, qz * 1.25), 0, qa, 0.35);
+          tilt(put(quiv, GEO.cone, trimMat, 0.06, 0.13, 0.04, qx * 1.25, 0.675, qz * 1.25), 0, qa + 1.7, 0.35);
         }
-        /* 곡선 장궁 (왼손) */
-        weaponMat = new T.MeshStandardMaterial({ color: accent, roughness: 0.3, metalness: 0.4, emissive: accent, emissiveIntensity: 1.3 });
-        var bowGrp = joint(foreL, 0, -0.36, 0.14);
-        bowGrp.rotation.y = -0.35;
-        var bow = new T.Mesh(new T.TorusGeometry(0.66, 0.055, 6, 24, Math.PI * 1.02), weaponMat);
-        bow.rotation.z = Math.PI * 0.5; bow.position.set(-0.02, -0.32, 0.1); bow.castShadow = true;
-        bowGrp.add(bow);
-        put(bowGrp, GEO.cylLo, goldMat, 0.085, 0.34, 0.085, -0.68, -0.32, 0.1);     // 그립 (활 중앙)
-        put(bowGrp, GEO.cylLo, new T.MeshBasicMaterial({ color: 0xdff6ff, transparent: true, opacity: 0.8 }), 0.02, 1.3, 0.02, -0.02, -0.32, 0.1);
-        var nocked = put(bowGrp, GEO.cylLo, stdMat(0xffe6b0, { rough: 0.5, emissive: accent, ei: 0.4 }), 0.04, 1.0, 0.04, -0.02, -0.32, 0.36);
-        nocked.rotation.x = Math.PI / 2;
-        put(bowGrp, GEO.cone, trimMat, 0.09, 0.2, 0.09, -0.02, -0.32, 0.92).rotation.x = Math.PI / 2;
-        put(bowGrp, GEO.cone, trimMat, 0.1, 0.16, 0.06, -0.02, -0.32, -0.18).rotation.x = -Math.PI / 2;
+        /* 망토 (4단) */
+        addCape([0.68, 0.80, 0.88, 0.78], rgDark, { h: 0.29, bow: 0.60, trim: trimMat, curl: 0.05, amp: 0.07, shadow: true });
+
+        /* 깊은 레인저 후드 + 꼭지 + 얼굴/반가면 + 깃털 */
+        put(headGrp, GEO.sph, rg, 0.47, 0.45, 0.44, 0, 0.19, -0.065);
+        tilt(put(headGrp, GEO.cone, rg, 0.27, 0.40, 0.27, 0, 0.44, -0.14), -0.72, 0, 0);
+        tilt(put(headGrp, GEO.cone, rgDark, 0.16, 0.30, 0.16, 0, 0.555, -0.34), -1.25, 0, 0);
+        put(headGrp, GEO.sph, skinMat, 0.28, 0.31, 0.26, 0, 0.125, 0.062);                    // 얼굴
+        put(headGrp, GEO.sph, darkMat, 0.30, 0.115, 0.19, 0, 0.212, 0.08);                    // 후드 그늘(눈썹 위)
+        tilt(put(headGrp, GEO.box, eyeMat, 0.058, 0.032, 0.04, -0.072, 0.155, 0.205), 0, 0, 0.16);
+        tilt(put(headGrp, GEO.box, eyeMat, 0.058, 0.032, 0.04, 0.072, 0.155, 0.205), 0, 0, -0.16);
+        put(headGrp, GEO.sph, leather2, 0.26, 0.14, 0.21, 0, 0.05, 0.098);                    // 반가면
+        put(headGrp, GEO.oct, trimMat, 0.07, 0.075, 0.05, 0, 0.10, 0.208);                    // 코 장식
+        put(headGrp, GEO.torus, goldMat, 0.192, 0.212, 0.26, 0, 0.175, 0.148);                // 후드 테두리 띠
+        tilt(put(headGrp, GEO.cone, featherMat, 0.075, 0.48, 0.035, 0.20, 0.41, -0.10), -0.45, 0, -0.85);  // 깃털 1
+        tilt(put(headGrp, GEO.cone, trimMat, 0.06, 0.40, 0.03, 0.245, 0.35, -0.14), -0.55, 0, -1.05);      // 깃털 2
+
+        /* ── 리커브 곡선 장궁 (Tube 곡선) + 시위 + 장전 화살 ── */
+        weaponMat = new T.MeshStandardMaterial({ color: accent, roughness: 0.3, metalness: 0.45, emissive: accent, emissiveIntensity: 1.3 });
+        var bowGrp = joint(foreL, 0, -0.36, 0.12);
+        bowGrp.rotation.y = -0.32;
+        var limbGeo = hTube('a_bow', [[0, 0.76, 0.14], [0, 0.68, 0.02], [0, 0.52, 0.11], [0, 0.30, 0.23], [0, 0.0, 0.20], [0, -0.30, 0.23], [0, -0.52, 0.11], [0, -0.68, 0.02], [0, -0.76, 0.14]], 0.048, 26, 6);
+        var bowMesh = put(bowGrp, limbGeo, weaponMat, 1, 1, 1, 0, 0, 0.02); bowMesh.castShadow = true;
+        put(bowGrp, GEO.cyl, leather2, 0.10, 0.24, 0.10, 0, 0, 0.225);                        // 그립
+        put(bowGrp, GEO.torus, goldMat, 0.058, 0.058, 0.44, 0, 0.085, 0.22).rotation.x = Math.PI / 2;
+        put(bowGrp, GEO.torus, goldMat, 0.058, 0.058, 0.44, 0, -0.085, 0.22).rotation.x = Math.PI / 2;
+        put(bowGrp, GEO.torus, trimMat, 0.055, 0.055, 0.34, 0, 0.34, 0.245).rotation.x = Math.PI / 2;
+        put(bowGrp, GEO.torus, trimMat, 0.055, 0.055, 0.34, 0, -0.34, 0.245).rotation.x = Math.PI / 2;
+        put(bowGrp, GEO.oct, goldMat, 0.075, 0.09, 0.06, 0, 0.775, 0.16);                      // 윗 림 팁
+        put(bowGrp, GEO.oct, goldMat, 0.075, 0.09, 0.06, 0, -0.775, 0.16);                     // 아랫 림 팁
+        put(bowGrp, GEO.cylLo, new T.MeshBasicMaterial({ color: 0xdff6ff, transparent: true, opacity: 0.85 }), 0.014, 1.36, 0.014, 0, 0, 0.04);  // 시위
+        put(bowGrp, GEO.cylLo, stdMat(0xffe6b0, { rough: 0.5, emissive: accent, ei: 0.4 }), 0.03, 0.9, 0.03, 0, 0, 0.50).rotation.x = Math.PI / 2;  // 장전 화살
+        put(bowGrp, GEO.cone, trimMat, 0.08, 0.17, 0.08, 0, 0, 1.0).rotation.x = Math.PI / 2;
+        for (var fi = 0; fi < 3; fi++) {
+          var fa = fi * D2R / 3;
+          tilt(put(bowGrp, GEO.cone, featherMat, 0.05, 0.17, 0.02, Math.cos(fa) * 0.04, Math.sin(fa) * 0.04, 0.15), Math.PI / 2, 0, 0);
+        }
         weapon = bowGrp;
+
       } else {
-        /* 🗡️ 단검 — 어새신 복면/후드 · 스플릿 망토 · 쌍수 곡도 */
-        var dk = stdMat(accent.clone().multiplyScalar(0.24), { rough: 0.85, emissive: accent, ei: 0.1 });
-        var dkCape = stdMat(accent.clone().multiplyScalar(0.2), { rough: 0.9, emissive: accent, ei: 0.07 }); dkCape.side = T.DoubleSide;
-        cape.children[0].material = dkCape; cape.children[1].material = dkCape;
-        put(torso, GEO.box, leatherMat, 0.46, 0.34, 0.36, 0, 0.4, 0);
-        put(torso, GEO.box, trimMat, 0.08, 0.52, 0.37, 0.14, 0.42, 0.02).rotation.z = -0.6;   // 사선 스트랩
-        put(pR, GEO.sph, armorMat, 0.36, 0.24, 0.36, 0.03, 0, 0);
-        tilt(put(pR, GEO.cone, trimMat, 0.12, 0.34, 0.12, 0.14, 0.16, 0), 0, 0, -0.7);
-        put(foreR, GEO.box, leatherMat, 0.185, 0.18, 0.185, 0, -0.17, 0);
-        put(foreL, GEO.box, leatherMat, 0.185, 0.18, 0.185, 0, -0.17, 0);
-        put(foreR, GEO.box, trimMat, 0.19, 0.035, 0.19, 0, -0.1, 0);
-        put(foreL, GEO.box, trimMat, 0.19, 0.035, 0.19, 0, -0.1, 0);
-        /* 후드 + 복면 */
-        put(headGrp, GEO.sph, dk, 0.46, 0.44, 0.48, 0, 0.2, -0.02);
-        tilt(put(headGrp, GEO.cone, dk, 0.2, 0.44, 0.2, 0, 0.34, -0.22), -1.0, 0, 0);
-        put(headGrp, GEO.box, darkMat, 0.34, 0.18, 0.3, 0, 0.07, 0.05);          // 복면
-        put(headGrp, GEO.box, eyeMat, 0.085, 0.03, 0.03, -0.08, 0.15, 0.19);
-        put(headGrp, GEO.box, eyeMat, 0.085, 0.03, 0.03, 0.08, 0.15, 0.19);
-        /* 목 스카프 (뒤로 날리는 자락) */
-        put(torso, GEO.torus, trimMat, 0.27, 0.27, 0.27, 0, 0.66, 0).rotation.x = Math.PI / 2;
-        var scarf = joint(torso, 0.14, 0.64, -0.16);
-        tilt(put(scarf, GEO.box, clothMat, 0.12, 0.66, 0.04, 0, -0.3, -0.1), 0.55, 0, 0.2);
-        tilt(put(scarf, GEO.box, clothMat, 0.1, 0.5, 0.04, 0.1, -0.22, -0.16), 0.7, 0, -0.25);
-        /* 쌍수 곡도 */
-        weaponMat = new T.MeshStandardMaterial({ color: 0xffe0e6, roughness: 0.2, metalness: 0.85, emissive: accent, emissiveIntensity: 1.4 });
+        /* 🗡️ 단검 — 복면 닌자 후드 · 휘날리는 긴 스카프 · 경갑 + X자 단검 벨트 · 쌍수 곡도 */
+        var dkCloth = stdMat(accent.clone().multiplyScalar(0.26), { rough: 0.86, emissive: accent, ei: 0.1 }); dkCloth.side = T.DoubleSide;
+        var dkDark = stdMat(0x151c2e, { rough: 0.9 }); dkDark.side = T.DoubleSide;
+        /* 가슴 X자 교차 끈 + 금 버클 */
+        var x1 = put(torso, GEO.box, leatherMat, 0.06, 0.64, 0.05, 0, 0.38, 0.175); x1.rotation.z = 0.68;
+        var x2 = put(torso, GEO.box, leatherMat, 0.06, 0.64, 0.05, 0, 0.38, 0.18); x2.rotation.z = -0.68;
+        put(torso, GEO.oct, goldMat, 0.105, 0.105, 0.055, 0, 0.39, 0.21);
+        put(torso, GEO.torus, trimMat, 0.235, 0.168, 0.25, 0, 0.52, 0).rotation.x = Math.PI / 2;
+        /* X자 단검 벨트 (허리) + 양옆 단검집 2자루 */
+        var bx1 = put(body, GEO.box, leatherMat, 0.065, 0.50, 0.055, 0, 1.005, 0.145); bx1.rotation.z = 0.72; bx1.rotation.x = -0.08;
+        var bx2 = put(body, GEO.box, leatherMat, 0.065, 0.50, 0.055, 0, 1.005, 0.15); bx2.rotation.z = -0.72; bx2.rotation.x = -0.08;
+        put(body, GEO.oct, goldMat, 0.10, 0.10, 0.06, 0, 1.005, 0.185);
+        tilt(put(body, GEO.capsule, leather2, 0.075, 0.44, 0.05, -0.235, 0.88, 0.03), 0, 0, 0.35);
+        tilt(put(body, GEO.capsule, leather2, 0.075, 0.44, 0.05, 0.235, 0.88, 0.03), 0, 0, -0.35);
+        put(body, GEO.oct, goldMat, 0.075, 0.075, 0.05, -0.31, 1.05, 0.03);
+        put(body, GEO.oct, goldMat, 0.075, 0.075, 0.05, 0.31, 1.05, 0.03);
+        /* 비대칭 견갑: 오른쪽만 스파이크 2겹 */
+        tilt(put(pR, GEO.cone, trimMat, 0.12, 0.40, 0.12, 0.16, 0.16, 0), 0, 0, -0.85);
+        tilt(put(pR, GEO.cone, goldMat, 0.08, 0.26, 0.08, 0.26, 0.08, 0), 0, 0, -1.25);
+        put(pR, GEO.oct, trimMat, 0.10, 0.12, 0.10, 0.02, 0.16, 0);
+        /* 팔꿈치·장딴지 가죽 경갑 띠 */
+        put(foreL, GEO.torus, trimMat, 0.08, 0.08, 0.28, 0, -0.115, 0).rotation.x = Math.PI / 2;
+        put(foreR, GEO.torus, trimMat, 0.08, 0.08, 0.28, 0, -0.115, 0).rotation.x = Math.PI / 2;
+        put(LL.shin, GEO.torus, trimMat, 0.095, 0.1, 0.26, 0, -0.30, 0).rotation.x = Math.PI / 2;
+        put(LR.shin, GEO.torus, trimMat, 0.095, 0.1, 0.26, 0, -0.30, 0).rotation.x = Math.PI / 2;
+        /* 테살 (가벼운 4장) */
+        addTasset(-0.85, -0.155, 0.078, leather2, 0.9, 0.9);
+        addTasset(0.85, 0.155, 0.078, leather2, 0.9, 0.9);
+        addTasset(-1.55, -0.205, -0.015, leather2, 0.8, 0.82);
+        addTasset(1.55, 0.205, -0.015, leather2, 0.8, 0.82);
+        /* 스플릿 짧은 망토 (2단) */
+        addCape([0.58, 0.68], dkDark, { h: 0.30, bow: 0.6, trim: trimMat, curl: 0.05, amp: 0.07 });
+
+        /* 복면 닌자 후드 + 이마 두건 판 + 빛나는 눈 */
+        put(headGrp, GEO.sph, dkCloth, 0.47, 0.44, 0.44, 0, 0.19, -0.065);
+        tilt(put(headGrp, GEO.cone, dkCloth, 0.25, 0.38, 0.25, 0, 0.43, -0.15), -0.85, 0, 0);
+        tilt(put(headGrp, GEO.cone, dkDark, 0.14, 0.28, 0.14, 0, 0.535, -0.34), -1.3, 0, 0);
+        put(headGrp, GEO.sph, dkDark, 0.31, 0.35, 0.26, 0, 0.135, 0.062);                     // 얼굴 덮개
+        put(headGrp, GEO.sph, darkMat, 0.28, 0.18, 0.22, 0, 0.05, 0.122);                     // 복면
+        tilt(put(headGrp, GEO.box, eyeMat, 0.085, 0.028, 0.03, -0.072, 0.155, 0.205), 0, 0, 0.2);
+        tilt(put(headGrp, GEO.box, eyeMat, 0.085, 0.028, 0.03, 0.072, 0.155, 0.205), 0, 0, -0.2);
+        put(headGrp, GEO.torus, goldMat, 0.192, 0.212, 0.28, 0, 0.172, 0.142);                // 후드 테두리
+        put(headGrp, hExtrude('d_brow', [[-0.13, 0.06], [0.13, 0.06], [0.10, -0.05], [0, -0.085], [-0.10, -0.05]], 0.04, 0.012), leather2, 1, 1, 1, 0, 0.262, 0.185);
+        put(headGrp, GEO.oct, trimMat, 0.06, 0.075, 0.04, 0, 0.252, 0.225);
+
+        /* 목 스카프 링 +휘날리는 긴 스카프 2자락 (다단 캡슐 체인 + 바람 애니) */
+        put(torso, GEO.torusThick, clothMat, 0.19, 0.155, 0.62, 0, 0.635, 0).rotation.x = Math.PI / 2;
+        function scarfTail(rootX, rootZ, widths, rootRot) {
+          var sr = joint(torso, rootX, 0.63, rootZ); sr.rotation.set(rootRot.x, 0, rootRot.z);
+          var cur = sr;
+          for (var si = 0; si < widths.length; si++) {
+            if (si > 0) cur = joint(cur, 0, -0.235, 0);
+            var seg = put(cur, GEO.capsule, clothMat, widths[si], 0.31, 0.05, 0, -0.125, 0); seg.castShadow = false;
+            var tipM = put(cur, GEO.sph, trimMat, widths[si] * 0.5, 0.07, 0.04, 0, -0.27, 0); tipM.castShadow = false;
+            if (si > 0) scarfSegs.push({ j: cur, base: 0.10, amp: 0.16, ph: si * 0.7, zamp: 0.14 });
+          }
+          return sr;
+        }
+        scarfTail(0.12, -0.15, [0.155, 0.14, 0.125, 0.11, 0.095, 0.08], { x: 0.85, z: -0.40 });
+        scarfTail(-0.10, -0.16, [0.125, 0.11, 0.095, 0.08], { x: 1.0, z: 0.30 });
+
+        /* ── 이도류 곡선 쌍단검 ── */
+        weaponMat = new T.MeshStandardMaterial({ color: 0xffe0e6, roughness: 0.2, metalness: 0.88, emissive: accent, emissiveIntensity: 1.4 });
+        var dBladeGeo = hExtrude('d_blade', [[-0.05, 0.0], [0.055, 0.0], [0.075, 0.24], [0.11, 0.44], [0.085, 0.62], [0.035, 0.78], [0.0, 0.82], [-0.02, 0.55], [-0.045, 0.26]], 0.035, 0.014);
         function dagger(fore, side) {
-          var d = joint(fore, 0, -0.36, 0.08); d.rotation.x = -1.15;
-          put(d, GEO.cylLo, leatherMat, 0.07, 0.26, 0.07, 0, 0, 0);
-          put(d, GEO.box, goldMat, 0.2, 0.06, 0.1, 0, 0.15, 0);
-          put(d, GEO.box, weaponMat, 0.085, 0.5, 0.04, 0, 0.42, 0);
-          tilt(put(d, GEO.box, weaponMat, 0.07, 0.4, 0.04, -side * 0.09, 0.8, 0), 0, 0, side * 0.42);
-          put(d, GEO.cone, weaponMat, 0.07, 0.22, 0.04, -side * 0.19, 1.02, 0);
+          var d = joint(fore, 0, -0.36, 0.08); d.rotation.set(1.05, 0, -side * 0.28);
+          put(d, GEO.capsule, leather2, 0.075, 0.26, 0.075, 0, 0.01, 0);                       // 그립
+          put(d, GEO.torus, goldMat, 0.043, 0.043, 0.5, 0, 0.09, 0).rotation.x = Math.PI / 2;
+          put(d, GEO.torus, goldMat, 0.043, 0.043, 0.5, 0, -0.07, 0).rotation.x = Math.PI / 2;
+          put(d, GEO.sph, goldMat, 0.09, 0.09, 0.09, 0, -0.155, 0);
+          put(d, GEO.oct, trimMat, 0.07, 0.09, 0.07, 0, -0.21, 0);
+          put(d, GEO.box, goldMat, 0.20, 0.055, 0.10, 0, 0.135, 0);                            // 가드
+          tilt(put(d, GEO.cone, goldMat, 0.055, 0.14, 0.055, -0.12, 0.16, 0), 0, 0, 1.1);
+          tilt(put(d, GEO.cone, goldMat, 0.055, 0.14, 0.055, 0.12, 0.16, 0), 0, 0, -1.1);
+          var bl = put(d, dBladeGeo, weaponMat, 1, 1, 1, 0, 0.165, 0); bl.castShadow = true;
+          if (side < 0) bl.rotation.y = Math.PI;
+          put(d, GEO.box, trimMat, 0.018, 0.42, 0.045, side > 0 ? 0.012 : -0.012, 0.42, 0);    // 발광 혈조
           return d;
         }
         dagger(foreR, 1); var dL = dagger(foreL, -1);
@@ -12223,7 +12574,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       hero3.glowSprite = glowSprite; hero3.glowLight = glowLight; hero3.auraRing = auraRing; hero3.setRing = setRing;
       hero3.setBeam = setBeam; hero3.maxRays = maxRays; hero3.shieldMesh = shieldMesh; hero3.domeMesh = domeMesh;
       hero3.ringCounter = ringCounter; hero3.staffOrb = staffOrb; hero3.orbs = orbsList;
+      hero3.capeSegs = capeSegs; hero3.scarfSegs = scarfSegs;
       hero3.lastGearSig = '';
+      bakeJointMeshes(grp);
       applyHeroGear(true);
       return grp;
     }
@@ -13800,6 +14153,21 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       if (hero3.shinR) hero3.shinR.rotation.x = Math.max(0, -sw) * 1.05 + 0.06;
       if (hero3.torso) { hero3.torso.rotation.x = moving ? 0.08 : 0.015 + Math.sin(now * 0.0022) * 0.012; hero3.torso.rotation.y = moving ? Math.sin(hero3.walk) * 0.06 : 0; }
       if (hero3.cape) { hero3.cape.rotation.x = 0.16 + (moving ? 0.34 + Math.sin(hero3.walk * 1.1) * 0.08 : Math.sin(now * 0.002) * 0.05); hero3.cape.rotation.z = moving ? Math.sin(hero3.walk * 0.7) * 0.06 : 0; }
+      /* v3.1.1 — 다단 망토 · 스카프 세그먼트 펄럭임 */
+      if (hero3.capeSegs) {
+        for (var ci = 0; ci < hero3.capeSegs.length; ci++) {
+          var cs = hero3.capeSegs[ci];
+          cs.j.rotation.x = cs.base + Math.sin(now * 0.0036 - cs.ph + (moving ? hero3.walk * 0.8 : 0)) * cs.amp * (moving ? 1.5 : 1);
+          cs.j.rotation.z = Math.sin(now * 0.0027 - cs.ph * 1.3) * (moving ? 0.05 : 0.02);
+        }
+      }
+      if (hero3.scarfSegs) {
+        for (var si2 = 0; si2 < hero3.scarfSegs.length; si2++) {
+          var sc2 = hero3.scarfSegs[si2];
+          sc2.j.rotation.x = sc2.base + Math.sin(now * 0.0045 - sc2.ph + (moving ? hero3.walk * 1.6 : 0)) * sc2.amp * (moving ? 1.4 : 1);
+          sc2.j.rotation.z = Math.sin(now * 0.0031 - sc2.ph * 0.9) * (sc2.zamp || 0.1) * (moving ? 1.3 : 0.7);
+        }
+      }
       if (hero3.headGrp) { hero3.headGrp.rotation.x = moving ? -0.06 : Math.sin(now * 0.002) * 0.02; hero3.headGrp.rotation.y = moving ? Math.sin(hero3.walk * 0.5) * 0.05 : Math.sin(now * 0.0013) * 0.06; }
       /* 공격 스윙 — 무기 팔·팔꿈치·상대 팔까지 관절 연동 */
       var idleS = Math.sin(now * 0.0028);
@@ -14666,6 +15034,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         hero3d: (function () { var hm = 0; if (hero3.grp) hero3.grp.traverse(function (o) { if (o.isMesh) hm++; });
           return { cls: hero3.cls, meshes: hm, foreR: !!hero3.foreR, foreL: !!hero3.foreL, shinL: !!hero3.shinL, shinR: !!hero3.shinR,
                    headGrp: !!hero3.headGrp, torso: !!hero3.torso, cape: !!hero3.cape, staffOrb: !!hero3.staffOrb, orbs: hero3.orbs ? hero3.orbs.length : 0,
+                   capeSegs: hero3.capeSegs ? hero3.capeSegs.length : 0, scarfSegs: hero3.scarfSegs ? hero3.scarfSegs.length : 0,
                    weapon: !!hero3.weapon, weaponMat: !!hero3.weaponMat }; })(),
         hero: { x: r2(hero3.x), z: r2(hero3.z), y: r2(hero3.y), rot: r2(hero3.rot), moving: hero3.moving },
         moved: r1(movedDist), speed: r1(hero3.speed), manual: isManual(Date.now()),
@@ -16958,12 +17327,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       gemDone ? '<span class="owned">오늘 완료</span>'
         : '<button type="button" class="btn" data-shop="daily_gem">' + (adFree ? '바로 받기' : '시청') + '</button>');
 
-    /* ── 다이아 충전 ── */
+    /* ── 다이아 충전 (v3.1.1 — 최소 200원 ~ 최대 1,100원 3종) ── */
     h += '<div class="sect">다이아 충전</div>';
-    h += item('💎', '다이아 500', '즉시 지급 · 소환에 사용',
-      '<button type="button" class="btn violet" data-shop="gem_500">₩2,200</button>');
-    h += item('💎', '다이아 1,200', '보너스 20% 포함',
-      '<button type="button" class="btn violet" data-shop="gem_1200">₩5,500</button>');
+    h += item('💎', '다이아 100', '기본 패키지 · 소환에 사용',
+      '<button type="button" class="btn violet" data-shop="gem_100">₩200</button>');
+    h += item('💎', '다이아 300', '보너스 20% 포함',
+      '<button type="button" class="btn violet" data-shop="gem_300">₩500</button>');
+    h += item('💎', '다이아 800', '보너스 45% 포함',
+      '<button type="button" class="btn violet" data-shop="gem_800">₩1,100</button>');
     h += '<div class="hint">실제 앱에서는 구글 플레이 인앱결제 창이 열립니다. 지금은 테스트 모드로 바로 지급됩니다.</div>';
 
     h += '<div class="panel-head" style="margin-top:4px"><span class="panel-title">설정</span></div>';
@@ -18981,16 +19352,23 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         return;
       }
       if (pid === 'weekly_claim') { claimWeekly(); return; }
-      if (pid === 'gem_500') {
-        purchase('gem_500', '다이아 500 (₩2,200)', function () {
-          g.gem += 500; log('💎 다이아 500 지급 완료'); banner('💎 다이아 충전', '+500');
+      if (pid === 'gem_100') {
+        purchase('gem_100', '다이아 100 (₩200)', function () {
+          g.gem += 100; log('💎 다이아 100 지급 완료'); banner('💎 다이아 충전', '+100');
           save(); renderHud(); renderPanel();
         });
         return;
       }
-      if (pid === 'gem_1200') {
-        purchase('gem_1200', '다이아 1,200 (₩5,500)', function () {
-          g.gem += 1200; log('💎 다이아 1,200 지급 완료 (보너스 포함)'); banner('💎 다이아 충전', '+1,200');
+      if (pid === 'gem_300') {
+        purchase('gem_300', '다이아 300 (₩500)', function () {
+          g.gem += 300; log('💎 다이아 300 지급 완료 (보너스 20% 포함)'); banner('💎 다이아 충전', '+300');
+          save(); renderHud(); renderPanel();
+        });
+        return;
+      }
+      if (pid === 'gem_800') {
+        purchase('gem_800', '다이아 800 (₩1,100)', function () {
+          g.gem += 800; log('💎 다이아 800 지급 완료 (보너스 45% 포함)'); banner('💎 다이아 충전', '+800');
           save(); renderHud(); renderPanel();
         });
         return;

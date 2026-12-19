@@ -32,7 +32,7 @@
   /* ── ② 인앱 상품 목록 (Play Console에 등록한 ID와 같아야 함) ────── */
   //  비소모성: 한 번 구매하면 영구 적용 / 소모성: 여러 번 구매 가능
   //  v2.3 — 부담 없는 소과금(₩1,100 ~ ₩2,200) 2종 추가
-  var PRODUCT_IDS = ['starter_pack', 'ad_free_pass', 'hunter_pass', 'gem_500', 'gem_1200',
+  var PRODUCT_IDS = ['starter_pack', 'ad_free_pass', 'hunter_pass', 'gem_100', 'gem_300', 'gem_800',
                      'first_pack_1100', 'weekly_pass_2200'];
   var NON_CONSUMABLE = { starter_pack: true, ad_free_pass: true, hunter_pass: true, first_pack_1100: true };
 
