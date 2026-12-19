@@ -1774,6 +1774,52 @@
   .skill.auto.auto-bar .sk-nm{font-size:9px}
   .skill.auto.auto-bar .sk-state{font-size:8.5px}
   .skup-ds{font-size:9px;color:var(--muted);line-height:1.35;margin-top:2px}
+  /* ══ v3.1 — 3D 카메라 줌 컨트롤 · 실시간 온라인 채팅 ═══════════════════ */
+  .w3d-zoom{position:absolute;right:7px;top:100px;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:auto;z-index:6}
+  .w3d-zb{width:32px;height:32px;border-radius:9px;border:1px solid rgba(140,210,255,.42);background:rgba(4,9,18,.72);color:#DFF6FF;font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none;backdrop-filter:blur(4px);box-shadow:0 3px 10px rgba(0,0,0,.45)}
+  .w3d-zb:active{transform:scale(.93);color:#FFD34D;border-color:rgba(255,211,77,.7)}
+  .w3d-zv{font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:800;color:#9BE8FF;background:rgba(4,9,18,.66);border:1px solid rgba(140,210,255,.3);border-radius:999px;padding:1px 6px;min-width:36px;text-align:center;letter-spacing:.02em}
+  .w3d-zr{font-size:13px;color:#FFC94D;border-color:rgba(255,201,77,.45)}
+  .w3d-zoom.at-min #w3dZoomOut,.w3d-zoom.at-max #w3dZoomIn{opacity:.4}
+  /* 온라인 채팅 — 접이식 버튼 + 미니 바 + 다크 판타지 오버레이 */
+  .gz-chat-btn{position:absolute;right:7px;top:226px;display:flex;align-items:center;gap:4px;padding:5px 9px;border-radius:999px;border:1px solid rgba(160,120,255,.5);background:linear-gradient(180deg,rgba(40,28,74,.86),rgba(10,8,22,.9));color:#EDE6FF;font-family:'Pretendard',sans-serif;font-size:10px;font-weight:800;cursor:pointer;pointer-events:auto;z-index:7;touch-action:manipulation;backdrop-filter:blur(4px);box-shadow:0 3px 12px rgba(0,0,0,.5);white-space:nowrap}
+  .gz-chat-btn:active{transform:scale(.95)}
+  .gz-chat-btn.open{border-color:rgba(255,201,77,.65);color:#FFE6A8}
+  .gz-chat-btn .gz-chat-ico{font-size:12px;line-height:1}
+  .gz-chat-dot{position:absolute;right:-2px;top:-2px;width:9px;height:9px;border-radius:50%;background:#FF5470;box-shadow:0 0 6px #FF5470}
+  .gz-chat-mini{position:absolute;left:8px;right:96px;bottom:58px;display:flex;align-items:center;padding:4px 9px;border-radius:9px;border:1px solid rgba(160,120,255,.3);background:rgba(8,6,18,.62);color:#CFC6E8;font-family:'Pretendard',sans-serif;font-size:9px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:auto;cursor:pointer;z-index:5;backdrop-filter:blur(3px)}
+  .gz-chat-mini span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gz-chat-mini.has-new{border-color:rgba(255,211,77,.6);color:#FFE6A8}
+  .gz-chat-mini.hidden{display:none}
+  .gz-chat-panel{position:absolute;right:8px;top:96px;width:min(296px,calc(100% - 16px));max-height:calc(100% - 150px);display:flex;flex-direction:column;border-radius:13px;border:1px solid rgba(160,120,255,.45);background:linear-gradient(180deg,rgba(20,14,40,.95),rgba(7,6,16,.96));color:#EDE6FF;font-family:'Pretendard',sans-serif;pointer-events:auto;z-index:8;box-shadow:0 10px 30px rgba(0,0,0,.6);overflow:hidden}
+  .gz-chat-panel[hidden]{display:none}
+  .gz-chat-head{display:flex;align-items:center;gap:6px;padding:7px 9px;background:linear-gradient(90deg,rgba(90,60,170,.35),rgba(20,14,40,0));border-bottom:1px solid rgba(160,120,255,.25);font-size:11px}
+  .gz-chat-head b{font-weight:900;letter-spacing:-.02em}
+  .gz-chat-state{font-size:8px;font-weight:800;color:#9FB3CC;border:1px solid rgba(140,160,200,.35);border-radius:999px;padding:1px 6px;white-space:nowrap}
+  .gz-chat-state.on{color:#7FF0C8;border-color:rgba(127,240,200,.45)}
+  .gz-chat-state.warn{color:#FFC94D;border-color:rgba(255,201,77,.5)}
+  .gz-chat-x{margin-left:auto;width:26px;height:26px;border-radius:8px;border:1px solid rgba(160,160,200,.3);background:rgba(255,255,255,.05);color:#D8D2EE;font-size:11px;font-weight:900;cursor:pointer;line-height:1}
+  .gz-chat-list{flex:1;min-height:80px;max-height:190px;overflow-y:auto;padding:6px 8px;display:flex;flex-direction:column;gap:5px;-webkit-overflow-scrolling:touch}
+  .gz-msg{padding:4px 7px 5px;border-radius:8px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06)}
+  .gz-msg.mine{background:rgba(120,90,220,.2);border-color:rgba(180,155,255,.35)}
+  .gz-msg-hd{display:flex;align-items:baseline;gap:5px;font-size:8.5px;font-weight:800;color:#B9A8E8}
+  .gz-msg.mine .gz-msg-hd{color:#FFD9A0}
+  .gz-msg-t{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:7px;color:#7F8BA8;font-weight:600}
+  .gz-msg-tx{margin-top:1px;font-size:10.5px;line-height:1.35;color:#F2EEFF;word-break:break-word;white-space:pre-wrap}
+  .gz-chat-form{display:flex;gap:5px;padding:6px 7px;border-top:1px solid rgba(160,120,255,.25)}
+  .gz-chat-input{flex:1;min-width:0;height:30px;border-radius:8px;border:1px solid rgba(160,120,255,.4);background:rgba(4,4,12,.7);color:#F2EEFF;font-family:'Pretendard',sans-serif;font-size:10.5px;padding:0 8px;outline:none}
+  .gz-chat-input:focus{border-color:#B49BFF;box-shadow:0 0 0 2px rgba(180,155,255,.18)}
+  .gz-chat-send{height:30px;padding:0 11px;border-radius:8px;border:1px solid rgba(255,201,77,.55);background:linear-gradient(180deg,#6B4FC8,#3A2A7A);color:#FFF1D0;font-family:'Pretendard',sans-serif;font-size:10.5px;font-weight:900;cursor:pointer}
+  .gz-chat-send:active{transform:scale(.95)}
+  .gz-chat-who{padding:0 9px 5px;font-size:8px;font-family:'JetBrains Mono',monospace;color:#8F9EC0;font-weight:700}
+  .gz-chat-warn{padding:4px 9px 6px;font-size:9px;color:#FFB0B8;font-weight:700}
+  @media (max-width:430px){
+    .w3d-zoom{top:86px;right:6px}
+    .w3d-zb{width:29px;height:29px;font-size:14px}
+    .gz-chat-btn{top:196px;right:6px;padding:4px 8px;font-size:9px}
+    .gz-chat-mini{left:6px;right:86px;bottom:52px;font-size:8px}
+    .gz-chat-panel{top:82px;right:6px;width:calc(100% - 12px);max-height:calc(100% - 130px)}
+  }
   /* V30-CSS:END */
 </style>
 <link rel="manifest" href="manifest.json">
@@ -2120,7 +2166,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
      1. 기본 상수
      ══════════════════════════════════════════════════════════ */
   var SAVE_KEY = 'rpg_save_v1';          // 기존 저장 데이터와 호환 유지 (키 변경 금지)
-  var VERSION = '3.0.0';
+  var VERSION = '3.1.0';
 
   /* ── 진동(haptic) — 사용자가 화면을 한 번 만진 뒤에만 울린다.
      만지기 전에 호출하면 브라우저가 콘솔 에러를 남기므로 막아 둔다. */
@@ -2211,7 +2257,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
      ══════════════════════════════════════════════════════════ */
   var GATES = [
     { id: 1, from: 1, to: 5, rank: 'E급', name: '강남 균열', tag: '도심 한복판에 열린 균열', tint: '#3BE1FF',
-      mobs: ['slime', 'beast'], boss: { name: '균열의 수호자', shape: 'golem', sprite: 'mon_golem', color: '#22D3EE', el: 'fire', weak: 'bolt' } },
+      mobs: ['slime', 'goblin', 'worm', 'beast'], boss: { name: '균열의 수호자', shape: 'golem', sprite: 'mon_golem', color: '#22D3EE', el: 'fire', weak: 'bolt' } },
     { id: 2, from: 6, to: 10, rank: 'C급', name: '폐쇄 지하철', tag: '전원이 꺼진 심야 지하철', tint: '#FFB020',
       mobs: ['zombie', 'wraith'], boss: { name: '폐쇄역의 지배자', shape: 'wraith', sprite: 'mon_wraith', color: '#C4B5FD', el: 'dark', weak: 'fire' } },
     { id: 3, from: 11, to: 15, rank: 'A급', name: '붉은 마탑', tag: '꼭대기가 보이지 않는 붉은 탑', tint: '#FF5C7A',
@@ -2222,6 +2268,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
   var MOBS = {
     slime:      { name: '그림자 슬라임', shape: 'slime',  sprite: 'mon_slime',      color: '#38E1FF', hp: 45,  atk: 5,  gold: 18,  xp: 15,  el: 'dark', weak: 'fire' },
+    goblin:     { name: '균열 고블린',   shape: 'goblin', sprite: 'mon_undead',     color: '#8FD14F', hp: 62,  atk: 7,  gold: 22,  xp: 18,  el: 'dark', weak: 'fire' },
+    worm:       { name: '균열 샌드웜',   shape: 'worm',   sprite: 'mon_slime',      color: '#E8A94F', hp: 96,  atk: 11, gold: 34,  xp: 28,  el: 'fire', weak: 'bolt' },
     beast:      { name: '균열 늑대',     shape: 'beast',  sprite: 'mon_beast',      color: '#7DD3FC', hp: 78,  atk: 8,  gold: 26,  xp: 22,  el: 'fire', weak: 'bolt' },
     zombie:     { name: '좀비 승객',     shape: 'zombie', sprite: 'mon_undead',     color: '#A3E635', hp: 120, atk: 12, gold: 40,  xp: 34,  el: 'dark', weak: 'fire' },
     wraith:     { name: '역귀',          shape: 'ghost',  sprite: 'mon_wraith',     color: '#A78BFA', hp: 205, atk: 17, gold: 62,  xp: 52,  el: 'dark', weak: 'bolt' },
@@ -11504,11 +11552,13 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     var D2R = Math.PI * 2;
     var FIELD = 23;                   // 이동 가능 반경 (x,z ∈ [-FIELD, FIELD])
     var MANUAL_HOLD = 4500;           // 마지막 입력 후 자동 사냥 복귀까지(ms)
+    var ZOOM_MIN = 0.48, ZOOM_MAX = 1.85, ZOOM_DEFAULT = 1.0, ZOOM_STEP = 1.12, ZOOM_KEY = 'gz_w3d_zoom';
 
     var active = false, running = false, inited = false;
     var canvas = null, renderer = null, scene = null, camera = null;
     var stageEl = null, arenaEl = null, uiEl = null, floatLayer = null, dirLayer = null;
     var minimapCv = null, minimapCtx = null, joyEl = null, joyStick = null, chipEl = null, chipTxt = null, hintEl = null, flashEl = null;
+    var zoomEl = null, zoomValEl = null, pinch = { on: false, d0: 0, z0: 1 };
     var W = 360, H = 260, dpr = 1;
     var frameNo = 0, lastTs = 0, errCount = 0, lastErr = '', rafId = 0;
     var movedDist = 0, coinsCollected = 0, coinsDropped = 0, mmFrames = 0, dirShown = 0;
@@ -11553,13 +11603,15 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
                   swingT: 0, swingDir: 1, swingKind: 'hit', lunge: 0, dashT: 0, dashVx: 0, dashVz: 0,
                   leapT: 0, leapDur: 0, leapFromX: 0, leapFromZ: 0, leapToX: 0, leapToZ: 0, leapH: 0,
                   down: false, downT: 0, flashT: 0, flashCol: 0xff5566, grp: null, body: null,
-                  armL: null, armR: null, legL: null, legR: null, weapon: null, weaponType: 'sword',
+                  armL: null, armR: null, foreL: null, foreR: null, legL: null, legR: null, shinL: null, shinR: null,
+                  torso: null, headGrp: null, cape: null,
+                  weapon: null, weaponType: 'sword',
                   weaponMat: null, armorMat: null, trimMat: null, glowSprite: null, glowLight: null,
                   auraRing: null, setRing: null, setBeam: null, maxRays: null, shieldMesh: null,
                   domeMesh: null, ringCounter: null, staffOrb: null, orbs: [], lastGearSig: '' };
     var pet3 = { grp: null, species: '', evo: -1, x: -1.4, z: 5, rot: 0, biteT: 0, biteTarget: null, breathT: 0, parts: {}, kind: '' };
     var cam = { pos: null, look: null, baseX: 0, baseY: 13.2, baseZ: 11.6, yaw: 0, zoom: 1, zoomSmooth: 1,
-                fxZoom: 1, fxZoomUntil: 0, fxYaw: 0, shake: 0, seq: 0 };
+                zoomDisp: 1, fxZoom: 1, fxZoomUntil: 0, fxYaw: 0, shake: 0, seq: 0 };
     var camCine = null;
     var input = { keys: {}, kx: 0, kz: 0, joyX: 0, joyZ: 0, joyOn: false, joyId: null, manualUntil: 0,
                   clickOn: false, clickX: 0, clickZ: 0 };
@@ -11872,6 +11924,13 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     /* ══════════════════════════════════════════════════════════
        영웅 3D 모델 (직업 4종 · 장비 발광)
        ══════════════════════════════════════════════════════════ */
+    /* ══════════════════════════════════════════════════════════
+       v3.1 — 헌터 4직업 조형 3D 모델 (관절 골격 · 장비 · 무기)
+         검사: 중갑 투구+바이저 · 어깨 스파이크 · 붉은 망토 · 3D 대검+방패
+         법사: 마법사 모자/후드 · 룬 로브 · 부유 마력 오브 · 장식 지팡이
+         궁수: 레인저 후드 · 망토 · 화살통 · 곡선 장궁+화살
+         단검: 어새신 복면/후드 · 스플릿 망토 · 쌍수 곡도
+       ══════════════════════════════════════════════════════════ */
     function buildHeroModel(cls) {
       hero3.cls = cls;
       if (hero3.grp) { scene.remove(hero3.grp); hero3.grp.traverse(function (o) { if (o.material && o.material.dispose && !o.userData.sharedMat) o.material.dispose(); }); }
@@ -11879,93 +11938,257 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       var accent = new T.Color(c.color || '#FF7A3C');
       var grp = new T.Group();
       var body = new T.Group(); grp.add(body);
-      var armorMat = stdMat(0x2a3346, { rough: 0.42, metal: 0.62, emissive: 0x000000, ei: 0 });
-      var darkMat = stdMat(0x141a28, { rough: 0.8, metal: 0.2 });
+      var armorMat = stdMat(0x33405a, { rough: 0.38, metal: 0.72, emissive: 0x000000, ei: 0 });
+      var plate2 = stdMat(0x1e2739, { rough: 0.48, metal: 0.6 });
+      var darkMat = stdMat(0x121826, { rough: 0.82, metal: 0.16 });
       var trimMat = stdMat(accent, { rough: 0.4, metal: 0.45, emissive: accent, ei: 0.75 });
       var skinMat = stdMat(0xd6ad8a, { rough: 0.85 });
-      /* 다리 */
-      var legL = new T.Group(); legL.position.set(-0.14, 0.92, 0); body.add(legL);
-      var lm = new T.Mesh(GEO.box, darkMat); lm.scale.set(0.17, 0.56, 0.19); lm.position.y = -0.28; lm.castShadow = true; legL.add(lm);
-      var legR = new T.Group(); legR.position.set(0.14, 0.92, 0); body.add(legR);
-      var rm = new T.Mesh(GEO.box, darkMat); rm.scale.set(0.17, 0.56, 0.19); rm.position.y = -0.28; rm.castShadow = true; legR.add(rm);
-      /* 몸통 */
-      var torso = new T.Mesh(GEO.box, armorMat); torso.scale.set(0.56, 0.62, 0.34); torso.position.y = 1.32; torso.castShadow = true; body.add(torso);
-      var chest = new T.Mesh(GEO.box, trimMat); chest.scale.set(0.24, 0.2, 0.06); chest.position.set(0, 1.42, 0.19); body.add(chest);
-      var belt = new T.Mesh(GEO.box, trimMat); belt.scale.set(0.6, 0.08, 0.37); belt.position.y = 1.02; body.add(belt);
-      if (cls === 'mage') {          /* 로브 */
-        var robe = new T.Mesh(GEO.cone, stdMat(accent.clone().multiplyScalar(0.32), { rough: 0.8, emissive: accent, ei: 0.16 }));
-        robe.scale.set(0.86, 1.25, 0.86); robe.position.y = 0.62; robe.castShadow = true; body.add(robe);
-      }
-      if (cls === 'dagger' || cls === 'archer') {   /* 망토 */
-        var cape = new T.Mesh(GEO.plane, stdMat(accent.clone().multiplyScalar(0.4), { rough: 0.85, side: T.DoubleSide }));
-        cape.material.side = T.DoubleSide; cape.scale.set(0.62, 0.95, 1); cape.position.set(0, 1.24, -0.2); cape.rotation.x = 0.22; body.add(cape);
-      }
-      /* 머리 + 직업 투구 */
-      var head = new T.Mesh(GEO.sph, skinMat); head.scale.set(0.36, 0.38, 0.36); head.position.y = 1.82; head.castShadow = true; body.add(head);
-      if (cls === 'warrior') {
-        var helm = new T.Mesh(GEO.box, armorMat); helm.scale.set(0.42, 0.24, 0.42); helm.position.y = 1.96; body.add(helm);
-        var crest = new T.Mesh(GEO.box, trimMat); crest.scale.set(0.07, 0.3, 0.46); crest.position.y = 2.13; body.add(crest);
-      } else if (cls === 'mage') {
-        var hood = new T.Mesh(GEO.cone, stdMat(accent.clone().multiplyScalar(0.34), { rough: 0.8, emissive: accent, ei: 0.22 }));
-        hood.scale.set(0.52, 0.62, 0.52); hood.position.y = 2.06; body.add(hood);
-      } else if (cls === 'archer') {
-        var hood2 = new T.Mesh(GEO.sph, stdMat(0x2d5a4c, { rough: 0.8, emissive: accent, ei: 0.2 }));
-        hood2.scale.set(0.44, 0.42, 0.44); hood2.position.y = 1.9; body.add(hood2);
-      } else {
-        var mask = new T.Mesh(GEO.box, stdMat(0x3a1a24, { rough: 0.6, emissive: accent, ei: 0.3 }));
-        mask.scale.set(0.4, 0.16, 0.4); mask.position.y = 1.86; body.add(mask);
-        var scarf = new T.Mesh(GEO.box, trimMat); scarf.scale.set(0.34, 0.1, 0.34); scarf.position.y = 1.66; body.add(scarf);
-      }
-      /* 팔 */
-      var armL = new T.Group(); armL.position.set(-0.37, 1.56, 0); body.add(armL);
-      var alm = new T.Mesh(GEO.box, armorMat); alm.scale.set(0.15, 0.52, 0.17); alm.position.y = -0.25; alm.castShadow = true; armL.add(alm);
-      var armR = new T.Group(); armR.position.set(0.37, 1.56, 0); body.add(armR);
-      var arm = new T.Mesh(GEO.box, armorMat); arm.scale.set(0.15, 0.52, 0.17); arm.position.y = -0.25; arm.castShadow = true; armR.add(arm);
-      /* 무기 */
-      var weapon = new T.Group();
+      var leatherMat = stdMat(0x4a3324, { rough: 0.8 });
+      var goldMat = stdMat(0xd9a441, { rough: 0.3, metal: 0.9, emissive: 0xd9a441, ei: 0.3 });
+      var clothMat = stdMat(accent.clone().multiplyScalar(0.42), { rough: 0.9, emissive: accent, ei: 0.18 });
+      var capeMat = stdMat(accent.clone().multiplyScalar(0.34), { rough: 0.92, emissive: accent, ei: 0.12 });
+      capeMat.side = T.DoubleSide;
+      var eyeMat = new T.MeshBasicMaterial({ color: accent.clone().lerp(new T.Color(0xffffff), 0.4) });
       var weaponMat = null, staffOrb = null;
-      var glowCol = accent;
+      var weapon = new T.Group();
+      var orbsList = [];
+
+      function put(parent, geo, mat, sx, sy, sz, x, y, z) {
+        var m = new T.Mesh(geo, mat); m.scale.set(sx, sy, sz); m.position.set(x, y, z);
+        m.castShadow = (sx * sy * sz > 0.12);   /* v3.1 — 큰 파츠만 그림자 (성능) */
+        parent.add(m); return m;
+      }
+      function joint(parent, x, y, z) { var q = new T.Group(); q.position.set(x, y, z); parent.add(q); return q; }
+      function tilt(m, rx, ry, rz) { m.rotation.set((rx || 0) + m.rotation.x, (ry || 0) + m.rotation.y, (rz || 0) + m.rotation.z); return m; }
+
+      /* ── 골반 · 허리 ─────────────────────────────────────── */
+      put(body, GEO.box, plate2, 0.42, 0.2, 0.28, 0, 0.96, 0);
+      put(body, GEO.box, leatherMat, 0.46, 0.1, 0.31, 0, 1.03, 0);
+      put(body, GEO.box, trimMat, 0.12, 0.11, 0.05, 0, 1.03, 0.165);
+
+      /* ── 다리: 허벅지 → 무릎(shin) → 정강이 → 부츠 ─────── */
+      function buildLeg(side) {
+        var leg = joint(body, side * 0.15, 0.95, 0);
+        put(leg, GEO.cyl, plate2, 0.2, 0.42, 0.2, 0, -0.21, 0);
+        put(leg, GEO.box, armorMat, 0.16, 0.3, 0.06, 0, -0.2, 0.115);
+        var shin = joint(leg, 0, -0.42, 0);
+        put(shin, GEO.cyl, armorMat, 0.165, 0.4, 0.165, 0, -0.2, 0);
+        put(shin, GEO.sph, trimMat, 0.16, 0.15, 0.12, 0, 0.0, 0.09);
+        put(shin, GEO.box, plate2, 0.2, 0.15, 0.34, 0, -0.43, 0.07);
+        put(shin, GEO.box, trimMat, 0.21, 0.05, 0.36, 0, -0.36, 0.07);
+        return { leg: leg, shin: shin };
+      }
+      var LL = buildLeg(-1), LR = buildLeg(1);
+
+      /* ── 몸통 · 흉갑 ─────────────────────────────────────── */
+      var torso = joint(body, 0, 1.02, 0);
+      put(torso, GEO.cyl, plate2, 0.4, 0.3, 0.3, 0, 0.1, 0);
+      put(torso, GEO.box, armorMat, 0.56, 0.46, 0.36, 0, 0.42, 0);
+      put(torso, GEO.box, armorMat, 0.46, 0.2, 0.4, 0, 0.18, 0);
+      put(torso, GEO.box, trimMat, 0.2, 0.26, 0.05, 0, 0.44, 0.185);
+      put(torso, GEO.box, plate2, 0.58, 0.08, 0.38, 0, 0.63, 0);
+
+      /* ── 견갑(어깨) ──────────────────────────────────────── */
+      var pL = joint(torso, -0.36, 0.62, 0), pR = joint(torso, 0.36, 0.62, 0);
+      put(pL, GEO.sph, armorMat, 0.36, 0.28, 0.38, 0, 0, 0);
+      put(pR, GEO.sph, armorMat, 0.36, 0.28, 0.38, 0, 0, 0);
+      put(pL, GEO.box, armorMat, 0.37, 0.07, 0.4, 0, 0.07, 0);
+      put(pR, GEO.box, armorMat, 0.37, 0.07, 0.4, 0, 0.07, 0);
+      put(pL, GEO.sph, trimMat, 0.11, 0.07, 0.11, 0, 0.17, 0);
+      put(pR, GEO.sph, trimMat, 0.11, 0.07, 0.11, 0, 0.17, 0);
+
+      /* ── 팔: 상완(arm) → 팔꿈치(fore) → 손 ──────────────── */
+      var armL = joint(torso, -0.4, 0.58, 0), armR = joint(torso, 0.4, 0.58, 0);
+      function buildArm(arm) {
+        put(arm, GEO.sph, trimMat, 0.2, 0.14, 0.2, 0, 0.0, 0);
+        put(arm, GEO.cyl, armorMat, 0.17, 0.3, 0.17, 0, -0.15, 0);
+        var fore = joint(arm, 0, -0.3, 0);
+        put(fore, GEO.cyl, plate2, 0.15, 0.3, 0.15, 0, -0.15, 0);
+        put(fore, GEO.box, armorMat, 0.17, 0.14, 0.17, 0, -0.26, 0);
+        put(fore, GEO.sph, leatherMat, 0.16, 0.16, 0.16, 0, -0.36, 0);
+        return fore;
+      }
+      var foreL = buildArm(armL), foreR = buildArm(armR);
+
+      /* ── 목 · 머리 ──────────────────────────────────────── */
+      put(torso, GEO.cyl, skinMat, 0.14, 0.12, 0.14, 0, 0.68, 0);
+      var headGrp = joint(torso, 0, 0.76, 0);
+      put(headGrp, GEO.sph, skinMat, 0.34, 0.38, 0.34, 0, 0.14, 0.01);
+      /* 눈 (기본) */
+      put(headGrp, GEO.box, darkMat, 0.07, 0.045, 0.04, -0.075, 0.16, 0.165);
+      put(headGrp, GEO.box, darkMat, 0.07, 0.045, 0.04, 0.075, 0.16, 0.165);
+
+      /* ── 망토 (뒤) ──────────────────────────────────────── */
+      var cape = joint(torso, 0, 0.62, -0.2);
+      var capeL = put(cape, GEO.box, capeMat, 0.34, 1.02, 0.04, -0.17, -0.5, 0); capeL.rotation.y = 0.32;
+      var capeR = put(cape, GEO.box, capeMat, 0.34, 1.02, 0.04, 0.17, -0.5, 0); capeR.rotation.y = -0.32;
+      put(cape, GEO.box, trimMat, 0.5, 0.05, 0.06, 0, -0.99, 0.02);
+      cape.rotation.x = 0.16;
+
       if (cls === 'warrior') {
+        /* ⚔️ 검사 — 중갑 투구 · 바이저 · 어깨 스파이크 · 대검 · 방패 */
+        var redCape = stdMat(0x8e2a2a, { rough: 0.9, emissive: 0xb3261e, ei: 0.24 });
+        redCape.side = T.DoubleSide;
+        cape.children[0].material = redCape; cape.children[1].material = redCape; cape.children[2].material = goldMat;
+        /* 헬름 */
+        put(headGrp, GEO.sph, armorMat, 0.44, 0.4, 0.44, 0, 0.2, 0);
+        put(headGrp, GEO.box, darkMat, 0.36, 0.1, 0.08, 0, 0.16, 0.2);
+        put(headGrp, GEO.box, trimMat, 0.08, 0.04, 0.03, -0.09, 0.16, 0.245);
+        put(headGrp, GEO.box, trimMat, 0.08, 0.04, 0.03, 0.09, 0.16, 0.245);
+        put(headGrp, GEO.box, armorMat, 0.74, 0.32, 0.08, 0, 0.08, 0.12);        // 볼가드
+        put(headGrp, GEO.box, plate2, 0.07, 0.22, 0.06, 0, 0.12, 0.22);          // 코가드
+        put(headGrp, GEO.box, trimMat, 0.075, 0.34, 0.56, 0, 0.46, -0.03);       // 투구 볏
+        put(headGrp, GEO.cone, trimMat, 0.16, 0.3, 0.5, 0, 0.44, 0.22).rotation.x = -0.5;
+        tilt(put(headGrp, GEO.cone, goldMat, 0.1, 0.34, 0.1, -0.28, 0.44, 0), 0, 0, 0.9);
+        tilt(put(headGrp, GEO.cone, goldMat, 0.1, 0.34, 0.1, 0.28, 0.44, 0), 0, 0, -0.9);
+        /* 어깨 스파이크 */
+        tilt(put(pL, GEO.cone, goldMat, 0.15, 0.44, 0.15, -0.12, 0.2, 0), 0, 0, 0.6);
+        tilt(put(pR, GEO.cone, goldMat, 0.15, 0.44, 0.15, 0.12, 0.2, 0), 0, 0, -0.6);
+        tilt(put(pL, GEO.cone, trimMat, 0.11, 0.32, 0.11, -0.26, 0.1, 0), 0, 0, 1.1);
+        tilt(put(pR, GEO.cone, trimMat, 0.11, 0.32, 0.11, 0.26, 0.1, 0), 0, 0, -1.1);
+        /* 허리 테살 */
+        put(body, GEO.box, armorMat, 0.2, 0.32, 0.07, -0.2, 0.83, 0.14).rotation.x = 0.2;
+        put(body, GEO.box, armorMat, 0.2, 0.32, 0.07, 0.2, 0.83, 0.14).rotation.x = 0.2;
+        put(body, GEO.box, trimMat, 0.2, 0.34, 0.06, 0, 0.82, 0.18).rotation.x = 0.2;
+        /* 3D 대검 (오른손) */
         weaponMat = new T.MeshStandardMaterial({ color: 0xc8d4e6, roughness: 0.25, metalness: 0.9, emissive: accent, emissiveIntensity: 0.9 });
-        var hilt = new T.Mesh(GEO.cylLo, stdMat(0x3a2a1c, { rough: 0.6, metal: 0.3 })); hilt.scale.set(0.07, 0.4, 0.07); hilt.position.y = -0.1; weapon.add(hilt);
-        var guard = new T.Mesh(GEO.box, stdMat(0xd9a441, { rough: 0.3, metal: 0.9, emissive: 0xd9a441, ei: 0.3 })); guard.scale.set(0.5, 0.09, 0.12); guard.position.y = 0.12; weapon.add(guard);
-        var blade = new T.Mesh(GEO.box, weaponMat); blade.scale.set(0.2, 1.62, 0.05); blade.position.y = 0.98; blade.castShadow = true; weapon.add(blade);
-        var tipM = new T.Mesh(GEO.cone, weaponMat); tipM.scale.set(0.2, 0.34, 0.05); tipM.position.y = 1.96; weapon.add(tipM);
-        weapon.position.set(0, -0.42, 0.12); weapon.rotation.x = -0.25;
-        armR.add(weapon); armR.rotation.x = -0.32;
-        /* 방패(왼팔) */
-        var shield = new T.Mesh(GEO.box, stdMat(0x39445c, { rough: 0.35, metal: 0.7, emissive: accent, ei: 0.3 }));
-        shield.scale.set(0.1, 0.78, 0.62); shield.position.set(-0.12, -0.3, 0.16); armL.add(shield);
-        var shTrim = new T.Mesh(GEO.box, trimMat); shTrim.scale.set(0.12, 0.16, 0.44); shTrim.position.set(-0.12, -0.18, 0.16); armL.add(shTrim);
+        put(weapon, GEO.cylLo, leatherMat, 0.075, 0.42, 0.075, 0, 0.0, 0);
+        put(weapon, GEO.oct, goldMat, 0.15, 0.15, 0.15, 0, -0.26, 0);
+        put(weapon, GEO.box, goldMat, 0.58, 0.1, 0.14, 0, 0.24, 0);
+        tilt(put(weapon, GEO.cone, goldMat, 0.12, 0.2, 0.14, -0.34, 0.26, 0), 0, 0, -0.55);
+        tilt(put(weapon, GEO.cone, goldMat, 0.12, 0.2, 0.14, 0.34, 0.26, 0), 0, 0, 0.55);
+        put(weapon, GEO.box, weaponMat, 0.22, 1.5, 0.07, 0, 1.05, 0);
+        put(weapon, GEO.cone, weaponMat, 0.22, 0.4, 0.07, 0, 1.98, 0);
+        put(weapon, GEO.box, trimMat, 0.05, 1.3, 0.09, 0, 1.0, 0);
+        weapon.position.set(0, -0.36, 0.08); weapon.rotation.x = -0.3;
+        foreR.add(weapon);
+        /* 방패 (왼손) */
+        var shield = joint(foreL, 0, -0.34, 0.14);
+        shield.rotation.y = 0.22;
+        put(shield, GEO.box, armorMat, 0.72, 0.94, 0.1, 0, 0, 0);
+        put(shield, GEO.box, trimMat, 0.1, 0.92, 0.13, 0, 0, 0);
+        put(shield, GEO.box, trimMat, 0.68, 0.1, 0.13, 0, 0, 0);
+        put(shield, GEO.sph, goldMat, 0.2, 0.2, 0.16, 0, 0, 0.07);
+        hero3.shieldMesh = hero3.shieldMesh;
       } else if (cls === 'mage') {
+        /* 🔮 법사 — 마법사 모자 · 룬 로브 · 부유 마력 오브 · 장식 지팡이 */
+        var robeMat = stdMat(accent.clone().multiplyScalar(0.34), { rough: 0.8, emissive: accent, ei: 0.2 });
+        put(body, GEO.cone, robeMat, 0.94, 1.4, 0.94, 0, 0.64, 0);
+        put(body, GEO.cyl, trimMat, 0.84, 0.05, 0.84, 0, 0.1, 0);
+        put(body, GEO.box, trimMat, 0.14, 1.0, 0.05, 0, 0.58, 0.28).rotation.x = -0.2;
+        put(body, GEO.torus, trimMat, 0.32, 0.32, 0.32, 0, 1.03, 0).rotation.x = Math.PI / 2;
+        put(torso, GEO.sph, clothMat, 0.74, 0.32, 0.56, 0, 0.66, 0);
+        put(armL, GEO.sph, clothMat, 0.26, 0.2, 0.26, 0, 0, 0);
+        put(armR, GEO.sph, clothMat, 0.26, 0.2, 0.26, 0, 0, 0);
+        put(foreL, GEO.cone, clothMat, 0.28, 0.42, 0.28, 0, -0.16, 0);
+        put(foreR, GEO.cone, clothMat, 0.28, 0.42, 0.28, 0, -0.16, 0);
+        /* 후드 + 얼굴 어둠 + 빛나는 눈 */
+        put(headGrp, GEO.sph, clothMat, 0.48, 0.46, 0.5, 0, 0.2, -0.02);
+        put(headGrp, GEO.sph, darkMat, 0.32, 0.34, 0.3, 0, 0.16, 0.09);
+        put(headGrp, GEO.sph, eyeMat, 0.07, 0.06, 0.05, -0.09, 0.17, 0.235);
+        put(headGrp, GEO.sph, eyeMat, 0.07, 0.06, 0.05, 0.09, 0.17, 0.235);
+        /* 마법사 모자 */
+        put(headGrp, GEO.cyl, clothMat, 0.9, 0.05, 0.9, 0, 0.44, 0);
+        put(headGrp, GEO.cyl, trimMat, 0.5, 0.07, 0.5, 0, 0.48, 0);
+        tilt(put(headGrp, GEO.cone, clothMat, 0.56, 0.78, 0.56, 0, 0.84, -0.04), -0.16, 0, 0.16);
+        put(headGrp, GEO.sph, eyeMat, 0.1, 0.1, 0.1, 0.16, 1.12, -0.14);
+        /* 장식 지팡이 (오른손) */
         weaponMat = new T.MeshStandardMaterial({ color: accent, roughness: 0.2, metalness: 0.2, emissive: accent, emissiveIntensity: 1.8 });
-        var shaft = new T.Mesh(GEO.cylLo, stdMat(0x2b2233, { rough: 0.6, metal: 0.3 })); shaft.scale.set(0.085, 1.95, 0.085); shaft.position.y = 0.6; weapon.add(shaft);
-        staffOrb = new T.Mesh(GEO.sph, weaponMat); staffOrb.scale.set(0.42, 0.42, 0.42); staffOrb.position.y = 1.72; weapon.add(staffOrb);
-        var ring = new T.Mesh(GEO.torus, trimMat); ring.scale.set(0.34, 0.34, 0.34); ring.position.y = 1.72; ring.rotation.x = Math.PI / 2; weapon.add(ring);
-        var gs = makeGlowSprite(accent, 1.7, 0.9); gs.position.y = 1.72; weapon.add(gs);
-        weapon.position.set(0, -0.42, 0.12); armR.add(weapon);
+        put(weapon, GEO.cylLo, stdMat(0x2b2233, { rough: 0.6, metal: 0.3 }), 0.085, 2.05, 0.085, 0, 0.5, 0);
+        put(weapon, GEO.cyl, goldMat, 0.12, 0.16, 0.12, 0, 0.04, 0);
+        put(weapon, GEO.torus, goldMat, 0.2, 0.2, 0.2, 0, 1.5, 0).rotation.x = Math.PI / 2;
+        tilt(put(weapon, GEO.cone, goldMat, 0.1, 0.42, 0.1, -0.2, 1.68, 0), 0, 0, 0.55);
+        tilt(put(weapon, GEO.cone, goldMat, 0.1, 0.42, 0.1, 0.2, 1.68, 0), 0, 0, -0.55);
+        staffOrb = put(weapon, GEO.oct, weaponMat, 0.46, 0.5, 0.46, 0, 1.66, 0);
+        put(weapon, GEO.torus, trimMat, 0.36, 0.36, 0.36, 0, 1.66, 0).rotation.x = Math.PI / 2;
+        var gs = makeGlowSprite(accent, 1.9, 0.9); gs.position.y = 1.66; weapon.add(gs);
+        weapon.position.set(0, -0.36, 0.1); weapon.rotation.x = 0.5;
+        foreR.add(weapon);
+        /* 궤도 마력 오브 2개 */
         for (var oi = 0; oi < 2; oi++) {
-          var ob = new T.Mesh(GEO.oct, new T.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.9, blending: T.AdditiveBlending, depthWrite: false }));
-          ob.scale.set(0.24, 0.24, 0.24); grp.add(ob); hero3.orbs.push(ob);
+          var ob = put(grp, GEO.oct, new T.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.9, blending: T.AdditiveBlending, depthWrite: false }), 0.26, 0.26, 0.26, 0, 1.4, 0);
+          ob.castShadow = false; orbsList.push(ob);
         }
       } else if (cls === 'archer') {
+        /* 🏹 궁수 — 레인저 후드 · 망토 · 화살통 · 곡선 장궁 + 화살 */
+        var rg = stdMat(0x2a5548, { rough: 0.85, emissive: accent, ei: 0.1 });
+        var rgCape = stdMat(0x1f4236, { rough: 0.9, emissive: accent, ei: 0.08 }); rgCape.side = T.DoubleSide;
+        cape.children[0].material = rgCape; cape.children[1].material = rgCape;
+        put(torso, GEO.box, leatherMat, 0.5, 0.38, 0.38, 0, 0.42, 0);            // 가죽 흉갑
+        put(torso, GEO.box, trimMat, 0.1, 0.6, 0.4, -0.1, 0.42, 0.03).rotation.z = 0.62;  // 가슴끈
+        put(pL, GEO.sph, leatherMat, 0.34, 0.22, 0.34, 0, 0, 0);
+        put(foreL, GEO.box, leatherMat, 0.19, 0.16, 0.19, 0, -0.16, 0);          // 팔꿈치 가죽
+        put(foreL, GEO.box, trimMat, 0.2, 0.04, 0.2, 0, -0.1, 0);
+        /* 후드 */
+        put(headGrp, GEO.sph, rg, 0.46, 0.46, 0.48, 0, 0.2, -0.02);
+        tilt(put(headGrp, GEO.cone, rg, 0.2, 0.5, 0.2, 0, 0.36, -0.2), -1.0, 0, 0);
+        put(headGrp, GEO.sph, skinMat, 0.3, 0.3, 0.3, 0, 0.1, 0.06);
+        put(headGrp, GEO.box, darkMat, 0.3, 0.1, 0.06, 0, 0.03, 0.19);           // 반가면
+        put(headGrp, GEO.box, eyeMat, 0.06, 0.03, 0.03, -0.075, 0.14, 0.205);
+        put(headGrp, GEO.box, eyeMat, 0.06, 0.03, 0.03, 0.075, 0.14, 0.205);
+        tilt(put(headGrp, GEO.cone, trimMat, 0.07, 0.44, 0.07, 0.18, 0.44, -0.1), -0.5, 0, -0.6);   // 깃털
+        /* 화살통 (등) */
+        var quiv = joint(torso, 0.14, 0.5, -0.26); quiv.rotation.set(0.25, 0, -0.28);
+        put(quiv, GEO.cyl, leatherMat, 0.17, 0.66, 0.17, 0, 0, 0);
+        put(quiv, GEO.torus, trimMat, 0.11, 0.11, 0.11, 0, 0.32, 0).rotation.x = Math.PI / 2;
+        for (var qi = 0; qi < 4; qi++) {
+          put(quiv, GEO.cylLo, stdMat(0xd9c9a0, { rough: 0.7 }), 0.03, 0.5, 0.03, -0.06 + qi * 0.04, 0.5, (qi % 2 ? 0.03 : -0.03));
+          put(quiv, GEO.cone, trimMat, 0.07, 0.14, 0.07, -0.06 + qi * 0.04, 0.76, (qi % 2 ? 0.03 : -0.03));
+        }
+        /* 곡선 장궁 (왼손) */
         weaponMat = new T.MeshStandardMaterial({ color: accent, roughness: 0.3, metalness: 0.4, emissive: accent, emissiveIntensity: 1.3 });
-        var bow = new T.Mesh(new T.TorusGeometry(0.62, 0.045, 6, 22, Math.PI * 1.16), weaponMat);
-        bow.rotation.z = Math.PI * 0.42; bow.rotation.y = Math.PI / 2; bow.position.set(0.12, -0.36, 0.2); armL.add(bow);
-        var strMat = new T.MeshBasicMaterial({ color: 0xdff6ff, transparent: true, opacity: 0.8 });
-        var str = new T.Mesh(GEO.cylLo, strMat); str.scale.set(0.015, 1.08, 0.015); str.position.set(0.12, -0.36, 0.2); armL.add(str);
-        armL.rotation.x = -0.25;
-        /* 화살통 */
-        var quiv = new T.Mesh(GEO.cylLo, stdMat(0x4a3a2a, { rough: 0.7 })); quiv.scale.set(0.16, 0.6, 0.16); quiv.position.set(0.02, 1.38, -0.26); quiv.rotation.x = 0.3; body.add(quiv);
-        weapon = armL;
-      } else { /* dagger: 쌍단검 */
+        var bowGrp = joint(foreL, 0, -0.36, 0.14);
+        bowGrp.rotation.y = -0.35;
+        var bow = new T.Mesh(new T.TorusGeometry(0.66, 0.055, 6, 24, Math.PI * 1.02), weaponMat);
+        bow.rotation.z = Math.PI * 0.5; bow.position.set(-0.02, -0.32, 0.1); bow.castShadow = true;
+        bowGrp.add(bow);
+        put(bowGrp, GEO.cylLo, goldMat, 0.085, 0.34, 0.085, -0.68, -0.32, 0.1);     // 그립 (활 중앙)
+        put(bowGrp, GEO.cylLo, new T.MeshBasicMaterial({ color: 0xdff6ff, transparent: true, opacity: 0.8 }), 0.02, 1.3, 0.02, -0.02, -0.32, 0.1);
+        var nocked = put(bowGrp, GEO.cylLo, stdMat(0xffe6b0, { rough: 0.5, emissive: accent, ei: 0.4 }), 0.04, 1.0, 0.04, -0.02, -0.32, 0.36);
+        nocked.rotation.x = Math.PI / 2;
+        put(bowGrp, GEO.cone, trimMat, 0.09, 0.2, 0.09, -0.02, -0.32, 0.92).rotation.x = Math.PI / 2;
+        put(bowGrp, GEO.cone, trimMat, 0.1, 0.16, 0.06, -0.02, -0.32, -0.18).rotation.x = -Math.PI / 2;
+        weapon = bowGrp;
+      } else {
+        /* 🗡️ 단검 — 어새신 복면/후드 · 스플릿 망토 · 쌍수 곡도 */
+        var dk = stdMat(accent.clone().multiplyScalar(0.24), { rough: 0.85, emissive: accent, ei: 0.1 });
+        var dkCape = stdMat(accent.clone().multiplyScalar(0.2), { rough: 0.9, emissive: accent, ei: 0.07 }); dkCape.side = T.DoubleSide;
+        cape.children[0].material = dkCape; cape.children[1].material = dkCape;
+        put(torso, GEO.box, leatherMat, 0.46, 0.34, 0.36, 0, 0.4, 0);
+        put(torso, GEO.box, trimMat, 0.08, 0.52, 0.37, 0.14, 0.42, 0.02).rotation.z = -0.6;   // 사선 스트랩
+        put(pR, GEO.sph, armorMat, 0.36, 0.24, 0.36, 0.03, 0, 0);
+        tilt(put(pR, GEO.cone, trimMat, 0.12, 0.34, 0.12, 0.14, 0.16, 0), 0, 0, -0.7);
+        put(foreR, GEO.box, leatherMat, 0.185, 0.18, 0.185, 0, -0.17, 0);
+        put(foreL, GEO.box, leatherMat, 0.185, 0.18, 0.185, 0, -0.17, 0);
+        put(foreR, GEO.box, trimMat, 0.19, 0.035, 0.19, 0, -0.1, 0);
+        put(foreL, GEO.box, trimMat, 0.19, 0.035, 0.19, 0, -0.1, 0);
+        /* 후드 + 복면 */
+        put(headGrp, GEO.sph, dk, 0.46, 0.44, 0.48, 0, 0.2, -0.02);
+        tilt(put(headGrp, GEO.cone, dk, 0.2, 0.44, 0.2, 0, 0.34, -0.22), -1.0, 0, 0);
+        put(headGrp, GEO.box, darkMat, 0.34, 0.18, 0.3, 0, 0.07, 0.05);          // 복면
+        put(headGrp, GEO.box, eyeMat, 0.085, 0.03, 0.03, -0.08, 0.15, 0.19);
+        put(headGrp, GEO.box, eyeMat, 0.085, 0.03, 0.03, 0.08, 0.15, 0.19);
+        /* 목 스카프 (뒤로 날리는 자락) */
+        put(torso, GEO.torus, trimMat, 0.27, 0.27, 0.27, 0, 0.66, 0).rotation.x = Math.PI / 2;
+        var scarf = joint(torso, 0.14, 0.64, -0.16);
+        tilt(put(scarf, GEO.box, clothMat, 0.12, 0.66, 0.04, 0, -0.3, -0.1), 0.55, 0, 0.2);
+        tilt(put(scarf, GEO.box, clothMat, 0.1, 0.5, 0.04, 0.1, -0.22, -0.16), 0.7, 0, -0.25);
+        /* 쌍수 곡도 */
         weaponMat = new T.MeshStandardMaterial({ color: 0xffe0e6, roughness: 0.2, metalness: 0.85, emissive: accent, emissiveIntensity: 1.4 });
-        var d1 = new T.Mesh(GEO.box, weaponMat); d1.scale.set(0.06, 0.68, 0.035); d1.position.set(0, -0.62, 0.18); d1.rotation.x = 0.9; armR.add(d1);
-        var d2 = new T.Mesh(GEO.box, weaponMat); d2.scale.set(0.06, 0.68, 0.035); d2.position.set(0, -0.62, 0.18); d2.rotation.x = 0.9; armL.add(d2);
-        armR.rotation.x = -0.5; armL.rotation.x = -0.5;
-        weapon = armR;
+        function dagger(fore, side) {
+          var d = joint(fore, 0, -0.36, 0.08); d.rotation.x = -1.15;
+          put(d, GEO.cylLo, leatherMat, 0.07, 0.26, 0.07, 0, 0, 0);
+          put(d, GEO.box, goldMat, 0.2, 0.06, 0.1, 0, 0.15, 0);
+          put(d, GEO.box, weaponMat, 0.085, 0.5, 0.04, 0, 0.42, 0);
+          tilt(put(d, GEO.box, weaponMat, 0.07, 0.4, 0.04, -side * 0.09, 0.8, 0), 0, 0, side * 0.42);
+          put(d, GEO.cone, weaponMat, 0.07, 0.22, 0.04, -side * 0.19, 1.02, 0);
+          return d;
+        }
+        dagger(foreR, 1); var dL = dagger(foreL, -1);
+        weapon = foreR;
       }
-      /* 발밑 오라 링 · 세트 링 · 풀강화 황금 광선 */
+
+      /* ── 발밑 오라 링 · 세트 링 · 풀강화 황금 광선 ─────── */
       var auraRing = new T.Mesh(GEO.ringThin, basicMat(new T.Color(c.color || '#FF7A3C'), 0.5));
       auraRing.rotation.x = -Math.PI / 2; auraRing.position.y = 0.06; auraRing.scale.set(1.05, 1.05, 1); grp.add(auraRing);
       var setRing = new T.Mesh(GEO.torusThick, basicMat(new T.Color(c.color || '#FF7A3C'), 0.85));
@@ -11983,7 +12206,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       }
       var glowSprite = makeGlowSprite(accent, 2.6, 0.5); glowSprite.position.y = 1.3; grp.add(glowSprite);
       var glowLight = new T.PointLight(accent, 0.9, 9, 2); glowLight.position.set(0, 1.9, 0.4); grp.add(glowLight);
-      /* 보호막 · 불굴 돔 · 반격 링 (버프 연출용, 필요할 때만 표시) */
+      /* 보호막 · 불굴 돔 · 반격 링 */
       var shieldMesh = new T.Mesh(GEO.sph, new T.MeshBasicMaterial({ color: new T.Color('#B49BFF'), transparent: true, opacity: 0.22, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide }));
       shieldMesh.scale.set(2.1, 2.5, 2.1); shieldMesh.position.y = 1.2; shieldMesh.visible = false; grp.add(shieldMesh);
       var domeMesh = new T.Mesh(GEO.hemi, new T.MeshBasicMaterial({ color: new T.Color('#FFD34D'), transparent: true, opacity: 0.16, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide }));
@@ -11993,14 +12216,13 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
       grp.position.set(hero3.x, 0, hero3.z); grp.rotation.y = hero3.rot;
       scene.add(grp);
-      hero3.grp = grp; hero3.body = body; hero3.armL = armL; hero3.armR = armR; hero3.legL = legL; hero3.legR = legR;
+      hero3.grp = grp; hero3.body = body; hero3.armL = armL; hero3.armR = armR; hero3.legL = LL.leg; hero3.legR = LR.leg;
+      hero3.shinL = LL.shin; hero3.shinR = LR.shin; hero3.foreL = foreL; hero3.foreR = foreR;
+      hero3.torso = torso; hero3.headGrp = headGrp; hero3.cape = cape;
       hero3.weapon = weapon; hero3.weaponMat = weaponMat; hero3.armorMat = armorMat; hero3.trimMat = trimMat;
       hero3.glowSprite = glowSprite; hero3.glowLight = glowLight; hero3.auraRing = auraRing; hero3.setRing = setRing;
       hero3.setBeam = setBeam; hero3.maxRays = maxRays; hero3.shieldMesh = shieldMesh; hero3.domeMesh = domeMesh;
-      hero3.ringCounter = ringCounter; hero3.staffOrb = staffOrb; hero3.orbs = [];
-      if (cls === 'mage') {
-        for (var k = 0; k < grp.children.length; k++) if (grp.children[k].geometry === GEO.oct) hero3.orbs.push(grp.children[k]);
-      }
+      hero3.ringCounter = ringCounter; hero3.staffOrb = staffOrb; hero3.orbs = orbsList;
       hero3.lastGearSig = '';
       applyHeroGear(true);
       return grp;
@@ -12063,122 +12285,542 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     /* ══════════════════════════════════════════════════════════
        몬스터 3D 모델
        ══════════════════════════════════════════════════════════ */
+    /* ══════════════════════════════════════════════════════════
+       v3.1 — 몬스터 3D 모델 전면 개편 (조형 · 관절 · 실루엣)
+         고블린 · 늑대 · 웜 · 슬라임 · 좀비 · 역귀 · 다크 메이지 ·
+         타락한 기사 · 심연 사냥꾼/그림자 군주 · 골렘 + 보스 장식
+       ══════════════════════════════════════════════════════════ */
     function buildMobModel(e) {
       var grp = new T.Group();
       var body = new T.Group(); grp.add(body);
       var col = new T.Color(e.color || '#9AA7C2');
+      var shape = e.shape || 'slime';
       var mainMat = new T.MeshStandardMaterial({ color: col, roughness: 0.62, metalness: 0.12, emissive: col.clone().multiplyScalar(0.3), emissiveIntensity: 0.7, flatShading: true });
       var darkCol = col.clone().multiplyScalar(0.4);
       var darkMat = new T.MeshStandardMaterial({ color: darkCol, roughness: 0.75, flatShading: true });
-      var boneMat = new T.MeshStandardMaterial({ color: 0xd8dce6, roughness: 0.6 });
-      var eyeMat = new T.MeshBasicMaterial({ color: 0xffffff });
-      var parts = { armL: null, armR: null, head: null, body: body, tail: null, wings: null, core: null };
-      var shape = e.shape || 'slime';
-      var h = 1.6, i;
-      function box(mat, sx, sy, sz, x, y, z) { var m = new T.Mesh(GEO.box, mat); m.scale.set(sx, sy, sz); m.position.set(x, y, z); m.castShadow = true; body.add(m); return m; }
-      function ball(mat, sx, sy, sz, x, y, z) { var m = new T.Mesh(GEO.sph, mat); m.scale.set(sx, sy, sz); m.position.set(x, y, z); m.castShadow = true; body.add(m); return m; }
-      function cone(mat, sx, sy, sz, x, y, z) { var m = new T.Mesh(GEO.cone, mat); m.scale.set(sx, sy, sz); m.position.set(x, y, z); m.castShadow = true; body.add(m); return m; }
-      if (shape === 'slime') {
-        h = 1.15;
-        var s = ball(mainMat, 1.25, 0.82, 1.15, 0, 0.42, 0);
-        ball(eyeMat, 0.14, 0.16, 0.1, -0.22, 0.52, 0.5); ball(eyeMat, 0.14, 0.16, 0.1, 0.22, 0.52, 0.5);
-        ball(darkMat, 0.07, 0.08, 0.05, -0.22, 0.52, 0.56); ball(darkMat, 0.07, 0.08, 0.05, 0.22, 0.52, 0.56);
-        parts.head = s;
-      } else if (shape === 'beast') {
-        h = 1.55;
-        box(mainMat, 0.56, 0.5, 1.0, 0, 0.86, 0);
-        box(mainMat, 0.4, 0.4, 0.46, 0, 1.02, 0.62);
-        cone(mainMat, 0.2, 0.32, 0.2, -0.15, 1.3, 0.58); cone(mainMat, 0.2, 0.32, 0.2, 0.15, 1.3, 0.58);
-        cone(mainMat, 0.18, 0.6, 0.18, 0, 0.95, -0.72);
-        box(darkMat, 0.16, 0.5, 0.18, -0.2, 0.36, 0.34); box(darkMat, 0.16, 0.5, 0.18, 0.2, 0.36, 0.34);
-        box(darkMat, 0.16, 0.5, 0.18, -0.2, 0.36, -0.34); box(darkMat, 0.16, 0.5, 0.18, 0.2, 0.36, -0.34);
-        ball(eyeMat, 0.1, 0.1, 0.06, -0.14, 1.08, 0.86); ball(eyeMat, 0.1, 0.1, 0.06, 0.14, 1.08, 0.86);
+      var boneMat = new T.MeshStandardMaterial({ color: 0xe6e2d2, roughness: 0.6, flatShading: true });
+      var eyeYellow = (shape === 'goblin' || shape === 'wolf' || shape === 'beast');
+      var eyeMat = new T.MeshBasicMaterial({ color: eyeYellow ? 0xfff06a : (shape === 'slime' ? 0xffffff : col.clone().lerp(new T.Color(0xffffff), 0.55)) });
+      var accentMat = new T.MeshBasicMaterial({ color: col });
+      var glowMat = new T.MeshBasicMaterial({ color: col.clone().lerp(new T.Color(0xffffff), 0.25), transparent: true, opacity: 0.92, blending: T.AdditiveBlending, depthWrite: false });
+      var parts = { armL: null, armR: null, head: null, body: body, tail: null, wings: null, core: null, legs: null, knees: null, segs: null, jaw: null, cape: null, ring: null, weapon: null, bubbles: null };
+      var h = 1.6, topY = 1.6, i;
+      function put(parent, geo, mat, sx, sy, sz, x, y, z) { var m = new T.Mesh(geo, mat); m.scale.set(sx, sy, sz); m.position.set(x, y, z); m.castShadow = (sx * sy * sz > 0.16); parent.add(m); return m; }
+      function joint(parent, x, y, z) { var q = new T.Group(); q.position.set(x, y, z); parent.add(q); return q; }
+      function tilt(m, rx, ry, rz) { m.rotation.set(rx || 0, ry || 0, rz || 0); return m; }
+
+      if (shape === 'goblin') {
+        /* ── 고블린: 구부정한 몸 · 큰 머리 · 뾰족 귀 · 뾰족 코 · 송곳니 · 가죽 갑옷 · 몽둥이 ── */
+        h = 2.05; topY = 1.95;
+        var leather = new T.MeshStandardMaterial({ color: 0x4a3524, roughness: 0.85, flatShading: true });
+        var metal = new T.MeshStandardMaterial({ color: 0x8a94a6, roughness: 0.4, metalness: 0.75, flatShading: true });
+        var wood = new T.MeshStandardMaterial({ color: 0x5b3d22, roughness: 0.9, flatShading: true });
+        var belly = new T.MeshStandardMaterial({ color: col.clone().lerp(new T.Color(0xc9d48a), 0.35), roughness: 0.7, flatShading: true });
+        var torso = joint(body, 0, 0.66, 0); torso.rotation.x = 0.26;
+        put(torso, GEO.sph, mainMat, 0.68, 0.66, 0.56, 0, 0.24, 0);
+        put(torso, GEO.sph, belly, 0.44, 0.44, 0.34, 0, 0.16, 0.14);
+        put(torso, GEO.box, leather, 0.62, 0.3, 0.48, 0, 0.44, 0);
+        put(torso, GEO.box, metal, 0.2, 0.2, 0.05, 0, 0.46, 0.25);
+        put(torso, GEO.box, leather, 0.7, 0.12, 0.54, 0, 0.02, 0);
+        put(torso, GEO.box, metal, 0.15, 0.14, 0.06, 0, 0.02, 0.28);
+        tilt(put(torso, GEO.box, leather, 0.28, 0.36, 0.07, 0, -0.18, 0.22), 0.15, 0, 0);
+        /* 머리 */
+        var head = joint(torso, 0, 0.84, 0.08);
+        put(head, GEO.sph, mainMat, 0.72, 0.64, 0.66, 0, 0.06, 0);
+        put(head, GEO.box, belly, 0.5, 0.16, 0.44, 0, -0.2, 0.1);
+        tilt(put(head, GEO.cone, mainMat, 0.15, 0.46, 0.15, 0, 0.0, 0.34), Math.PI / 2 + 0.15, 0, 0);   // 뾰족 코
+        put(head, GEO.box, darkMat, 0.5, 0.08, 0.14, 0, 0.15, 0.26);
+        put(head, GEO.sph, eyeMat, 0.12, 0.09, 0.07, -0.17, 0.05, 0.29);
+        put(head, GEO.sph, eyeMat, 0.12, 0.09, 0.07, 0.17, 0.05, 0.29);
+        put(head, GEO.sph, darkMat, 0.04, 0.05, 0.03, -0.17, 0.05, 0.33);
+        put(head, GEO.sph, darkMat, 0.04, 0.05, 0.03, 0.17, 0.05, 0.33);
+        /* 긴 뾰족 귀 */
+        tilt(put(head, GEO.cone, mainMat, 0.17, 0.82, 0.11, -0.4, 0.12, -0.04), -0.35, 0, Math.PI / 2 - 0.25);
+        tilt(put(head, GEO.cone, mainMat, 0.17, 0.82, 0.11, 0.4, 0.12, -0.04), -0.35, 0, -(Math.PI / 2 - 0.25));
+        tilt(put(head, GEO.cone, belly, 0.09, 0.56, 0.05, -0.42, 0.12, -0.02), -0.35, 0, Math.PI / 2 - 0.25);
+        tilt(put(head, GEO.cone, belly, 0.09, 0.56, 0.05, 0.42, 0.12, -0.02), -0.35, 0, -(Math.PI / 2 - 0.25));
+        /* 송곳니 (위·아래) */
+        tilt(put(head, GEO.cone, boneMat, 0.07, 0.17, 0.07, -0.13, -0.2, 0.3), Math.PI, 0, 0);
+        tilt(put(head, GEO.cone, boneMat, 0.07, 0.17, 0.07, 0.13, -0.2, 0.3), Math.PI, 0, 0);
+        tilt(put(head, GEO.cone, boneMat, 0.06, 0.22, 0.06, -0.22, -0.1, 0.27), 0.15, 0, 0);
+        tilt(put(head, GEO.cone, boneMat, 0.06, 0.22, 0.06, 0.22, -0.1, 0.27), 0.15, 0, 0);
+        parts.head = head;
+        /* 팔 (어깨 → 팔꿈치) + 몽둥이 */
+        function gArm(sx) {
+          var arm = joint(torso, sx * 0.42, 0.5, 0.02);
+          put(arm, GEO.sph, mainMat, 0.22, 0.2, 0.22, 0, 0, 0);
+          put(arm, GEO.cyl, mainMat, 0.15, 0.36, 0.15, 0, -0.17, 0);
+          var fore = joint(arm, 0, -0.34, 0);
+          put(fore, GEO.cyl, mainMat, 0.13, 0.32, 0.13, 0, -0.15, 0);
+          put(fore, GEO.box, leather, 0.17, 0.1, 0.17, 0, -0.18, 0);
+          put(fore, GEO.sph, mainMat, 0.18, 0.16, 0.18, 0, -0.34, 0);
+          return fore;
+        }
+        var gForeL = gArm(-1), gForeR = gArm(1);
+        parts.armL = gForeL.parent; parts.armR = gForeR.parent; parts.foreL = gForeL; parts.foreR = gForeR;
+        var club = joint(gForeR, 0, -0.36, 0.06); club.rotation.x = -1.0;
+        put(club, GEO.cylLo, wood, 0.075, 0.52, 0.075, 0, 0.1, 0);
+        put(club, GEO.dode, wood, 0.34, 0.44, 0.34, 0, 0.46, 0);
+        for (i = 0; i < 5; i++) { var ca = i * D2R / 5; tilt(put(club, GEO.cone, metal, 0.07, 0.18, 0.07, Math.cos(ca) * 0.15, 0.46, Math.sin(ca) * 0.15), Math.sin(ca) * 1.1, 0, -Math.cos(ca) * 1.1); }
+        parts.weapon = club;
+        /* 다리 */
+        function gLeg(sx) {
+          var leg = joint(body, sx * 0.2, 0.64, 0);
+          put(leg, GEO.cyl, mainMat, 0.18, 0.32, 0.18, 0, -0.15, 0);
+          var shin = joint(leg, 0, -0.3, 0);
+          put(shin, GEO.cyl, mainMat, 0.14, 0.28, 0.14, 0, -0.14, 0);
+          put(shin, GEO.box, leather, 0.21, 0.12, 0.36, 0, -0.3, 0.08);
+          return { leg: leg, shin: shin };
+        }
+        var gl = gLeg(-1), gr = gLeg(1);
+        parts.legL = gl.leg; parts.legR = gr.leg; parts.shinL = gl.shin; parts.shinR = gr.shin;
+      } else if (shape === 'wolf' || shape === 'beast') {
+        /* ── 늑대: 날렵한 4족 · 주둥이·이빨 · 쫑긋 귀 · 목덜미 갈기 · 흔들리는 꼬리 ── */
+        h = 1.75; topY = 1.65;
+        var fur2 = new T.MeshStandardMaterial({ color: col.clone().multiplyScalar(0.55), roughness: 0.8, flatShading: true });
+        var chestM = new T.MeshStandardMaterial({ color: col.clone().lerp(new T.Color(0xdfe8f5), 0.4), roughness: 0.75, flatShading: true });
+        put(body, GEO.sph, mainMat, 0.64, 0.6, 1.25, 0, 0.86, -0.05);
+        put(body, GEO.sph, chestM, 0.56, 0.56, 0.52, 0, 0.82, 0.42);
+        put(body, GEO.box, fur2, 0.4, 0.16, 0.95, 0, 1.1, -0.12);
+        for (i = 0; i < 5; i++) tilt(put(body, GEO.cone, fur2, 0.2, 0.44, 0.2, 0, 1.14 + i * 0.015, 0.42 - i * 0.2), -0.55, 0, 0);
+        var neck = joint(body, 0, 1.02, 0.58);
+        put(neck, GEO.sph, mainMat, 0.44, 0.44, 0.52, 0, 0.02, 0.08);
+        var wHead = joint(neck, 0, 0.08, 0.26);
+        put(wHead, GEO.sph, mainMat, 0.46, 0.4, 0.5, 0, 0, 0);
+        put(wHead, GEO.box, mainMat, 0.26, 0.2, 0.44, 0, -0.07, 0.36);
+        put(wHead, GEO.box, chestM, 0.2, 0.07, 0.32, 0, -0.15, 0.34);
+        put(wHead, GEO.sph, darkMat, 0.14, 0.11, 0.12, 0, -0.02, 0.58);
+        var jaw = joint(wHead, 0, -0.16, 0.18);
+        put(jaw, GEO.box, fur2, 0.22, 0.07, 0.36, 0, -0.02, 0.14);
+        tilt(put(wHead, GEO.cone, boneMat, 0.065, 0.17, 0.065, -0.085, -0.19, 0.46), Math.PI, 0, 0);
+        tilt(put(wHead, GEO.cone, boneMat, 0.065, 0.17, 0.065, 0.085, -0.19, 0.46), Math.PI, 0, 0);
+        tilt(put(wHead, GEO.cone, boneMat, 0.06, 0.14, 0.06, -0.085, -0.14, 0.33), Math.PI, 0, 0);
+        tilt(put(wHead, GEO.cone, boneMat, 0.06, 0.14, 0.06, 0.085, -0.14, 0.33), Math.PI, 0, 0);
+        tilt(put(jaw, GEO.cone, boneMat, 0.055, 0.15, 0.055, -0.08, 0.05, 0.26), 0, 0, 0);
+        tilt(put(jaw, GEO.cone, boneMat, 0.055, 0.15, 0.055, 0.08, 0.05, 0.26), 0, 0, 0);
+        tilt(put(wHead, GEO.cone, mainMat, 0.17, 0.4, 0.13, -0.18, 0.28, -0.04), -0.12, 0, 0.22);
+        tilt(put(wHead, GEO.cone, mainMat, 0.17, 0.4, 0.13, 0.18, 0.28, -0.04), -0.12, 0, -0.22);
+        tilt(put(wHead, GEO.cone, fur2, 0.09, 0.26, 0.07, -0.18, 0.26, 0.01), -0.12, 0, 0.22);
+        tilt(put(wHead, GEO.cone, fur2, 0.09, 0.26, 0.07, 0.18, 0.26, 0.01), -0.12, 0, -0.22);
+        put(wHead, GEO.sph, eyeMat, 0.11, 0.075, 0.08, -0.16, 0.06, 0.22);
+        put(wHead, GEO.sph, eyeMat, 0.11, 0.075, 0.08, 0.16, 0.06, 0.22);
+        tilt(put(wHead, GEO.box, fur2, 0.18, 0.055, 0.1, -0.15, 0.125, 0.23), 0, 0, -0.3);
+        tilt(put(wHead, GEO.box, fur2, 0.18, 0.055, 0.1, 0.15, 0.125, 0.23), 0, 0, 0.3);
+        parts.head = wHead; parts.jaw = jaw;
+        var wTail = joint(body, 0, 1.0, -0.62);
+        tilt(put(wTail, GEO.cone, mainMat, 0.2, 0.52, 0.2, 0, 0.1, -0.2), -1.0, 0, 0);
+        tilt(put(wTail, GEO.cone, fur2, 0.16, 0.44, 0.16, 0, 0.3, -0.44), -1.3, 0, 0);
+        tilt(put(wTail, GEO.cone, mainMat, 0.13, 0.36, 0.13, 0, 0.58, -0.56), -1.6, 0, 0);
+        parts.tail = wTail;
+        function wolfLeg(sx, sz) {
+          var leg = joint(body, sx, 0.82, sz);
+          put(leg, GEO.cyl, mainMat, 0.21, 0.42, 0.21, 0, -0.2, 0);
+          var knee = joint(leg, 0, -0.4, 0);
+          put(knee, GEO.cyl, fur2, 0.14, 0.36, 0.14, 0, -0.18, 0);
+          put(knee, GEO.box, darkMat, 0.22, 0.13, 0.3, 0, -0.37, 0.05);
+          tilt(put(knee, GEO.cone, boneMat, 0.05, 0.13, 0.05, -0.07, -0.42, 0.24), 2.0, 0, 0);
+          tilt(put(knee, GEO.cone, boneMat, 0.05, 0.13, 0.05, 0.07, -0.42, 0.24), 2.0, 0, 0);
+          return { leg: leg, knee: knee };
+        }
+        var FL = wolfLeg(-0.24, 0.44), FR = wolfLeg(0.24, 0.44), BL = wolfLeg(-0.24, -0.46), BR = wolfLeg(0.24, -0.46);
+        parts.legs = [FL.leg, FR.leg, BL.leg, BR.leg]; parts.knees = [FL.knee, FR.knee, BL.knee, BR.knee];
+      } else if (shape === 'worm') {
+        /* ── 웜: 8마디 구불거리는 거대 샌드웜 · 갑각 링·등가시 · 원형 입·이빨 고리 ── */
+        h = 3.05; topY = 2.85;
+        var plateM = new T.MeshStandardMaterial({ color: col.clone().multiplyScalar(0.42), roughness: 0.5, metalness: 0.32, flatShading: true });
+        var segN = 7, segs = [];
+        var pathY = [1.95, 1.7, 1.38, 1.05, 0.75, 0.5, 0.3];
+        var pathZ = [1.02, 0.46, -0.02, -0.46, -0.86, -1.2, -1.5];
+        for (var si = 0; si < segN; si++) {
+          var sg = joint(body, 0, pathY[si], pathZ[si]);
+          var r = 1 - si * 0.08;
+          tilt(put(sg, GEO.cyl, mainMat, 0.74 * r, 0.68, 0.64 * r, 0, 0, 0), Math.PI / 2, 0, 0);
+          tilt(put(sg, GEO.cyl, plateM, 0.8 * r, 0.17, 0.7 * r, 0, 0, 0), Math.PI / 2, 0, 0);
+          tilt(put(sg, GEO.cone, plateM, 0.22 * r, 0.48 * r, 0.22 * r, 0, 0.4 * r, 0), 0, 0, 0);
+          if (si % 2 === 0) {
+            tilt(put(sg, GEO.cone, boneMat, 0.12 * r, 0.34 * r, 0.12 * r, -0.34 * r, 0.3 * r, 0), 0, 0, 0.8);
+            tilt(put(sg, GEO.cone, boneMat, 0.12 * r, 0.34 * r, 0.12 * r, 0.34 * r, 0.3 * r, 0), 0, 0, -0.8);
+          }
+          segs.push({ grp: sg, r: r, i: si, by: pathY[si], bz: pathZ[si] });
+        }
+        /* 머리(0번 마디): 원형으로 벌어진 입 + 이빨 고리 */
+        var hd = segs[0].grp;
+        put(hd, GEO.sph, mainMat, 1.04, 0.98, 0.98, 0, 0.05, 0.28);
+        put(hd, GEO.sph, plateM, 0.94, 0.38, 0.84, 0, 0.42, 0.2);
+        tilt(put(hd, GEO.cone, plateM, 0.2, 0.52, 0.2, 0, 0.7, 0.16), -0.25, 0, 0);
+        var maw = joint(hd, 0, 0.04, 0.66);
+        put(maw, GEO.torus, plateM, 0.48, 0.48, 0.48, 0, 0, 0);
+        put(maw, GEO.sph, new T.MeshBasicMaterial({ color: 0x14040a }), 0.82, 0.82, 0.42, 0, 0, -0.14);
+        var mouthCore = put(maw, GEO.sph, glowMat, 0.52, 0.52, 0.36, 0, 0, -0.08);
+        for (i = 0; i < 8; i++) {
+          var ta = i * D2R / 8;
+          var th = joint(maw, Math.cos(ta) * 0.36, Math.sin(ta) * 0.36, 0.08);
+          th.rotation.set(0, 0, ta + Math.PI / 2);
+          tilt(put(th, GEO.cone, boneMat, 0.13, 0.38, 0.13, 0, 0.1, 0), 0, 0, 0);
+        }
+        for (i = 0; i < 4; i++) {
+          var tb = i * D2R / 4 + 0.4;
+          var th2 = joint(maw, Math.cos(tb) * 0.46, Math.sin(tb) * 0.46, -0.02);
+          th2.rotation.set(Math.PI / 2, 0, 0);
+          tilt(put(th2, GEO.cone, boneMat, 0.15, 0.46, 0.15, 0, 0.16, 0), 0, 0, 0);
+        }
+        parts.maw = maw; parts.segs = segs; parts.head = hd; parts.core = mouthCore;
+        grp.userData.float = false;
+      } else if (shape === 'slime') {
+        /* ── 슬라임: 반투명 젤리 돔 + 내부 발광 코어 + 방울(스쿼시/스트레치) ── */
+        h = 1.3; topY = 1.15;
+        var jelly = new T.MeshStandardMaterial({ color: col, roughness: 0.18, metalness: 0.05, emissive: col.clone().multiplyScalar(0.35), emissiveIntensity: 0.55, transparent: true, opacity: 0.72 });
+        jelly.side = T.DoubleSide;
+        var dome = put(body, GEO.sph, jelly, 1.38, 1.02, 1.26, 0, 0.5, 0);
+        put(body, GEO.sph, jelly, 0.72, 0.44, 0.72, -0.4, 0.16, 0.25);
+        put(body, GEO.sph, jelly, 0.56, 0.36, 0.56, 0.44, 0.14, -0.2);
+        var slCore = put(body, GEO.sph, new T.MeshBasicMaterial({ color: col.clone().lerp(new T.Color(0xffffff), 0.4) }), 0.5, 0.44, 0.5, 0, 0.42, 0.02);
+        slCore.castShadow = false;
+        var coreGlow = makeGlowSprite(col, 1.9, 0.85); coreGlow.position.set(0, 0.5, 0); body.add(coreGlow);
+        put(body, GEO.sph, eyeMat, 0.17, 0.21, 0.1, -0.24, 0.62, 0.56);
+        put(body, GEO.sph, eyeMat, 0.17, 0.21, 0.1, 0.24, 0.62, 0.56);
+        put(body, GEO.sph, darkMat, 0.075, 0.09, 0.05, -0.24, 0.62, 0.62);
+        put(body, GEO.sph, darkMat, 0.075, 0.09, 0.05, 0.24, 0.62, 0.62);
+        var bubbles = [];
+        for (i = 0; i < 4; i++) {
+          var bb = put(body, GEO.sph, new T.MeshBasicMaterial({ color: col.clone().lerp(new T.Color(0xffffff), 0.5), transparent: true, opacity: 0.7 }), 0.14, 0.14, 0.14, -0.42 + i * 0.28, 0.9 + (i % 2) * 0.08, -0.22 + (i % 3) * 0.2);
+          bb.castShadow = false; bubbles.push(bb);
+        }
+        parts.core = slCore; parts.head = dome; parts.bubbles = bubbles;
       } else if (shape === 'zombie') {
-        h = 1.75;
-        box(darkMat, 0.18, 0.6, 0.2, -0.15, 0.36, 0); box(darkMat, 0.18, 0.6, 0.2, 0.15, 0.36, 0);
-        box(mainMat, 0.56, 0.66, 0.32, 0, 1.12, 0);
-        var zl = box(darkMat, 0.16, 0.56, 0.16, -0.38, 1.2, 0.36); zl.rotation.x = -1.2; parts.armL = zl;
-        var zr = box(darkMat, 0.16, 0.56, 0.16, 0.38, 1.2, 0.36); zr.rotation.x = -1.2; parts.armR = zr;
-        ball(mainMat, 0.42, 0.42, 0.42, 0, 1.66, 0.06);
-        ball(eyeMat, 0.09, 0.09, 0.05, -0.11, 1.7, 0.25); ball(eyeMat, 0.09, 0.09, 0.05, 0.11, 1.7, 0.25);
+        /* ── 좀비: 망자 두상 · 늑골 노출 · 누더기 · 뻗은 팔 관절 ── */
+        h = 2.0; topY = 1.95;
+        var rag = new T.MeshStandardMaterial({ color: 0x2c2a22, roughness: 0.95, flatShading: true });
+        var torn = new T.MeshStandardMaterial({ color: col.clone().multiplyScalar(0.35), roughness: 0.85, flatShading: true });
+        var zTorso = joint(body, 0, 0.9, 0); zTorso.rotation.x = 0.2;
+        put(zTorso, GEO.box, torn, 0.56, 0.62, 0.34, 0, 0.3, 0);
+        put(zTorso, GEO.box, rag, 0.6, 0.26, 0.38, 0, 0.42, 0);
+        put(zTorso, GEO.box, rag, 0.58, 0.1, 0.36, 0, 0.02, 0);
+        tilt(put(zTorso, GEO.box, boneMat, 0.08, 0.3, 0.05, -0.14, 0.5, 0.19), 0, 0, 0.35);
+        tilt(put(zTorso, GEO.box, boneMat, 0.08, 0.26, 0.05, 0.12, 0.48, 0.19), 0, 0, -0.3);
+        var zHead = joint(zTorso, 0, 0.66, 0.08);
+        put(zHead, GEO.sph, mainMat, 0.44, 0.46, 0.44, 0, 0.14, 0);
+        put(zHead, GEO.box, mainMat, 0.3, 0.14, 0.24, 0, -0.04, 0.14);
+        put(zHead, GEO.sph, darkMat, 0.1, 0.13, 0.08, -0.12, 0.17, 0.2);
+        put(zHead, GEO.sph, darkMat, 0.1, 0.13, 0.08, 0.12, 0.17, 0.2);
+        put(zHead, GEO.sph, eyeMat, 0.05, 0.055, 0.05, -0.12, 0.17, 0.24);
+        put(zHead, GEO.sph, eyeMat, 0.05, 0.055, 0.05, 0.12, 0.17, 0.24);
+        put(zHead, GEO.box, darkMat, 0.16, 0.04, 0.06, 0, 0.0, 0.25);
+        put(zHead, GEO.box, rag, 0.46, 0.12, 0.46, 0, 0.34, 0);
+        parts.head = zHead; parts.torso = zTorso;
+        function zArm(sx) {
+          var arm = joint(zTorso, sx * 0.38, 0.52, 0.04);
+          put(arm, GEO.cyl, torn, 0.16, 0.34, 0.16, 0, -0.16, 0);
+          var fore = joint(arm, 0, -0.32, 0);
+          put(fore, GEO.cyl, mainMat, 0.13, 0.34, 0.13, 0, -0.16, 0);
+          put(fore, GEO.sph, mainMat, 0.16, 0.14, 0.17, 0, -0.34, 0);
+          for (var f = -1; f <= 1; f++) tilt(put(fore, GEO.cone, boneMat, 0.045, 0.14, 0.045, f * 0.06, -0.44, 0.02), Math.PI, 0, 0);
+          return { arm: arm, fore: fore };
+        }
+        var zaL = zArm(-1), zaR = zArm(1);
+        parts.armL = zaL.arm; parts.armR = zaR.arm; parts.foreL = zaL.fore; parts.foreR = zaR.fore;
+        function zLeg(sx) {
+          var leg = joint(body, sx * 0.16, 0.86, 0);
+          put(leg, GEO.cyl, rag, 0.19, 0.42, 0.19, 0, -0.21, 0);
+          var shin = joint(leg, 0, -0.42, 0);
+          put(shin, GEO.cyl, torn, 0.15, 0.38, 0.15, 0, -0.19, 0);
+          put(shin, GEO.box, darkMat, 0.19, 0.14, 0.32, 0, -0.42, 0.06);
+          return { leg: leg, shin: shin };
+        }
+        var zl = zLeg(-1), zr = zLeg(1);
+        parts.legL = zl.leg; parts.legR = zr.leg; parts.shinL = zl.shin; parts.shinR = zr.shin;
       } else if (shape === 'ghost') {
-        h = 1.85;
-        var sp = stdMat(col, { rough: 0.4, emissive: col, ei: 0.55, opacity: 0.82 });
-        var robe = cone(sp, 0.95, 1.45, 0.95, 0, 0.95, 0);
-        var hd = ball(sp, 0.52, 0.52, 0.52, 0, 1.72, 0);
-        ball(eyeMat, 0.11, 0.14, 0.06, -0.14, 1.76, 0.24); ball(eyeMat, 0.11, 0.14, 0.06, 0.14, 1.76, 0.24);
-        parts.head = hd; parts.body = body;
-        var wL = box(sp, 0.34, 0.5, 0.08, -0.5, 1.15, 0); wL.rotation.z = 0.45;
-        parts.tail = robe;
+        /* ── 역귀: 찢어진 두건 로브 · 어둠의 얼굴 · 사슬 소매 · 떠도는 자락 ── */
+        h = 2.25; topY = 2.15;
+        var sp = stdMat(col, { rough: 0.4, emissive: col, ei: 0.55, opacity: 0.86 });
+        var clothD = stdMat(col.clone().multiplyScalar(0.3), { rough: 0.85, emissive: col, ei: 0.3 });
+        put(body, GEO.cone, sp, 1.08, 1.58, 1.08, 0, 0.95, 0);
+        put(body, GEO.cone, clothD, 0.72, 1.1, 0.72, 0, 0.7, 0);
+        var wTail = joint(body, 0, 0.28, 0);
+        tilt(put(wTail, GEO.cone, sp, 0.62, 0.78, 0.62, 0, -0.35, 0), Math.PI, 0, 0);
+        put(body, GEO.sph, clothD, 0.9, 0.36, 0.82, 0, 1.5, 0);
+        for (i = -1; i <= 1; i++) tilt(put(body, GEO.cone, clothD, 0.2, 0.5, 0.2, i * 0.3, 1.72, -0.1), -0.6, 0, -i * 0.4);
+        var gHead = joint(body, 0, 1.78, 0.02);
+        put(gHead, GEO.cone, clothD, 0.64, 0.64, 0.64, 0, 0.1, -0.04);
+        put(gHead, GEO.sph, new T.MeshBasicMaterial({ color: 0x05030c }), 0.42, 0.44, 0.4, 0, 0.0, 0.08);
+        put(gHead, GEO.sph, eyeMat, 0.1, 0.13, 0.06, -0.13, 0.02, 0.28);
+        put(gHead, GEO.sph, eyeMat, 0.1, 0.13, 0.06, 0.13, 0.02, 0.28);
+        parts.head = gHead; parts.tail = wTail;
+        function gArm2(sx) {
+          var arm = joint(body, sx * 0.5, 1.42, 0.06);
+          tilt(put(arm, GEO.cone, sp, 0.36, 0.6, 0.36, 0, -0.24, 0), 0, 0, 0);
+          var fore = joint(arm, 0, -0.42, 0);
+          put(fore, GEO.cyl, clothD, 0.18, 0.34, 0.18, 0, -0.15, 0);
+          put(fore, GEO.sph, darkMat, 0.16, 0.15, 0.17, 0, -0.34, 0);
+          for (var c = -1; c <= 1; c++) tilt(put(fore, GEO.cone, boneMat, 0.05, 0.18, 0.05, c * 0.07, -0.46, 0.03), Math.PI, 0, 0);
+          return { arm: arm, fore: fore };
+        }
+        var ga1 = gArm2(-1), ga2 = gArm2(1);
+        parts.armL = ga1.arm; parts.armR = ga2.arm; parts.foreL = ga1.fore; parts.foreR = ga2.fore;
         grp.userData.float = true;
       } else if (shape === 'mage') {
-        h = 1.95;
-        cone(stdMat(col.clone().multiplyScalar(0.6), { emissive: col, ei: 0.3, rough: 0.6 }), 0.95, 1.45, 0.95, 0, 0.72, 0);
-        var mh = cone(mainMat, 0.5, 0.62, 0.5, 0, 1.85, 0); parts.head = mh;
-        ball(new T.MeshBasicMaterial({ color: new T.Color(col) }), 0.34, 0.34, 0.34, 0.42, 1.5, 0.38);
-        box(darkMat, 0.09, 0.09, 1.5, 0.42, 1.28, 0.38);
-        box(mainMat, 0.14, 0.5, 0.14, -0.42, 1.22, 0.1); box(mainMat, 0.14, 0.5, 0.14, 0.42, 1.15, 0.1);
-        ball(eyeMat, 0.08, 0.08, 0.05, -0.08, 1.86, 0.24); ball(eyeMat, 0.08, 0.08, 0.05, 0.08, 1.86, 0.24);
+        /* ── 다크 메이지: 뿔 달린 로브 후드 · 망토 · 부유 마법 지팡이 · 회전 오브 ── */
+        h = 2.45; topY = 2.05;
+        var robe = stdMat(col.clone().multiplyScalar(0.5), { emissive: col, ei: 0.32, rough: 0.65 });
+        var robe2 = stdMat(col.clone().multiplyScalar(0.26), { emissive: col, ei: 0.2, rough: 0.8 });
+        put(body, GEO.cone, robe, 1.02, 1.68, 1.02, 0, 0.82, 0);
+        put(body, GEO.cone, robe2, 0.78, 1.25, 0.78, 0, 0.62, -0.06);
+        put(body, GEO.cyl, accentMat, 0.9, 0.05, 0.9, 0, 0.1, 0);
+        put(body, GEO.sph, robe2, 0.92, 0.36, 0.8, 0, 1.55, 0);
+        put(body, GEO.box, accentMat, 0.52, 0.07, 0.5, 0, 1.42, 0);
+        var mHead = joint(body, 0, 1.8, 0);
+        put(mHead, GEO.sph, robe2, 0.58, 0.58, 0.58, 0, 0.08, 0);
+        put(mHead, GEO.sph, new T.MeshBasicMaterial({ color: 0x08040e }), 0.38, 0.4, 0.36, 0, 0.04, 0.14);
+        put(mHead, GEO.sph, eyeMat, 0.09, 0.08, 0.06, -0.1, 0.06, 0.3);
+        put(mHead, GEO.sph, eyeMat, 0.09, 0.08, 0.06, 0.1, 0.06, 0.3);
+        tilt(put(mHead, GEO.cone, boneMat, 0.16, 0.5, 0.16, -0.3, 0.44, 0), 0, 0, 0.55);
+        tilt(put(mHead, GEO.cone, boneMat, 0.16, 0.5, 0.16, 0.3, 0.44, 0), 0, 0, -0.55);
+        tilt(put(mHead, GEO.cone, boneMat, 0.11, 0.36, 0.11, -0.46, 0.54, 0), 0, 0, 1.0);
+        tilt(put(mHead, GEO.cone, boneMat, 0.11, 0.36, 0.11, 0.46, 0.54, 0), 0, 0, -1.0);
+        parts.head = mHead;
+        var mArmL = joint(body, -0.5, 1.42, 0.08), mArmR = joint(body, 0.5, 1.42, 0.08);
+        put(mArmL, GEO.cone, robe, 0.32, 0.58, 0.32, 0, -0.24, 0);
+        put(mArmR, GEO.cone, robe, 0.32, 0.58, 0.32, 0, -0.24, 0);
+        put(mArmL, GEO.sph, robe2, 0.17, 0.19, 0.17, 0, -0.54, 0);
+        put(mArmR, GEO.sph, robe2, 0.17, 0.19, 0.17, 0, -0.54, 0);
+        tilt(put(mArmL, GEO.cone, boneMat, 0.06, 0.2, 0.06, -0.04, -0.66, 0.02), Math.PI, 0, 0);
+        tilt(put(mArmL, GEO.cone, boneMat, 0.06, 0.2, 0.06, 0.04, -0.66, 0.02), Math.PI, 0, 0);
+        var mStaff = joint(mArmR, 0, -0.54, 0.12); mStaff.rotation.x = 0.24;
+        put(mStaff, GEO.cylLo, darkMat, 0.09, 2.15, 0.09, 0, 0.5, 0);
+        tilt(put(mStaff, GEO.cone, accentMat, 0.22, 0.4, 0.22, -0.17, 1.66, 0), 0, 0, 0.6);
+        tilt(put(mStaff, GEO.cone, accentMat, 0.22, 0.4, 0.22, 0.17, 1.66, 0), 0, 0, -0.6);
+        var stOrb = put(mStaff, GEO.oct, new T.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.9, roughness: 0.2 }), 0.46, 0.46, 0.46, 0, 1.72, 0);
+        tilt(put(mStaff, GEO.torus, accentMat, 0.38, 0.38, 0.38, 0, 1.72, 0), Math.PI / 2, 0, 0);
+        var sg2 = makeGlowSprite(col, 1.9, 0.85); sg2.position.set(0, 1.72, 0); mStaff.add(sg2);
+        var orbit = joint(body, 0, 1.2, 0.66);
+        var ob1 = put(orbit, GEO.oct, new T.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.92, blending: T.AdditiveBlending, depthWrite: false }), 0.34, 0.34, 0.34, 0, 0, 0);
+        var ob2 = put(orbit, GEO.oct, new T.MeshBasicMaterial({ color: col.clone().lerp(new T.Color(0xffffff), 0.5), transparent: true, opacity: 0.8, blending: T.AdditiveBlending, depthWrite: false }), 0.2, 0.2, 0.2, 0, 0, 0);
+        ob1.castShadow = false; ob2.castShadow = false;
+        parts.armL = mArmL; parts.armR = mArmR; parts.core = orbit; parts.orb2 = ob2; parts.weapon = mStaff;
       } else if (shape === 'knight') {
-        h = 2.0;
-        box(darkMat, 0.2, 0.62, 0.22, -0.16, 0.38, 0); box(darkMat, 0.2, 0.62, 0.22, 0.16, 0.38, 0);
-        box(mainMat, 0.64, 0.7, 0.38, 0, 1.18, 0);
-        box(boneMat, 0.28, 0.2, 0.16, -0.42, 1.48, 0); box(boneMat, 0.28, 0.2, 0.16, 0.42, 1.48, 0);
-        var kh = box(boneMat, 0.4, 0.4, 0.4, 0, 1.74, 0); parts.head = kh;
-        box(darkMat, 0.3, 0.08, 0.06, 0, 1.74, 0.2);
-        var kaL = box(mainMat, 0.16, 0.54, 0.16, -0.42, 1.12, 0.1); parts.armL = kaL;
-        var kaR = box(mainMat, 0.16, 0.54, 0.16, 0.42, 1.12, 0.1); parts.armR = kaR;
-        var kshield = box(boneMat, 0.12, 0.8, 0.62, -0.52, 1.02, 0.22);
-        var ksword = box(boneMat, 0.1, 1.25, 0.08, 0.56, 1.2, 0.3); ksword.rotation.x = 0.4; parts.tail = ksword;
+        /* ── 타락한 기사: 중갑 흉갑 · 견갑 스파이크 · 뿔 투구 · 망토 · 대검 · 방패 ── */
+        h = 2.75; topY = 2.35;
+        var steel = new T.MeshStandardMaterial({ color: col.clone().multiplyScalar(0.75), roughness: 0.35, metalness: 0.8, flatShading: true });
+        var steel2 = new T.MeshStandardMaterial({ color: col.clone().multiplyScalar(0.4), roughness: 0.45, metalness: 0.7, flatShading: true });
+        var trimK = new T.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.7, roughness: 0.35, metalness: 0.6, flatShading: true });
+        var capeM = new T.MeshStandardMaterial({ color: col.clone().multiplyScalar(0.3), roughness: 0.9, side: T.DoubleSide, flatShading: true });
+        function kLeg(sx) {
+          var leg = joint(body, sx * 0.2, 0.98, 0);
+          put(leg, GEO.cyl, steel2, 0.23, 0.44, 0.23, 0, -0.22, 0);
+          put(leg, GEO.box, steel, 0.2, 0.3, 0.08, 0, -0.2, 0.14);
+          var shin = joint(leg, 0, -0.44, 0);
+          put(shin, GEO.cyl, steel, 0.2, 0.42, 0.2, 0, -0.2, 0);
+          put(shin, GEO.sph, trimK, 0.18, 0.16, 0.14, 0, 0.0, 0.11);
+          put(shin, GEO.box, steel2, 0.24, 0.16, 0.4, 0, -0.47, 0.08);
+          return { leg: leg, shin: shin };
+        }
+        var kl = kLeg(-1), kr = kLeg(1);
+        parts.legL = kl.leg; parts.legR = kr.leg; parts.shinL = kl.shin; parts.shinR = kr.shin;
+        var kTorso = joint(body, 0, 1.06, 0);
+        put(kTorso, GEO.box, steel2, 0.46, 0.26, 0.34, 0, 0.08, 0);
+        put(kTorso, GEO.box, steel, 0.7, 0.5, 0.44, 0, 0.44, 0);
+        put(kTorso, GEO.sph, steel, 0.74, 0.3, 0.46, 0, 0.6, 0);
+        put(kTorso, GEO.box, trimK, 0.22, 0.3, 0.06, 0, 0.46, 0.225);
+        put(kTorso, GEO.box, steel2, 0.74, 0.1, 0.46, 0, 0.08, 0);
+        tilt(put(body, GEO.box, steel2, 0.22, 0.34, 0.08, -0.2, 0.84, 0.16), 0.22, 0, 0);
+        tilt(put(body, GEO.box, steel2, 0.22, 0.34, 0.08, 0.2, 0.84, 0.16), 0.22, 0, 0);
+        tilt(put(body, GEO.box, trimK, 0.2, 0.36, 0.06, 0, 0.84, 0.2), 0.22, 0, 0);
+        var kArmL = joint(kTorso, -0.5, 0.58, 0), kArmR = joint(kTorso, 0.5, 0.58, 0);
+        put(kArmL, GEO.sph, steel, 0.44, 0.34, 0.44, -0.04, 0.06, 0);
+        put(kArmR, GEO.sph, steel, 0.44, 0.34, 0.44, 0.04, 0.06, 0);
+        tilt(put(kArmL, GEO.cone, trimK, 0.16, 0.42, 0.16, -0.16, 0.28, 0), 0, 0, 0.7);
+        tilt(put(kArmR, GEO.cone, trimK, 0.16, 0.42, 0.16, 0.16, 0.28, 0), 0, 0, -0.7);
+        tilt(put(kArmL, GEO.cone, trimK, 0.12, 0.3, 0.12, -0.28, 0.18, 0), 0, 0, 1.15);
+        tilt(put(kArmR, GEO.cone, trimK, 0.12, 0.3, 0.12, 0.28, 0.18, 0), 0, 0, -1.15);
+        function kArm(arm) {
+          put(arm, GEO.cyl, steel2, 0.19, 0.36, 0.19, 0, -0.16, 0);
+          var fore = joint(arm, 0, -0.34, 0);
+          put(fore, GEO.cyl, steel, 0.17, 0.34, 0.17, 0, -0.16, 0);
+          put(fore, GEO.box, trimK, 0.19, 0.1, 0.19, 0, -0.12, 0);
+          put(fore, GEO.sph, steel2, 0.17, 0.17, 0.18, 0, -0.38, 0);
+          return fore;
+        }
+        var kForeL = kArm(kArmL), kForeR = kArm(kArmR);
+        parts.armL = kArmL; parts.armR = kArmR; parts.foreL = kForeL; parts.foreR = kForeR;
+        var kHead = joint(kTorso, 0, 0.72, 0);
+        put(kHead, GEO.cyl, steel, 0.42, 0.46, 0.44, 0, 0.2, 0);
+        put(kHead, GEO.sph, steel, 0.42, 0.3, 0.44, 0, 0.42, 0);
+        put(kHead, GEO.box, darkMat, 0.34, 0.09, 0.08, 0, 0.22, 0.2);
+        put(kHead, GEO.box, trimK, 0.07, 0.04, 0.03, -0.09, 0.22, 0.245);
+        put(kHead, GEO.box, trimK, 0.07, 0.04, 0.03, 0.09, 0.22, 0.245);
+        put(kHead, GEO.box, steel2, 0.08, 0.24, 0.06, 0, 0.14, 0.22);
+        tilt(put(kHead, GEO.cone, trimK, 0.16, 0.56, 0.16, -0.3, 0.56, 0), -0.1, 0, 0.75);
+        tilt(put(kHead, GEO.cone, trimK, 0.16, 0.56, 0.16, 0.3, 0.56, 0), -0.1, 0, -0.75);
+        parts.head = kHead;
+        var kCape = joint(kTorso, 0, 0.56, -0.24);
+        put(kCape, GEO.box, capeM, 0.8, 1.15, 0.04, 0, -0.58, 0);
+        parts.cape = kCape;
+        var kWeapon = joint(kForeR, 0, -0.38, 0.1); kWeapon.rotation.x = -0.3;
+        put(kWeapon, GEO.cylLo, darkMat, 0.08, 0.44, 0.08, 0, 0, 0);
+        put(kWeapon, GEO.box, trimK, 0.6, 0.1, 0.14, 0, 0.26, 0);
+        put(kWeapon, GEO.box, steel, 0.24, 1.5, 0.07, 0, 1.06, 0);
+        put(kWeapon, GEO.cone, steel, 0.24, 0.44, 0.07, 0, 2.0, 0);
+        put(kWeapon, GEO.box, trimK, 0.06, 1.2, 0.09, 0, 1.05, 0);
+        parts.weapon = kWeapon;
+        var kShield = joint(kForeL, 0, -0.36, 0.14); kShield.rotation.y = 0.2;
+        put(kShield, GEO.box, steel2, 0.72, 0.92, 0.1, 0, 0, 0);
+        put(kShield, GEO.box, trimK, 0.1, 0.9, 0.13, 0, 0, 0);
+        put(kShield, GEO.box, trimK, 0.66, 0.1, 0.13, 0, 0, 0);
+        put(kShield, GEO.sph, trimK, 0.2, 0.2, 0.16, 0, 0, 0.06);
+        parts.shield = kShield;
       } else if (shape === 'demon') {
-        h = 2.35;
-        box(darkMat, 0.24, 0.68, 0.26, -0.2, 0.42, 0); box(darkMat, 0.24, 0.68, 0.26, 0.2, 0.42, 0);
-        box(mainMat, 0.82, 0.8, 0.46, 0, 1.32, 0);
-        var dc = ball(new T.MeshBasicMaterial({ color: new T.Color(col) }), 0.3, 0.3, 0.16, 0, 1.36, 0.24); parts.core = dc;
-        var dh = ball(mainMat, 0.5, 0.48, 0.48, 0, 1.98, 0.04); parts.head = dh;
-        cone(boneMat, 0.14, 0.5, 0.14, -0.24, 2.32, 0.02); cone(boneMat, 0.14, 0.5, 0.14, 0.24, 2.32, 0.02);
-        ball(eyeMat, 0.1, 0.1, 0.06, -0.14, 2.02, 0.26); ball(eyeMat, 0.1, 0.1, 0.06, 0.14, 2.02, 0.26);
-        var darmL = box(mainMat, 0.2, 0.72, 0.2, -0.56, 1.3, 0.12); parts.armL = darmL;
-        var darmR = box(mainMat, 0.2, 0.72, 0.2, 0.56, 1.3, 0.12); parts.armR = darmR;
-        var wingM = stdMat(darkCol, { rough: 0.5, emissive: col, ei: 0.55 });
-        var wl = new T.Mesh(GEO.cone, wingM); wl.scale.set(0.36, 1.3, 0.14); wl.position.set(-0.78, 1.86, -0.18); wl.rotation.set(0.2, 0, 1.0); body.add(wl);
-        var wr = new T.Mesh(GEO.cone, wingM); wr.scale.set(0.36, 1.3, 0.14); wr.position.set(0.78, 1.86, -0.18); wr.rotation.set(0.2, 0, -1.0); body.add(wr);
-        parts.wings = [wl, wr];
-      } else { /* golem */
-        h = 2.5;
-        box(mainMat, 0.34, 0.7, 0.36, -0.3, 0.42, 0); box(mainMat, 0.34, 0.7, 0.36, 0.3, 0.42, 0);
-        box(mainMat, 1.15, 1.0, 0.74, 0, 1.36, 0);
-        var gc = ball(new T.MeshBasicMaterial({ color: new T.Color(col) }), 0.42, 0.42, 0.2, 0, 1.42, 0.36); parts.core = gc;
-        var gh = box(mainMat, 0.46, 0.4, 0.44, 0, 2.02, 0); parts.head = gh;
-        var ga1 = box(darkMat, 0.36, 1.0, 0.4, -0.82, 1.2, 0.06); parts.armL = ga1;
-        var ga2 = box(darkMat, 0.36, 1.0, 0.4, 0.82, 1.2, 0.06); parts.armR = ga2;
-        ball(eyeMat, 0.12, 0.1, 0.06, -0.13, 2.04, 0.22); ball(eyeMat, 0.12, 0.1, 0.06, 0.13, 2.04, 0.22);
+        /* ── 데몬 나이트 / 심연 사냥꾼 / 그림자 군주: 흉갑 · 견갑 · 뿔 투구 · 망토 · 날개 · 대검 · 꼬리 ── */
+        h = 3.0; topY = 2.55;
+        var dPlate = new T.MeshStandardMaterial({ color: col.clone().multiplyScalar(0.5), roughness: 0.45, metalness: 0.55, flatShading: true });
+        var dDark = new T.MeshStandardMaterial({ color: col.clone().multiplyScalar(0.22), roughness: 0.7, metalness: 0.3, flatShading: true });
+        var dGlow = new T.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.6, roughness: 0.3, flatShading: true });
+        var wingM = stdMat(darkCol, { rough: 0.6, emissive: col, ei: 0.45, flat: true });
+        wingM.side = T.DoubleSide;
+        function dLeg(sx) {
+          var leg = joint(body, sx * 0.24, 1.0, 0);
+          put(leg, GEO.cyl, dDark, 0.27, 0.46, 0.27, 0, -0.22, 0);
+          var shin = joint(leg, 0, -0.44, 0);
+          put(shin, GEO.cyl, dPlate, 0.22, 0.46, 0.22, 0, -0.2, 0);
+          put(shin, GEO.box, dPlate, 0.26, 0.16, 0.46, 0, -0.46, 0.1);
+          tilt(put(shin, GEO.cone, boneMat, 0.1, 0.24, 0.1, -0.1, -0.5, 0.3), 1.8, 0, 0);
+          tilt(put(shin, GEO.cone, boneMat, 0.1, 0.24, 0.1, 0.1, -0.5, 0.3), 1.8, 0, 0);
+          return { leg: leg, shin: shin };
+        }
+        var dl = dLeg(-1), dr = dLeg(1);
+        parts.legL = dl.leg; parts.legR = dr.leg; parts.shinL = dl.shin; parts.shinR = dr.shin;
+        var dTorso = joint(body, 0, 1.08, 0);
+        put(dTorso, GEO.box, dDark, 0.5, 0.3, 0.36, 0, 0.06, 0);
+        put(dTorso, GEO.box, dPlate, 0.86, 0.62, 0.5, 0, 0.48, 0);
+        put(dTorso, GEO.sph, dPlate, 0.76, 0.3, 0.5, 0, 0.72, 0);
+        var dCore = put(dTorso, GEO.sph, new T.MeshBasicMaterial({ color: col.clone().lerp(new T.Color(0xffffff), 0.35) }), 0.34, 0.4, 0.2, 0, 0.5, 0.27);
+        tilt(put(dTorso, GEO.box, dGlow, 0.08, 0.46, 0.05, -0.22, 0.5, 0.27), 0, 0, 0.3);
+        tilt(put(dTorso, GEO.box, dGlow, 0.08, 0.46, 0.05, 0.22, 0.5, 0.27), 0, 0, -0.3);
+        var dArmL = joint(dTorso, -0.58, 0.66, 0), dArmR = joint(dTorso, 0.58, 0.66, 0);
+        put(dArmL, GEO.sph, dPlate, 0.52, 0.4, 0.5, -0.06, 0.08, 0);
+        put(dArmR, GEO.sph, dPlate, 0.52, 0.4, 0.5, 0.06, 0.08, 0);
+        tilt(put(dArmL, GEO.cone, boneMat, 0.18, 0.6, 0.18, -0.24, 0.4, 0), 0, 0, 0.55);
+        tilt(put(dArmR, GEO.cone, boneMat, 0.18, 0.6, 0.18, 0.24, 0.4, 0), 0, 0, -0.55);
+        tilt(put(dArmL, GEO.cone, dGlow, 0.12, 0.36, 0.12, -0.36, 0.26, 0), 0, 0, 1.1);
+        tilt(put(dArmR, GEO.cone, dGlow, 0.12, 0.36, 0.12, 0.36, 0.26, 0), 0, 0, -1.1);
+        function dArm(arm) {
+          put(arm, GEO.cyl, dDark, 0.24, 0.4, 0.24, 0, -0.18, 0);
+          var fore = joint(arm, 0, -0.38, 0);
+          put(fore, GEO.cyl, dPlate, 0.22, 0.4, 0.22, 0, -0.18, 0);
+          put(fore, GEO.box, dGlow, 0.24, 0.09, 0.24, 0, -0.1, 0);
+          put(fore, GEO.sph, dDark, 0.22, 0.2, 0.22, 0, -0.4, 0);
+          for (var c = -1; c <= 1; c++) tilt(put(fore, GEO.cone, boneMat, 0.07, 0.26, 0.07, c * 0.1, -0.56, 0.06), Math.PI, 0, 0);
+          return fore;
+        }
+        var dForeL = dArm(dArmL), dForeR = dArm(dArmR);
+        parts.armL = dArmL; parts.armR = dArmR; parts.foreL = dForeL; parts.foreR = dForeR; parts.core = dCore;
+        var dHead = joint(dTorso, 0, 0.82, 0.04);
+        put(dHead, GEO.sph, dPlate, 0.5, 0.5, 0.52, 0, 0.14, 0);
+        put(dHead, GEO.box, dPlate, 0.34, 0.22, 0.34, 0, 0.0, 0.22);
+        put(dHead, GEO.sph, eyeMat, 0.11, 0.07, 0.08, -0.14, 0.16, 0.28);
+        put(dHead, GEO.sph, eyeMat, 0.11, 0.07, 0.08, 0.14, 0.16, 0.28);
+        put(dHead, GEO.box, dGlow, 0.2, 0.05, 0.06, 0, 0.03, 0.36);
+        function dHorn(sx) {
+          var hg = joint(dHead, sx * 0.3, 0.36, 0);
+          tilt(put(hg, GEO.cone, boneMat, 0.2, 0.5, 0.2, 0, 0.2, 0), 0, 0, -sx * 0.35);
+          var hg2 = joint(hg, sx * 0.12, 0.48, 0);
+          tilt(put(hg2, GEO.cone, boneMat, 0.14, 0.5, 0.14, sx * 0.12, 0.2, 0), 0, 0, -sx * 0.75);
+        }
+        dHorn(-1); dHorn(1);
+        parts.head = dHead;
+        function dWing(sx) {
+          var wg = joint(dTorso, sx * 0.36, 0.62, -0.28);
+          var mem = put(wg, GEO.plane, wingM, 1.7, 1.5, 1, sx * 0.85, 0.35, -0.1);
+          put(wg, GEO.cone, dDark, 0.16, 1.6, 0.16, sx * 0.55, 0.5, 0).rotation.z = -sx * 1.0;
+          put(wg, GEO.cone, dDark, 0.14, 1.4, 0.14, sx * 0.9, 0.3, 0).rotation.z = -sx * 1.35;
+          put(wg, GEO.cone, dDark, 0.12, 1.1, 0.12, sx * 1.15, 0.0, 0).rotation.z = -sx * 1.65;
+          createWingTear(wg, sx, wingM);
+          return wg;
+        }
+        function createWingTear() { /* 날개 막 장식 자리 */ }
+        var dWingL = dWing(-1), dWingR = dWing(1);
+        parts.wings = [dWingL, dWingR];
+        var dTail = joint(body, 0, 1.0, -0.3);
+        tilt(put(dTail, GEO.cyl, dDark, 0.16, 1.1, 0.16, 0, -0.1, -0.6), -1.1, 0, 0);
+        tilt(put(dTail, GEO.cyl, dPlate, 0.1, 0.9, 0.1, 0, 0.35, -1.2), -0.4, 0, 0);
+        tilt(put(dTail, GEO.cone, dGlow, 0.3, 0.5, 0.3, 0, 0.35, -1.7), -1.9, 0, 0);
+        parts.tail = dTail;
+        var dWeapon = joint(dForeR, 0, -0.4, 0.1); dWeapon.rotation.x = -0.35;
+        put(dWeapon, GEO.cylLo, dDark, 0.09, 0.56, 0.09, 0, 0, 0);
+        put(dWeapon, GEO.box, dGlow, 0.74, 0.12, 0.16, 0, 0.34, 0);
+        put(dWeapon, GEO.box, dPlate, 0.3, 1.7, 0.09, 0, 1.25, 0);
+        put(dWeapon, GEO.cone, dPlate, 0.3, 0.5, 0.09, 0, 2.35, 0);
+        put(dWeapon, GEO.box, dGlow, 0.08, 1.4, 0.11, 0, 1.25, 0);
+        parts.weapon = dWeapon;
+      } else {
+        /* ── 골렘: 바위 거신 · 발광 코어 · 거대 주먹 ── */
+        h = 2.95; topY = 2.85;
+        var rock = new T.MeshStandardMaterial({ color: col.clone().multiplyScalar(0.6), roughness: 0.9, flatShading: true });
+        var rock2 = new T.MeshStandardMaterial({ color: col.clone().multiplyScalar(0.35), roughness: 0.95, flatShading: true });
+        var runeM = new T.MeshBasicMaterial({ color: col.clone().lerp(new T.Color(0xffffff), 0.25) });
+        put(body, GEO.dode, rock2, 0.7, 0.8, 0.7, -0.42, 0.5, 0);
+        put(body, GEO.dode, rock2, 0.7, 0.8, 0.7, 0.42, 0.5, 0);
+        var goTorso = joint(body, 0, 1.35, 0);
+        put(goTorso, GEO.dode, rock, 1.7, 1.45, 1.15, 0, 0.15, 0);
+        put(goTorso, GEO.dode, rock2, 1.0, 0.8, 0.9, 0, 0.85, 0.1);
+        var goCore = put(goTorso, GEO.sph, runeM, 0.55, 0.55, 0.3, 0, 0.3, 0.52);
+        put(goTorso, GEO.box, runeM, 0.5, 0.07, 0.06, 0, 1.02, 0.5);
+        put(goTorso, GEO.box, runeM, 0.07, 0.4, 0.06, 0, 0.86, 0.5);
+        var goArmL = joint(goTorso, -1.0, 0.55, 0), goArmR = joint(goTorso, 1.0, 0.55, 0);
+        put(goArmL, GEO.dode, rock, 0.85, 1.2, 0.85, 0, -0.5, 0);
+        put(goArmR, GEO.dode, rock, 0.85, 1.2, 0.85, 0, -0.5, 0);
+        put(goArmL, GEO.dode, rock2, 0.9, 0.8, 0.9, 0, -1.15, 0.1);
+        put(goArmR, GEO.dode, rock2, 0.9, 0.8, 0.9, 0, -1.15, 0.1);
+        parts.armL = goArmL; parts.armR = goArmR;
+        var goHead = joint(goTorso, 0, 1.05, 0.18);
+        put(goHead, GEO.box, rock, 0.6, 0.52, 0.55, 0, 0.2, 0);
+        put(goHead, GEO.box, runeM, 0.42, 0.07, 0.06, 0, 0.26, 0.29);
+        put(goHead, GEO.sph, runeM, 0.09, 0.09, 0.05, -0.14, 0.26, 0.3);
+        put(goHead, GEO.sph, runeM, 0.09, 0.09, 0.05, 0.14, 0.26, 0.3);
+        parts.head = goHead; parts.core = goCore;
+        for (i = 0; i < 4; i++) {
+          var ra = i * D2R / 4 + 0.4;
+          tilt(put(goTorso, GEO.cone, rock2, 0.3, 0.6, 0.3, Math.cos(ra) * 0.6, 0.9, -0.3 + Math.sin(ra) * 0.2), -0.25, 0, Math.cos(ra) * 0.5);
+        }
       }
-      /* 보스 장식 — 왕관 · 거대 오라 링 */
+      /* ── 보스 장식 — 왕관 · 어깨 스파이크 · 등 날개 장식 · 회전 룬 링 ── */
       var scale = e.boss ? 2.1 : 1.0;
       if (e.boss) {
-        var crown = new T.Mesh(GEO.cone, basicMat(0xFFC94D, 0.95, false));
-        crown.material.transparent = false; crown.scale.set(0.22, 0.42, 0.22); crown.position.set(0, h + 0.32, 0);
-        body.add(crown);
-        for (i = -1; i <= 1; i++) { var csp = new T.Mesh(GEO.cone, basicMat(0xFFD34D, 1, false)); csp.material.transparent = false; csp.scale.set(0.14, 0.3, 0.14); csp.position.set(i * 0.24, h + 0.26, 0); body.add(csp); }
-        var bRing = new T.Mesh(GEO.ring, basicMat(0xFFC94D, 0.6));
-        bRing.rotation.x = -Math.PI / 2; bRing.position.y = 0.06; bRing.scale.set(2.1, 2.1, 1); grp.add(bRing);
-        var bg = makeGlowSprite(0xFF6B6B, 5.2, 0.45); bg.position.y = 1.4; grp.add(bg);
-        h = h; /* 로컬 높이 유지 */
+        var bossGold = new T.MeshStandardMaterial({ color: 0xffc94d, metalness: 0.85, roughness: 0.28, emissive: 0xffb020, emissiveIntensity: 0.75, flatShading: true });
+        var crownG = joint(body, 0, topY, 0);
+        put(crownG, GEO.cyl, bossGold, 0.72, 0.16, 0.72, 0, 0.04, 0);
+        for (i = 0; i < 5; i++) {
+          var cra = i * D2R / 5 + 0.3;
+          put(crownG, GEO.cone, bossGold, 0.2, i === 0 ? 0.62 : 0.44, 0.2, Math.cos(cra) * 0.28, 0.3, Math.sin(cra) * 0.28);
+        }
+        put(crownG, GEO.oct, new T.MeshBasicMaterial({ color: col.clone().lerp(new T.Color(0xffffff), 0.4) }), 0.18, 0.18, 0.18, 0, 0.14, 0.34);
+        /* 등 날개 장식 */
+        var finM = stdMat(col.clone().multiplyScalar(0.3), { rough: 0.6, emissive: col, ei: 0.5, flat: true });
+        finM.side = T.DoubleSide;
+        for (i = -1; i <= 1; i += 2) {
+          tilt(put(body, GEO.cone, finM, 0.3, 1.5, 0.5, i * 0.55, topY - 0.75, -0.42), 0.25, 0, i * 0.65);
+          tilt(put(body, GEO.cone, finM, 0.22, 1.05, 0.4, i * 0.95, topY - 1.05, -0.42), 0.25, 0, i * 1.0);
+        }
+        /* 발밑 회전 룬 링 2겹 */
+        var ringA = new T.Mesh(GEO.torus, new T.MeshBasicMaterial({ color: 0xffc94d, transparent: true, opacity: 0.85, blending: T.AdditiveBlending, depthWrite: false }));
+        ringA.rotation.x = Math.PI / 2; ringA.position.y = 0.07; ringA.scale.set(2.2, 2.2, 2.2); grp.add(ringA);
+        var ringB = new T.Mesh(GEO.torusThick, new T.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.7, blending: T.AdditiveBlending, depthWrite: false }));
+        ringB.rotation.x = Math.PI / 2; ringB.position.y = 0.1; ringB.scale.set(1.5, 1.5, 1.5); grp.add(ringB);
+        parts.ring = ringA; parts.ring2 = ringB;
+        var bg2 = makeGlowSprite(0xFFC94D, 5.4, 0.42); bg2.position.y = 1.5; grp.add(bg2);
       }
-      /* 체력바 (빌보드) */
+      /* ── 체력바 (빌보드) ── */
       var bar = new T.Group();
       var bbg = new T.Mesh(GEO.plane, new T.MeshBasicMaterial({ color: 0x05080f, transparent: true, opacity: 0.82, depthTest: false, depthWrite: false }));
       bbg.scale.set(1.15, 0.15, 1); bar.add(bbg);
       var bfg = new T.Mesh(GEO.plane, new T.MeshBasicMaterial({ color: e.boss ? 0xFFB020 : 0xFF5470, depthTest: false, depthWrite: false }));
       bfg.scale.set(1.10, 0.095, 1); bfg.position.z = 0.002; bar.add(bfg);
-      bar.position.y = (h + 0.55) * (e.boss ? 1.0 : 1.0);
+      bar.position.y = h + 0.55;
       bar.renderOrder = 30;
       bar.visible = false;
       grp.add(bar);
       grp.scale.setScalar(scale);
       return { grp: grp, body: body, parts: parts, mainMat: mainMat, bar: bar, barFg: bfg, height: h, scale: scale,
-               emBase: col.clone().multiplyScalar(0.3), emInt: 0.7 };
+               emBase: col.clone().multiplyScalar(0.3), emInt: 0.7, shape: shape };
     }
     function buildPetModel(species) {
       if (pet3.grp) { scene.remove(pet3.grp); pet3.grp = null; }
@@ -12401,19 +13043,25 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       m3.state = 'dying'; m3.dead = true; m3.dieT = 0; m3.dieLife = instant ? 0.12 : 0.5;
       if (m3.bar) m3.bar.visible = false;
     }
+    function disposeMobGroup(grp) {
+      if (!grp) return;
+      try {
+        grp.traverse(function (o) {
+          if (!o.material) return;
+          if (o.material.length !== undefined) { for (var i = 0; i < o.material.length; i++) { if (o.material[i] && o.material[i].dispose) o.material[i].dispose(); } }
+          else if (o.material.dispose) o.material.dispose();
+        });
+      } catch (e) {}
+    }
     function disposeMob3(m3) {
       if (!m3) return;
       scene.remove(m3.grp);
-      if (m3.model) {
-        var mm = m3.model.mainMat;
-        if (mm && mm.dispose) mm.dispose();
-        if (m3.barFg && m3.barFg.material) m3.barFg.material.dispose();
-      }
+      disposeMobGroup(m3.grp);     /* v3.1 — 종별 조형 파츠 머티리얼까지 정리 (누수 방지) */
       delete mobs3d[m3.id];
       var idx = mobOrder.indexOf(m3.id); if (idx >= 0) mobOrder.splice(idx, 1);
     }
     function clearMobs3D() {
-      for (var k in mobs3d) { if (Object.prototype.hasOwnProperty.call(mobs3d, k)) { try { scene.remove(mobs3d[k].grp); } catch (e) {} } }
+      for (var k in mobs3d) { if (Object.prototype.hasOwnProperty.call(mobs3d, k)) { try { scene.remove(mobs3d[k].grp); disposeMobGroup(mobs3d[k].grp); } catch (e) {} } }
       mobs3d = {}; mobOrder = [];
     }
     function spawnPosFor(i, n, isBossWave, boss) {
@@ -13148,27 +13796,51 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       body.rotation.z = 0;
       var sw = moving ? Math.sin(hero3.walk) * 0.62 : 0;
       hero3.legL.rotation.x = sw; hero3.legR.rotation.x = -sw;
-      /* 공격 스윙 */
+      if (hero3.shinL) hero3.shinL.rotation.x = Math.max(0, sw) * 1.05 + 0.06;
+      if (hero3.shinR) hero3.shinR.rotation.x = Math.max(0, -sw) * 1.05 + 0.06;
+      if (hero3.torso) { hero3.torso.rotation.x = moving ? 0.08 : 0.015 + Math.sin(now * 0.0022) * 0.012; hero3.torso.rotation.y = moving ? Math.sin(hero3.walk) * 0.06 : 0; }
+      if (hero3.cape) { hero3.cape.rotation.x = 0.16 + (moving ? 0.34 + Math.sin(hero3.walk * 1.1) * 0.08 : Math.sin(now * 0.002) * 0.05); hero3.cape.rotation.z = moving ? Math.sin(hero3.walk * 0.7) * 0.06 : 0; }
+      if (hero3.headGrp) { hero3.headGrp.rotation.x = moving ? -0.06 : Math.sin(now * 0.002) * 0.02; hero3.headGrp.rotation.y = moving ? Math.sin(hero3.walk * 0.5) * 0.05 : Math.sin(now * 0.0013) * 0.06; }
+      /* 공격 스윙 — 무기 팔·팔꿈치·상대 팔까지 관절 연동 */
+      var idleS = Math.sin(now * 0.0028);
       if (hero3.swingT > 0) {
         hero3.swingT = Math.max(0, hero3.swingT - dt);
         var sk = 1 - hero3.swingT / 0.26;
-        if (hero3.cls === 'warrior') { hero3.armR.rotation.x = -0.32 - Math.sin(sk * Math.PI) * 2.3; hero3.armR.rotation.z = hero3.swingDir * Math.sin(sk * Math.PI) * 0.5; }
-        else if (hero3.cls === 'dagger') { hero3.armR.rotation.x = -0.5 - Math.sin(sk * Math.PI) * 1.7; hero3.armL.rotation.x = -0.5 - Math.sin(sk * Math.PI) * 1.2; }
-        else if (hero3.cls === 'archer') { hero3.armL.rotation.x = -0.25 - Math.sin(sk * Math.PI) * 0.5; hero3.armR.rotation.x = -Math.sin(sk * Math.PI) * 1.1; }
-        else if (hero3.cls === 'mage') { hero3.armR.rotation.x = -Math.sin(sk * Math.PI) * 1.3; }
+        var sw2 = Math.sin(sk * Math.PI);
+        if (hero3.cls === 'warrior') {
+          hero3.armR.rotation.x = -0.32 - sw2 * 2.5; hero3.armR.rotation.z = hero3.swingDir * sw2 * 0.55; hero3.foreR.rotation.x = -0.22 - sw2 * 0.5;
+          hero3.armL.rotation.x = -0.55 - sw2 * 0.35; hero3.armL.rotation.z = 0.08; hero3.foreL.rotation.x = -0.95;
+        } else if (hero3.cls === 'dagger') {
+          hero3.armR.rotation.x = -0.5 - sw2 * 1.8; hero3.armL.rotation.x = -0.5 - sw2 * 1.3;
+          hero3.foreR.rotation.x = -0.45 - sw2 * 0.55; hero3.foreL.rotation.x = -0.45 - sw2 * 0.45;
+        } else if (hero3.cls === 'archer') {
+          hero3.armL.rotation.x = -0.55 - sw2 * 0.25; hero3.armL.rotation.z = 0.12; hero3.foreL.rotation.x = -0.3;
+          hero3.armR.rotation.x = -0.2 - sw2 * 0.9; hero3.foreR.rotation.x = -0.25 - sw2 * 0.5;
+        } else {
+          hero3.armR.rotation.x = -0.35 - sw2 * 1.45; hero3.foreR.rotation.x = -0.4 - sw2 * 0.4;
+          hero3.armL.rotation.x = -0.12 - sw2 * 0.35; hero3.foreL.rotation.x = -0.55;
+        }
       } else {
-        if (hero3.cls === 'warrior') { hero3.armR.rotation.x = -0.32; hero3.armR.rotation.z = 0; }
-        else if (hero3.cls === 'dagger') { hero3.armR.rotation.x = -0.5 + Math.sin(now * 0.003) * 0.06; hero3.armL.rotation.x = -0.5 - Math.sin(now * 0.003) * 0.06; }
-        else if (hero3.cls === 'archer') { hero3.armL.rotation.x = -0.25; hero3.armR.rotation.x = Math.sin(now * 0.003) * 0.08; }
-        else { hero3.armR.rotation.x = Math.sin(now * 0.0028) * 0.08; }
-        hero3.armL.rotation.x = hero3.cls === 'dagger' ? hero3.armL.rotation.x : (moving ? -sw * 0.5 : Math.sin(now * 0.0028) * 0.06);
+        if (hero3.cls === 'warrior') {
+          hero3.armR.rotation.x = -0.32 + idleS * 0.04; hero3.armR.rotation.z = 0; hero3.foreR.rotation.x = -0.22;
+          hero3.armL.rotation.x = -0.55 - sw * 0.18 + idleS * 0.03; hero3.armL.rotation.z = 0.08; hero3.foreL.rotation.x = -0.95;
+        } else if (hero3.cls === 'dagger') {
+          hero3.armR.rotation.x = -0.5 + idleS * 0.06; hero3.armR.rotation.z = 0; hero3.armL.rotation.x = -0.5 - idleS * 0.06; hero3.armL.rotation.z = 0;
+          hero3.foreR.rotation.x = -0.45; hero3.foreL.rotation.x = -0.45;
+        } else if (hero3.cls === 'archer') {
+          hero3.armL.rotation.x = -0.55 + idleS * 0.03; hero3.armL.rotation.z = 0.12; hero3.foreL.rotation.x = -0.3;
+          hero3.armR.rotation.x = idleS * 0.07 + (moving ? -sw * 0.5 : 0); hero3.armR.rotation.z = 0; hero3.foreR.rotation.x = -0.25;
+        } else {
+          hero3.armR.rotation.x = -0.35 + idleS * 0.06; hero3.armR.rotation.z = 0; hero3.foreR.rotation.x = -0.4;
+          hero3.armL.rotation.x = -0.12 + idleS * 0.05; hero3.armL.rotation.z = 0; hero3.foreL.rotation.x = -0.55;
+        }
       }
       /* 스태프 오브 · 궤도 오브 */
       if (hero3.cls === 'mage') {
         for (var oi = 0; oi < hero3.orbs.length; oi++) {
           var oa = now * 0.0016 + oi * Math.PI;
-          hero3.orbs[oi].position.set(Math.cos(oa) * 0.95, 1.35 + Math.sin(oa * 2) * 0.25, Math.sin(oa) * 0.95);
-          hero3.orbs[oi].rotation.y += dt * 3;
+          hero3.orbs[oi].position.set(Math.cos(oa) * 0.95, 1.42 + Math.sin(oa * 2) * 0.25, Math.sin(oa) * 0.95);
+          hero3.orbs[oi].rotation.y += dt * 3; hero3.orbs[oi].rotation.x += dt * 1.6;
         }
       }
       /* 장비 발광 · 세트 링 · 풀강화 광선 회전 */
@@ -13195,6 +13867,120 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       if (buffVal('evade') > 0 && Math.random() < dt * 9) spawnBurst(hero3.x + rnd(-0.6, 0.6), rnd(0.4, 1.8), hero3.z + rnd(-0.6, 0.6), '#FF5C7A', 1, 1.2, 0.3, 0.5, -1.5);
       if (buffVal('aspd') > 0 && Math.random() < dt * 8) spawnBurst(hero3.x + rnd(-0.8, 0.8), rnd(0.3, 1.6), hero3.z + rnd(-0.8, 0.8), '#35E3A5', 1, 1.6, 0.28, 0.4, -2);
       if (hero3.down) { hero3.shieldMesh.visible = false; hero3.domeMesh.visible = false; hero3.ringCounter.visible = false; }
+    }
+    /* ══════════════════════════════════════════════════════════
+       v3.1 — 몬스터 조형 애니메이션 (종별 관절 · 걷기 · 공격)
+       ══════════════════════════════════════════════════════════ */
+    function animateMob3(m3, dt, now, moving) {
+      var p = m3.parts || {};
+      var e = m3.e || {};
+      var shape = e.shape || 'slime';
+      var ak = 0;
+      if (m3.atkAnim > 0) { m3.atkAnim = Math.max(0, m3.atkAnim - dt * 4.5); ak = Math.sin((1 - m3.atkAnim) * Math.PI); }
+      var t = now * 0.001;
+      var walkPh = m3.walk * 3.0 + m3.id * 1.7;
+      var idle = Math.sin(t * 1.9 + m3.id);
+      if (shape === 'goblin') {
+        if (!p.legL || !p.armR) return;
+        var sw = Math.sin(walkPh) * (moving ? 0.6 : 0.1);
+        p.legL.rotation.x = -0.16 + sw; p.legR.rotation.x = -0.16 - sw;
+        p.shinL.rotation.x = 0.28 + Math.max(0, sw) * 0.8; p.shinR.rotation.x = 0.28 + Math.max(0, -sw) * 0.8;
+        p.armL.rotation.set(-0.2 - sw * 0.7, 0, -0.28); p.foreL.rotation.x = -0.4 + idle * 0.05;
+        if (ak > 0) { p.armR.rotation.set(-0.25 - ak * 2.4, 0, 0.3 + ak * 0.35); p.foreR.rotation.x = -0.3 - ak * 0.7; }
+        else { p.armR.rotation.set(-0.25 + sw * 0.5, 0, 0.3); p.foreR.rotation.x = -0.45 + idle * 0.06; }
+        p.head.rotation.y = Math.sin(t * 1.5 + m3.id) * 0.26 + (moving ? Math.sin(walkPh * 0.5) * 0.12 : 0);
+        p.head.rotation.x = 0.05 + Math.sin(t * 2.1 + m3.id) * 0.05 - ak * 0.25;
+        m3.body.position.z = ak * 0.55 * m3.scale;
+      } else if (shape === 'wolf' || shape === 'beast') {
+        if (!p.legs || !p.knees) return;
+        var run = moving ? 0.72 : 0.13;
+        var g1 = Math.sin(walkPh), g2 = Math.sin(walkPh + Math.PI);
+        p.legs[0].rotation.x = g1 * run; p.legs[3].rotation.x = g1 * run * 0.85;
+        p.legs[1].rotation.x = g2 * run; p.legs[2].rotation.x = g2 * run * 0.85;
+        p.knees[0].rotation.x = Math.max(0, -g1) * run * 1.25; p.knees[3].rotation.x = Math.max(0, -g1) * run * 1.0;
+        p.knees[1].rotation.x = Math.max(0, -g2) * run * 1.25; p.knees[2].rotation.x = Math.max(0, -g2) * run * 1.0;
+        p.tail.rotation.y = Math.sin(t * 4.0 + m3.id) * 0.45; p.tail.rotation.x = -0.08 + Math.sin(t * 3.1 + m3.id) * 0.12;
+        p.head.rotation.x = Math.sin(t * 2.4 + m3.id) * 0.06 - ak * 0.32;
+        p.head.rotation.y = Math.sin(t * 1.6 + m3.id) * 0.16;
+        p.jaw.rotation.x = ak > 0 ? ak * 0.62 : 0.05 + Math.sin(t * 3.2 + m3.id) * 0.03;
+        m3.body.position.z = ak * 0.8 * m3.scale;
+        m3.body.position.y = Math.abs(Math.sin(walkPh)) * (moving ? 0.08 : 0.018);
+      } else if (shape === 'worm') {
+        if (!p.segs || !p.maw) return;
+        var spd = moving ? 0.0056 : 0.0034;
+        for (var i = 0; i < p.segs.length; i++) {
+          var sg = p.segs[i];
+          var ph = now * spd - i * 0.85;
+          var deep = 0.85 + i * 0.13;
+          sg.grp.position.x = Math.sin(ph) * 0.3 * deep;
+          sg.grp.position.y = sg.by + Math.sin(now * 0.0024 - i * 0.6) * 0.09 - ak * 0.18 * (i / 6);
+          sg.grp.position.z = sg.bz + (i === 0 ? ak * 0.95 : i === 1 ? ak * 0.5 : 0);
+          sg.grp.rotation.y = Math.cos(ph) * 0.55;
+          sg.grp.rotation.x = Math.sin(now * 0.0018 + i * 0.5) * 0.12;
+        }
+        p.maw.scale.setScalar(1 + ak * 0.36 + Math.sin(t * 3.1 + m3.id) * 0.06);
+        p.maw.rotation.z += dt * (0.35 + ak * 4);
+        m3.body.position.y = 0.1 + Math.sin(t * 2.4 + m3.id) * 0.07;
+      } else if (shape === 'slime') {
+        var pulse = 1 + Math.sin(now * 0.004 + m3.id) * 0.06 + ak * 0.14;
+        m3.body.scale.x *= pulse; m3.body.scale.z *= pulse; m3.body.scale.y /= pulse;
+        if (p.bubbles) for (var b = 0; b < p.bubbles.length; b++) {
+          var bub = p.bubbles[b];
+          bub.position.y = 0.8 + ((t * 0.45 + b * 0.27) % 1) * 0.42;
+          bub.scale.setScalar(0.1 + 0.05 * Math.sin(t * 4 + b));
+        }
+        if (p.core) { p.core.scale.set(0.5 + 0.08 * Math.sin(t * 5), 0.44 + 0.06 * Math.sin(t * 5), 0.5); }
+        m3.body.position.z = ak * 0.5 * m3.scale;
+      } else if (shape === 'zombie') {
+        if (!p.legL || !p.armL) return;
+        var zsw = Math.sin(walkPh * 0.8) * (moving ? 0.34 : 0.08);
+        p.legL.rotation.x = zsw; p.legR.rotation.x = -zsw;
+        p.shinL.rotation.x = Math.max(0, zsw) * 0.9 + 0.12; p.shinR.rotation.x = Math.max(0, -zsw) * 0.9 + 0.12;
+        p.armL.rotation.set(-1.35 - ak * 0.6 + Math.sin(t * 2.2 + m3.id) * 0.08, 0, -0.14);
+        p.armR.rotation.set(-1.3 - ak * 0.7 + Math.sin(t * 2.2 + 1 + m3.id) * 0.08, 0, 0.14);
+        p.foreL.rotation.x = -0.2 + Math.sin(t * 3 + m3.id) * 0.08; p.foreR.rotation.x = -0.2;
+        p.head.rotation.set(0.1, 0, Math.sin(t * 1.5 + m3.id) * 0.14);
+        if (p.torso) p.torso.rotation.x = 0.2 + Math.sin(t * 2 + m3.id) * 0.04;
+        m3.body.position.z = ak * 0.55 * m3.scale;
+      } else if (shape === 'ghost') {
+        if (!p.armL || !p.armR) return;
+        p.armL.rotation.set(-0.7 - Math.sin(t * 2.1 + m3.id) * 0.18 - ak * 0.8, 0, -0.25);
+        p.armR.rotation.set(-0.7 - Math.sin(t * 2.1 + 1 + m3.id) * 0.18 - ak * 0.8, 0, 0.25);
+        p.foreL.rotation.x = -0.5 - ak * 0.5; p.foreR.rotation.x = -0.5 - ak * 0.5;
+        p.head.rotation.y = Math.sin(t * 1.4 + m3.id) * 0.3;
+        if (p.tail) p.tail.rotation.y = Math.sin(t * 2.6 + m3.id) * 0.4;
+        m3.body.position.z = 0;
+      } else if (shape === 'mage') {
+        if (!p.armL || !p.armR) return;
+        p.armL.rotation.set(-0.35 - Math.sin(t * 1.8 + m3.id) * 0.1, 0, -0.15);
+        p.armR.rotation.set(-0.35 - ak * 1.1 + Math.sin(t * 1.8 + m3.id) * 0.08, 0, 0.12);
+        p.head.rotation.y = Math.sin(t * 1.3 + m3.id) * 0.25;
+        if (p.core) { var oa = t * 2.6 + m3.id; p.core.position.set(Math.cos(oa) * 0.72, 1.25 + Math.sin(oa * 2) * 0.22, Math.sin(oa) * 0.72); p.core.rotation.y += dt * 3; }
+        if (p.orb2) { p.orb2.rotation.y -= dt * 6; p.orb2.rotation.x += dt * 4; }
+        if (p.weapon) p.weapon.rotation.x = 0.24 + Math.sin(t * 1.6 + m3.id) * 0.05 - ak * 0.3;
+        m3.body.position.z = ak * 0.2 * m3.scale;
+      } else {
+        /* knight · demon · golem — 중갑 휴머노이드 */
+        var big = shape === 'golem' ? 0.35 : 0.5;
+        var sw2 = Math.sin(walkPh) * (moving ? big : 0.08);
+        if (p.legL) { p.legL.rotation.x = sw2; p.legR.rotation.x = -sw2; p.shinL.rotation.x = Math.max(0, sw2) * 0.8 + 0.05; p.shinR.rotation.x = Math.max(0, -sw2) * 0.8 + 0.05; }
+        if (p.armL) p.armL.rotation.set(-0.25 - sw2 * 0.7, 0, shape === 'golem' ? -0.12 : -0.08);
+        if (p.armR) p.armR.rotation.set(-0.2 + sw2 * 0.6 - ak * 2.2, 0, shape === 'golem' ? 0.12 : 0.08);
+        if (p.foreL) p.foreL.rotation.x = -0.35 - ak * 0.4;
+        if (p.foreR) p.foreR.rotation.x = -0.3 - ak * 0.5;
+        if (p.wings) {
+          var wf = Math.sin(t * 4.2 + m3.id) * 0.32;
+          p.wings[0].rotation.z = 0.12 + wf; p.wings[1].rotation.z = -0.12 - wf;
+          p.wings[0].rotation.y = 0.25 + wf * 0.35; p.wings[1].rotation.y = -0.25 - wf * 0.35;
+        }
+        if (p.head) p.head.rotation.set(-ak * 0.2, Math.sin(t * 1.2 + m3.id) * 0.16, 0);
+        if (p.core) { var cs = 1 + Math.sin(t * 5 + m3.id) * 0.1; p.core.scale.set(0.34 * cs, 0.4 * cs, 0.2 * cs); }
+        if (p.cape) p.cape.rotation.x = 0.16 + Math.sin(t * 2.4 + m3.id) * 0.1 + (moving ? 0.22 : 0);
+        if (p.tail) p.tail.rotation.y = Math.sin(t * 2.2 + m3.id) * 0.3;
+        if (p.weapon) p.weapon.rotation.x = -0.35 - ak * 0.55;
+        m3.body.position.z = ak * (shape === 'golem' ? 0.35 : 0.5) * m3.scale;
+      }
+      if (p.ring) { p.ring.rotation.z += dt * 0.9; if (p.ring2) p.ring2.rotation.z -= dt * 0.6; }
     }
     function updateMobs(dt, now) {
       for (var i = mobOrder.length - 1; i >= 0; i--) {
@@ -13243,20 +14029,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         m3.grp.position.set(m3.x, 0, m3.z);
         m3.grp.rotation.y = m3.rot;
         var body = m3.body;
+        var shapeNow = e.shape || 'slime';
         var bob = Math.sin(now * 0.0032 + m3.walk) * 0.06;
-        if (m3.grp.userData.float) body.position.y = 0.35 + Math.sin(now * 0.0026 + m3.id) * 0.16;
-        else body.position.y = bob;
+        if (m3.grp.userData.float) body.position.y = 0.42 + Math.sin(now * 0.0026 + m3.id) * 0.16;
+        else body.position.y = (shapeNow === 'worm') ? 0.1 : bob;
+        body.position.z = 0;
         body.scale.set(1, 1 - bob * 0.35, 1);
-        if (m3.parts.armL && m3.parts.armR) {
-          var swing = Math.sin(m3.walk) * 0.35;
-          if (m3.atkAnim > 0) {
-            m3.atkAnim = Math.max(0, m3.atkAnim - dt * 4.5);
-            var ak = Math.sin((1 - m3.atkAnim) * Math.PI);
-            m3.parts.armR.rotation.x = -ak * 1.9; m3.parts.armL.rotation.x = -ak * 1.4;
-            body.position.z = ak * 0.6 * m3.scale;
-          } else { m3.parts.armR.rotation.x = swing; m3.parts.armL.rotation.x = -swing; body.position.z = 0; }
-        }
-        if (m3.parts.wings) { var wf = Math.sin(now * 0.006 + m3.id) * 0.26; m3.parts.wings[0].rotation.z = 1.0 + wf; m3.parts.wings[1].rotation.z = -1.0 - wf; }
+        body.rotation.x = 0;
+        animateMob3(m3, dt, now, dl > stop && !hero3.down);
         /* 피격 플래시 */
         if (m3.flash > 0) {
           m3.flash = Math.max(0, m3.flash - dt * 5.2);
@@ -13375,6 +14155,62 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     }
     function releaseFloat(f) { if (f && f.el && f.el.parentNode) f.el.parentNode.removeChild(f.el); if (f && f.el) floatPool.push(f.el); }
 
+    /* ── v3.1 카메라 줌 (휠 · 핀치 · UI 버튼, localStorage 저장) ── */
+    function clampZoomDisp(v) { return clamp(v, ZOOM_MIN, ZOOM_MAX); }
+    function updateZoomLabel() {
+      if (zoomValEl) zoomValEl.textContent = r2(cam.zoomDisp).toFixed(2) + '×';
+      if (zoomEl && zoomEl.classList) {
+        if (zoomEl.classList.toggle) {
+          zoomEl.classList.toggle('at-min', cam.zoomDisp <= ZOOM_MIN + 0.001);
+          zoomEl.classList.toggle('at-max', cam.zoomDisp >= ZOOM_MAX - 0.001);
+        }
+      }
+    }
+    function saveZoom() { try { if (typeof window !== 'undefined' && window.localStorage) window.localStorage.setItem(ZOOM_KEY, String(r2(cam.zoomDisp))); } catch (e) {} }
+    function loadZoom() {
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          var v = parseFloat(window.localStorage.getItem(ZOOM_KEY));
+          if (isFinite(v) && v > 0) cam.zoomDisp = clampZoomDisp(v);
+        }
+      } catch (e) {}
+      updateZoomLabel();
+    }
+    /* zoomDisp = 카메라 거리 배율 — 0.48(클로즈업) ~ 1.85(광역 조망) */
+    function setZoomDisp(v, save) {
+      var nv = clampZoomDisp(Number(v));
+      if (!isFinite(nv)) nv = ZOOM_DEFAULT;
+      cam.zoomDisp = nv;
+      updateZoomLabel();
+      if (save !== false) saveZoom();
+      return cam.zoomDisp;
+    }
+    function zoomBy(f) { return setZoomDisp(cam.zoomDisp * f); }
+    function resetZoom() { return setZoomDisp(ZOOM_DEFAULT); }
+    function touchDist(t) {
+      var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+    function buildZoomUi() {
+      if (!uiEl || zoomEl) return;
+      zoomEl = document.createElement('div');
+      zoomEl.className = 'w3d-zoom'; zoomEl.id = 'w3dZoom';
+      var html = '';
+      if ('innerHTML' in zoomEl) {
+        zoomEl.innerHTML = '<button type="button" class="w3d-zb" id="w3dZoomIn" aria-label="확대 (+)">+</button>' +
+          '<span class="w3d-zv" id="w3dZoomVal">1.00×</span>' +
+          '<button type="button" class="w3d-zb" id="w3dZoomOut" aria-label="축소 (−)">−</button>' +
+          '<button type="button" class="w3d-zb w3d-zr" id="w3dZoomReset" aria-label="줌 초기화">↺</button>';
+      }
+      uiEl.appendChild(zoomEl);
+      zoomValEl = document.getElementById('w3dZoomVal');
+      var bi = document.getElementById('w3dZoomIn'), bo = document.getElementById('w3dZoomOut'), br = document.getElementById('w3dZoomReset');
+      if (bi) bi.addEventListener('click', function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); zoomBy(1 / ZOOM_STEP); });
+      if (bo) bo.addEventListener('click', function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); zoomBy(ZOOM_STEP); });
+      if (br) br.addEventListener('click', function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); resetZoom(); });
+      updateZoomLabel();
+    }
+
     /* ── 카메라 ─────────────────────────────────────────────── */
     function camSnap() {
       cam.pos = new T.Vector3(hero3.x, cam.baseY, hero3.z + cam.baseZ);
@@ -13396,7 +14232,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       if (cam.fxZoomUntil < now) cam.fxZoom = 1;
       /* v3.0 — 보스 등장 시네마틱 동안 카메라가 보스에게 줌인 */
       var cineK = camCine ? Math.sin(Math.min(1, camCine.t / camCine.life) * Math.PI) : 0;
-      cam.zoom = Math.max(cam.fxZoom, cam.fxZoom + (1.32 - cam.fxZoom) * Math.max(0, cineK));
+      var fxZ = Math.max(cam.fxZoom, cam.fxZoom + (1.32 - cam.fxZoom) * Math.max(0, cineK));
+      /* v3.1 — 사용자 줌(거리 배율 0.48 클로즈업 ~ 1.85 광역) × 연출 줌 */
+      var userZ = 1 / clampZoomDisp(cam.zoomDisp);
+      cam.zoom = userZ * Math.max(1, fxZ);
       cam.zoomSmooth += (cam.zoom - cam.zoomSmooth) * Math.min(1, dt * 5.5);
       if (cam.zoomSmooth > maxZoom) maxZoom = cam.zoomSmooth;
       var zoom = cam.zoomSmooth;
@@ -13538,6 +14377,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       if (canvas) {
         canvas.addEventListener('pointerdown', function (ev) {
           if (!active) return;
+          if (pinch.on) return;
           var gnd = screenToGround(ev.clientX, ev.clientY);
           if (!gnd) return;
           var cp = clampField(gnd.x, gnd.z);
@@ -13567,6 +14407,37 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       }
       if (canvas) {
         canvas.addEventListener('webglcontextlost', function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); disable('webglcontextlost'); }, false);
+        /* v3.1 — 데스크톱 마우스 휠 줌 */
+        canvas.addEventListener('wheel', function (ev) {
+          if (!active || !ev) return;
+          if (ev.preventDefault) ev.preventDefault();
+          var d = (ev.deltaY || 0);
+          if (!d) return;
+          zoomBy(d > 0 ? ZOOM_STEP : 1 / ZOOM_STEP);
+        }, { passive: false });
+      }
+      /* v3.1 — 모바일 두 손가락 핀치 줌 (1손가락 조이스틱과 분리) */
+      var pinchTarget = stageEl || canvas;
+      if (pinchTarget) {
+        pinchTarget.addEventListener('touchstart', function (ev) {
+          if (!active || !ev || !ev.touches) return;
+          if (ev.touches.length === 2) {
+            pinch.on = true; pinch.d0 = touchDist(ev.touches); pinch.z0 = cam.zoomDisp;
+            input.clickOn = false;
+            if (ev.preventDefault) ev.preventDefault();
+          }
+        }, { passive: false });
+        pinchTarget.addEventListener('touchmove', function (ev) {
+          if (!active || !pinch.on || !ev || !ev.touches) return;
+          if (ev.touches.length === 2) {
+            if (ev.preventDefault) ev.preventDefault();
+            var d = touchDist(ev.touches);
+            if (pinch.d0 > 10 && d > 10) setZoomDisp(pinch.z0 * (pinch.d0 / d));
+          } else { pinch.on = false; }
+        }, { passive: false });
+        var endPinch = function (ev) { if (!ev || !ev.touches || ev.touches.length < 2) pinch.on = false; };
+        pinchTarget.addEventListener('touchend', endPinch);
+        pinchTarget.addEventListener('touchcancel', endPinch);
       }
     }
     function joyMove(ev) {
@@ -13643,6 +14514,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       W = Math.round(pw); H = Math.round(ph);
       dpr = Math.min(2, window.devicePixelRatio || 1);
       if (W < 560) dpr = Math.min(dpr, 1.5);
+      if (W < 480) dpr = 1;                       /* v3.1 — 모바일 소형 화면은 렌더 부담 최소화 */
       renderer.setPixelRatio(dpr);
       renderer.setSize(W, H, false);
       canvas.style.width = '100%'; canvas.style.height = '100%';
@@ -13697,8 +14569,12 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       if (typeof window !== 'undefined') window.__gz3dActive = true;
       if (arenaEl.classList) arenaEl.classList.add('m3d');
       uiEl.hidden = false;
+      buildZoomUi();
+      loadZoom();
       curGateKey = '';
       resize();
+      /* v3.1 — 작은 화면(모바일)은 그림자 패스를 꺼서 프레임을 지킨다 */
+      try { if (renderer && renderer.shadowMap) renderer.shadowMap.enabled = (W >= 480); } catch (eSh) {}
       hero3.cls = '';
       buildHeroModel((g && g.classId) || CLASS_DEFAULT);
       hero3.x = 0; hero3.z = 6; hero3.rot = Math.PI;
@@ -13708,6 +14584,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       }
       window.addEventListener('resize', resize);
       window.addEventListener('orientationchange', function () { setTimeout(resize, 120); });
+      /* v3.1 — 온라인 채팅 UI 연결 (chat.js) */
+      try { if (typeof GZChat !== 'undefined' && GZChat && GZChat.attach) GZChat.attach(); } catch (eChat) {}
       running = true; lastTs = 0; frameNo = 0; errCount = 0; lastErr = '';
       rafId = raf(frame);
       return true;
@@ -13729,6 +14607,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       var autoNow = !!(typeof g !== 'undefined' && g && g.auto);
       if (autoNow && !wasAuto) { input.manualUntil = 0; input.clickOn = false; input.joyOn = false; input.joyX = 0; input.joyZ = 0; input.keys = {}; }
       wasAuto = autoNow;
+      /* v3.1 — 직업이 바뀌면 3D 헌터 모델을 즉시 교체 */
+      if (hero3.grp && typeof g !== 'undefined' && g && hero3.cls !== (g.classId || CLASS_DEFAULT)) syncHeroClass();
       tickWorldAnim(dt, now);
       updateHero(dt, now);
       updateMobs(dt, now);
@@ -13763,8 +14643,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       var mobs = [], i;
       for (i = 0; i < mobOrder.length; i++) {
         var m3 = mobs3d[mobOrder[i]]; if (!m3) continue;
-        mobs.push({ id: m3.id, name: (m3.e && m3.e.name) || '', x: r2(m3.x), z: r2(m3.z), hp: Math.round(m3.e ? m3.e.hp : 0),
-                    maxHp: m3.e ? m3.e.maxHp : 0, boss: !!m3.boss, state: m3.state, scale: m3.scale, flash: r2(m3.flash), hitCount: m3.hitCount });
+        mobs.push({ id: m3.id, name: (m3.e && m3.e.name) || '', shape: (m3.e && m3.e.shape) || '', x: r2(m3.x), z: r2(m3.z), hp: Math.round(m3.e ? m3.e.hp : 0),
+                    maxHp: m3.e ? m3.e.maxHp : 0, boss: !!m3.boss, state: m3.state, scale: m3.scale, flash: r2(m3.flash), hitCount: m3.hitCount,
+                    parts: m3.model && m3.model.parts ? Object.keys(m3.model.parts).filter(function (k) { return !!m3.model.parts[k]; }) : [] });
       }
       var fk = {};
       for (i = 0; i < fx3.length; i++) {
@@ -13782,6 +14663,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         webgl: !!gl, glVersion: gl ? gl.getParameter(gl.VERSION) : '',
         w: W, h: H, dpr: dpr, theme: themeId, themeName: themeName,
         heroClass: hero3.cls, heroModel: !!hero3.grp, heroWeapon: hero3.cls,
+        hero3d: (function () { var hm = 0; if (hero3.grp) hero3.grp.traverse(function (o) { if (o.isMesh) hm++; });
+          return { cls: hero3.cls, meshes: hm, foreR: !!hero3.foreR, foreL: !!hero3.foreL, shinL: !!hero3.shinL, shinR: !!hero3.shinR,
+                   headGrp: !!hero3.headGrp, torso: !!hero3.torso, cape: !!hero3.cape, staffOrb: !!hero3.staffOrb, orbs: hero3.orbs ? hero3.orbs.length : 0,
+                   weapon: !!hero3.weapon, weaponMat: !!hero3.weaponMat }; })(),
         hero: { x: r2(hero3.x), z: r2(hero3.z), y: r2(hero3.y), rot: r2(hero3.rot), moving: hero3.moving },
         moved: r1(movedDist), speed: r1(hero3.speed), manual: isManual(Date.now()),
         auto: !!(g && g.auto), mode: isManual(Date.now()) ? 'manual' : ((g && g.auto && !dead) ? 'auto' : 'idle'),
@@ -13789,6 +14674,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         pet: { on: petOwned(), species: petActiveId(), mesh: !!pet3.grp, x: r2(pet3.x), z: r2(pet3.z) },
         camera: { x: c ? r2(c.x) : 0, y: c ? r2(c.y) : 0, z: c ? r2(c.z) : 0, fov: r2(camera ? camera.fov : 0), zoom: r2(cam.zoomSmooth), shake: r2(cam.shake), yaw: r2(cam.yaw) },
         cam: { zoom: r2(cam.zoomSmooth), maxZoom: r2(maxZoom), shake: r2(cam.shake), maxShake: r2(maxShake), cine: !!camCine, cines: bossCines },
+        zoom: { disp: r2(cam.zoomDisp), min: ZOOM_MIN, max: ZOOM_MAX, default: ZOOM_DEFAULT, factor: r2(1 / clampZoomDisp(cam.zoomDisp)),
+                buttons: !!zoomEl, label: zoomValEl ? zoomValEl.textContent : '', pinch: !!pinch.on },
         fx: fx3.length, particles: parts3.length, coins: coins3.length, floats: floats.length, dirs: dirShown,
         skillCasts: skillCasts, lastSkill: lastSkill, totalCasts: totalCasts, classSkills: gi,
         minimapFrames: mmFrames, minimapOn: !!minimapCtx,
@@ -13810,6 +14697,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     return {
       init: init, isActive: function () { return active; }, info: info, disable: disable,
       setGate: function (gt) { setGate(gt); }, resize: resize,
+      setZoom: function (v) { return setZoomDisp(v); }, zoomBy: function (f) { return zoomBy(f); }, resetZoom: resetZoom,
+      getZoom: function () { return { disp: r2(cam.zoomDisp), min: ZOOM_MIN, max: ZOOM_MAX, factor: r2(1 / clampZoomDisp(cam.zoomDisp)) }; },
       wrapBattle: wrapBattle, onDodge: onDodge,
       cancelManual: function () { input.manualUntil = 0; input.clickOn = false; input.joyOn = false; input.joyX = 0; input.joyZ = 0; input.keys = {}; return true; },
       /* 검증 · 데모용 직접 호출 */
@@ -13817,13 +14706,441 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         castFx: function (id, targets) { castSkillFx(id, targets); return true; },
         shake: function (a) { shakeCam(a || 0.5); return cam.shake; },
         zoom: function (z, ms) { pulseZoom(z || 1.2, ms || 500); return cam.fxZoom; },
+        setZoom: function (v) { return setZoomDisp(v); },
         teleport: function (x, z) { var p = clampField(x || 0, z || 0); hero3.x = p.x; hero3.z = p.z; camSnap(); return true; },
+        face: function (r) { hero3.rot = Number(r) || 0; if (hero3.grp) hero3.grp.rotation.y = hero3.rot; return hero3.rot; },
         bossCinematic: function () { var m3 = aliveMobs3().filter(function (m) { return m.boss; })[0]; if (m3) { camCine = { t: 0, life: 1.9, x: m3.x, z: m3.z }; bossCines++; return true; } return false; },
         hitAll: function () { for (var k in mobs3d) { if (mobs3d[k] && !mobs3d[k].dead) { mobs3d[k].flash = 1; } } return true; }
       }
     };
   })();
   /* V30-WORLD3D:END */
+
+  /* V30-CHATJS:BEGIN */
+  /* ══════════════════════════════════════════════════════════════
+     v3.1 — GZChat : 실시간 온라인 채팅 (무료 공개 릴레이)
+       · 웹(GitHub Pages): ntfy.sh 공개 토픽에 직접 연결 — SSE 수신 + POST 전송
+       · 미니앱(Pickle): 외부 fetch 차단 → 같은 토픽을 api/chat (app.py) 로 중계,
+         릴레이 장애 시 data/chat.json 로컬 기록으로 폴백
+       · UI: 접이식 미니 바 + 다크 판타지 오버레이 — 전투 화면을 가리지 않는 콤팩트 크기
+       · 발신자: [직업아이콘 Lv.X] 닉네임 (기본 '카인', 실명은 차단)
+       · 쿨다운 1.5초 · 최대 120자 · textContent 만 사용(XSS 방지)
+     ══════════════════════════════════════════════════════════════ */
+  var GZChat = (function () {
+    'use strict';
+    var TOPIC = 'gatezero-global-chat-v31';
+    /* 무료 공개 ntfy 릴레이 — ntfy.sh 는 브라우저 Origin 의 POST 를 403 으로 막아서(ntlb)
+       교차 출처 POST·SSE·poll 이 모두 열린 공개 인스턴스를 1순위로 쓴다. */
+    var SERVERS = ['https://ntfy.envs.net', 'https://ntfy.adminforge.de', 'https://ntfy.sh'];
+    var relayIdx = 0;
+    function RELAY_URL() { return SERVERS[relayIdx] + '/' + TOPIC; }
+    var COOLDOWN_MS = 1500, MAX_LEN = 120, KEEP_N = 60;
+    var POLL_MS = 6000, PROBE_MS = 2000;
+    var attached = false, open = false, unread = 0, mode = '', connected = false, backendRelay = false;
+    var msgs = [], ids = {}, lastSentAt = 0, lastTime = 0, polling = false;
+    var es = null, pollTimer = null, listEl = null, panelEl = null, inputEl = null;
+    var stateEl = null, btnEl = null, miniEl = null, miniTxtEl = null, whoEl = null, warnEl = null, warnT = 0;
+    var stats = { sent: 0, received: 0, errors: 0, lastError: '', lastRecvAt: 0, lastSendAt: 0, relayed: 0, polls: 0 };
+    var loopTimer = null;
+
+    /* 실명 차단 — 문자열을 코드에 남기지 않고 글자 코드로 비교한다 */
+    var REAL_CHARS = [0xAE40, 0xB3D9, 0xACB8];             // 성명 3글자
+    var REAL_PART = [0xB3D9, 0xACB8];                      // 이름 2글자
+    function _seq(a) { var s = ''; for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return s; }
+    function hasRealName(s) {
+      var compact = String(s || '').replace(/\s+/g, '');
+      return compact.indexOf(_seq(REAL_CHARS)) >= 0 || compact.indexOf(_seq(REAL_PART)) >= 0;
+    }
+    function cleanText(v, maxLen) {
+      var s = String(v === undefined || v === null ? '' : v).replace(/[\r\n\t]+/g, ' ').replace(/\s{2,}/g, ' ').trim();
+      if (s.length > maxLen) s = s.slice(0, maxLen);
+      return s;
+    }
+    function nick() {
+      try { return cleanText((typeof g !== 'undefined' && g && g.heroName) || HERO_NAME_DEFAULT, 8) || HERO_NAME_DEFAULT; } catch (e) { return '카인'; }
+    }
+    function clsId() { try { return (typeof g !== 'undefined' && g && g.classId) || 'warrior'; } catch (e) { return 'warrior'; } }
+    function clsInfo(id) { try { return (CLASSES && CLASSES[id]) || CLASSES.warrior || { icon: '⚔️', name: '헌터' }; } catch (e) { return { icon: '⚔️', name: '헌터' }; } }
+    function lv() { try { return Math.max(1, Math.floor((g && g.lv) || 1)); } catch (e) { return 1; } }
+    function fmtTime(ms) {
+      try {
+        var d = new Date(ms || Date.now()); var h = d.getHours(), m = d.getMinutes();
+        return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+      } catch (e) { return ''; }
+    }
+    function nowSec() { return Math.floor(Date.now() / 1000); }
+
+    function setWarn(text, ms) {
+      if (!warnEl) return;
+      warnEl.textContent = text || '';
+      warnEl.hidden = !text;
+      warnT = Date.now() + (ms || 2600);
+    }
+    function setState(txt, cls) {
+      if (stateEl) { stateEl.textContent = txt; stateEl.className = 'gz-chat-state' + (cls ? ' ' + cls : ''); }
+      if (btnEl && btnEl.classList) { btnEl.classList.toggle('on', connected); }
+    }
+    function updateWho() {
+      if (!whoEl) return;
+      var c = clsInfo(clsId());
+      whoEl.textContent = '[' + (c.icon || '⚔️') + ' Lv.' + lv() + '] ' + nick();
+    }
+    function updateBadge() {
+      if (!miniEl) return;
+      if (unread > 0 && !open) { miniEl.classList.add('has-new'); if (miniTxtEl) miniTxtEl.textContent = '새 메시지 ' + unread + '개'; }
+      else miniEl.classList.remove('has-new');
+    }
+
+    /* ── 메시지 목록 렌더 (textContent 전용) ─────────────────── */
+    function renderList() {
+      if (!listEl) return;
+      listEl.textContent = '';
+      for (var i = Math.max(0, msgs.length - KEEP_N); i < msgs.length; i++) {
+        var m = msgs[i];
+        var item = document.createElement('div');
+        item.className = 'gz-msg' + (m.mine ? ' mine' : '');
+        item.setAttribute('data-id', m.id || '');
+        var hd = document.createElement('div'); hd.className = 'gz-msg-hd';
+        var who = document.createElement('span'); who.className = 'gz-msg-who';
+        var ci = clsInfo(m.c);
+        who.textContent = '[' + (ci.icon || '⚔️') + ' Lv.' + (m.l || 1) + '] ' + (m.n || '헌터');
+        var tm = document.createElement('span'); tm.className = 'gz-msg-t'; tm.textContent = fmtTime(m.ts);
+        hd.appendChild(who); hd.appendChild(tm);
+        var tx = document.createElement('div'); tx.className = 'gz-msg-tx'; tx.textContent = m.t || '';
+        item.appendChild(hd); item.appendChild(tx);
+        listEl.appendChild(item);
+      }
+      listEl.scrollTop = listEl.scrollHeight;
+    }
+    function updateMini() {
+      if (!miniEl) return;
+      var last = msgs.length ? msgs[msgs.length - 1] : null;
+      if (miniTxtEl) {
+        if (last && !(unread > 0 && !open)) miniTxtEl.textContent = '[' + (last.n || '헌터') + '] ' + (last.t || '');
+        else if (!last && !(unread > 0 && !open)) miniTxtEl.textContent = '온라인 채팅에 참여해 보세요';
+      }
+      updateBadge();
+    }
+    function pushMsg(m, isMine) {
+      if (!m || !m.t) return false;
+      var id = String(m.id || (m.ts + ':' + m.n + ':' + m.t));
+      if (ids[id]) return false;
+      ids[id] = 1;
+      var rec = { id: id, ts: m.ts || Date.now(), n: cleanText(m.n, 12) || '헌터', c: m.c || 'warrior', l: m.l || 1, t: cleanText(m.t, MAX_LEN), mine: !!isMine };
+      if (!rec.t) return false;
+      /* 내가 보낸 메시지가 릴레이를 돌아 중복 도착하면 건너뛴다 */
+      if (!isMine) {
+        for (var di = msgs.length - 1; di >= 0 && di >= msgs.length - 8; di--) {
+          var pm = msgs[di];
+          if (pm.mine && pm.t === rec.t && pm.n === rec.n && Math.abs((pm.ts || 0) - (m.ts || 0)) < 20000) { ids[String(pm.id)] = 1; return false; }
+        }
+      }
+      /* 시간순 정렬 유지 (뒤늦게 도착한 과거 메시지는 제자리에 끼워 넣는다) */
+      if (!msgs.length || (rec.ts || 0) >= (msgs[msgs.length - 1].ts || 0)) msgs.push(rec);
+      else {
+        var ins = msgs.length;
+        while (ins > 0 && (msgs[ins - 1].ts || 0) > (rec.ts || 0)) ins--;
+        msgs.splice(ins, 0, rec);
+      }
+      if (msgs.length > 200) { var drop = msgs.splice(0, msgs.length - 200); for (var i = 0; i < drop.length; i++) delete ids[drop[i].id]; }
+      stats.received++; stats.lastRecvAt = Date.now();
+      if (rec.ts) lastTime = Math.max(lastTime, Math.floor(rec.ts / 1000));
+      if (!isMine && !open) unread++;
+      renderList(); updateMini();
+      return true;
+    }
+
+    /* ── 릴레이 파싱 (ntfy 이벤트 JSON) ──────────────────────── */
+    function parseRelayEvent(ev) {
+      if (!ev || ev.event !== 'message' || typeof ev.message !== 'string') return null;
+      var out = null;
+      if (ev.message.charAt(0) === '{') {
+        try {
+          var j = JSON.parse(ev.message);
+          if (j && typeof j.t === 'string') {
+            out = { id: String(ev.id || ''), ts: (Number(ev.time) || 0) * 1000 || Date.now(), n: cleanText(j.n, 12) || '헌터', c: j.c || 'warrior', l: Math.max(1, Math.floor(Number(j.l) || 1)), t: cleanText(j.t, MAX_LEN) };
+          }
+        } catch (e) { out = null; }
+      }
+      if (!out) out = { id: String(ev.id || ''), ts: (Number(ev.time) || 0) * 1000 || Date.now(), n: '헌터', c: 'warrior', l: 1, t: cleanText(ev.message, MAX_LEN) };
+      if (!out.t) return null;
+      if (hasRealName(out.n) || hasRealName(out.t)) return null;
+      return out;
+    }
+
+    /* ── 웹: ntfy.sh 직결 (SSE + 폴링 폴백) ─────────────────── */
+    function startRelay() {
+      mode = 'relay';
+      stopTransports();
+      setState('연결 중…', '');
+      pollRelay(true, '24h');            /* 최근 24시간 내역 1회 조회 */
+      var sseOK = false;
+      try {
+        if (typeof EventSource !== 'undefined') {
+          es = new EventSource(RELAY_URL() + '/sse?since=10m');
+          es.onopen = function () { sseOK = true; connected = true; setState('온라인 · 릴레이', 'on'); if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } };
+          es.onmessage = function (e) { handleRelayLine(e && e.data); };
+          es.onerror = function () {
+            connected = false; setState('재연결 중…', 'warn');
+            if (!sseOK && !pollTimer) scheduleRelayPoll();     /* SSE 불가 → 폴링 폴백 */
+          };
+        }
+      } catch (e) { stats.errors++; stats.lastError = String(e && e.message || e); }
+      if (!es) scheduleRelayPoll();
+    }
+    function handleRelayLine(line) {
+      if (!line) return;
+      try { var ev = JSON.parse(line); if (ev.event === 'open' || ev.event === 'keepalive') return; var m = parseRelayEvent(ev); if (m) { if (pushMsg(m, false)) stats.relayed++; connected = true; setState('온라인 · 릴레이', 'on'); } } catch (e) { stats.errors++; stats.lastError = String(e && e.message || e); }
+    }
+    function pollRelay(silent, sinceOverride) {
+      if (mode !== 'relay') return;
+      try {
+        if (typeof fetch !== 'function') return;
+        stats.polls++;
+        var since = sinceOverride || (lastTime > 0 ? String(Math.max(0, lastTime - 30)) : '10m');
+        fetch(RELAY_URL() + '/json?poll=1&since=' + encodeURIComponent(since), { cache: 'no-store' }).then(function (r) {
+          if (!r.ok) throw new Error('relay http ' + r.status);
+          return r.text();
+        }).then(function (txt) {
+          var lines = txt.split('\n');
+          for (var i = 0; i < lines.length; i++) { var ln = lines[i].trim(); if (ln) handleRelayLine(ln); }
+          connected = true; setState('온라인 · 릴레이', 'on');
+          if (!silent) { /* 조용히 갱신 */ }
+        }).catch(function (e) {
+          stats.errors++; stats.lastError = String(e && e.message || e);
+          if (!es) { connected = false; setState('연결 대기 (오프라인)', 'warn'); }
+        });
+      } catch (e) {}
+    }
+    function scheduleRelayPoll() {
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(function () { if (mode === 'relay') pollRelay(false); }, POLL_MS);
+    }
+
+    /* ── 미니앱: api/chat 백엔드 중계 ────────────────────────── */
+    function startBackend() {
+      mode = 'backend';
+      stopTransports();
+      setState('연결 중…', '');
+      pollBackend();
+      pollTimer = setInterval(function () { if (mode === 'backend') pollBackend(); }, POLL_MS);
+    }
+    function pollBackend() {
+      if (mode !== 'backend') return;
+      try {
+        stats.polls++;
+        var q = 'api/chat' + (lastTime > 0 ? ('?since=' + Math.max(0, lastTime - 30)) : '');
+        fetch(q, { cache: 'no-store' }).then(function (r) {
+          if (!r.ok) throw new Error('api http ' + r.status);
+          return r.json();
+        }).then(function (j) {
+          if (!j || !j.ok) throw new Error('api bad');
+          backendRelay = !!j.relay;
+          connected = true;
+          setState(backendRelay ? '온라인 · 릴레이' : '온라인 · 로컬 공유', 'on');
+          var arr = j.messages || [];
+          for (var i = 0; i < arr.length; i++) pushMsg(arr[i], false);
+        }).catch(function (e) {
+          stats.errors++; stats.lastError = String(e && e.message || e);
+          connected = false; setState('연결 대기 (오프라인)', 'warn');
+        });
+      } catch (e) {}
+    }
+
+    function stopTransports() {
+      try { if (es && es.close) es.close(); } catch (e) {}
+      es = null;
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    }
+    /* 백엔드 존재 여부 확인 — 있으면 미니앱(중계), 없으면 웹(직결) */
+    function detectMode() {
+      if (mode && mode !== 'probing') return mode;
+      mode = 'probing';
+      if (typeof fetch !== 'function') { startRelay(); return 'relay'; }
+      var ctl = null; try { ctl = new AbortController(); } catch (e) {}
+      var done = false;
+      function fallbackRelay() { if (done) return; done = true; clearTimeout(timer); mode = ''; startRelay(); }
+      var timer = setTimeout(function () { try { if (ctl) ctl.abort(); } catch (e) {} fallbackRelay(); }, PROBE_MS);
+      try {
+        fetch('api/chat', { cache: 'no-store', signal: ctl ? ctl.signal : undefined }).then(function (r) {
+          var ct = '';
+          try { ct = (r.headers && r.headers.get) ? (r.headers.get('content-type') || '') : ''; } catch (e) {}
+          if (r.ok && ct.indexOf('json') >= 0) {
+            return r.json().then(function (j) {
+              if (done) return;
+              if (j && j.ok) { done = true; clearTimeout(timer); mode = ''; startBackend(); }
+              else fallbackRelay();
+            });
+          }
+          fallbackRelay();
+        }).catch(fallbackRelay);
+      } catch (e) { fallbackRelay(); }
+      return 'probing';
+    }
+    /* 미니앱으로 열렸는지 — 앱이 /api/load 결과를 window.initialData 로 넣어준다.
+       (웹에서는 api/chat 이 없어 404 콘솔 오류가 나므로, 힌트가 없으면 곧바로 릴레이 직결) */
+    function hasBackendHint() {
+      try { return (typeof window !== 'undefined') && window.initialData !== undefined && window.initialData !== null; } catch (e) { return false; }
+    }
+    function nonHttpProtocol() {
+      try { return typeof location !== 'undefined' && location.protocol && location.protocol !== 'http:' && location.protocol !== 'https:'; } catch (e) { return false; }
+    }
+    function ensureStarted() {
+      if (mode === 'backend' || mode === 'relay' || mode === 'probing') return;
+      if (hasBackendHint() || nonHttpProtocol()) { mode = 'probing'; detectMode(); }
+      else { mode = 'relay'; startRelay(); }
+    }
+
+    /* ── 보내기 ──────────────────────────────────────────────── */
+    function send(text) {
+      var t = cleanText(text, MAX_LEN);
+      if (!t) { setWarn('메시지를 입력해 주세요.'); return { ok: false, error: 'empty' }; }
+      if (hasRealName(t)) { setWarn('실명은 채팅에 올릴 수 없어요. 닉네임(헌터 이름)으로 불러 주세요.'); return { ok: false, error: 'real_name' }; }
+      if (hasRealName(nick())) { setWarn('닉네임에 실명이 들어 있어요. 설정에서 닉네임을 바꿔 주세요.'); return { ok: false, error: 'real_name' }; }
+      var wait = COOLDOWN_MS - (Date.now() - lastSentAt);
+      if (wait > 0) { setWarn('잠깐! ' + (wait / 1000).toFixed(1) + '초 뒤에 다시 보낼 수 있어요.'); return { ok: false, error: 'cooldown', waitMs: wait }; }
+      if (!mode) ensureStarted();
+      if (mode === 'probing') { mode = ''; startRelay(); }
+      lastSentAt = Date.now();
+      var payload = { n: nick(), c: clsId(), l: lv(), t: t };
+      stats.sent++; stats.lastSendAt = Date.now();
+      if (inputEl) inputEl.value = '';
+      if (mode === 'backend') {
+        fetch('api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: payload.n, cls: payload.c, lv: payload.l, text: payload.t }) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (j && j.ok && j.message) { pushMsg(j.message, true); backendRelay = !!j.relay; connected = true; setState(backendRelay ? '온라인 · 릴레이' : '온라인 · 로컬 공유', 'on'); }
+            else { stats.errors++; stats.lastError = (j && j.error) || 'send-fail'; setWarn(j && j.error === 'real_name' ? '실명은 채팅에 올릴 수 없어요.' : '전송에 실패했어요. 잠시 후 다시 시도해 주세요.'); }
+          }).catch(function (e) { stats.errors++; stats.lastError = String(e && e.message || e); setWarn('전송 실패 · 네트워크를 확인해 주세요.'); });
+        return { ok: true, pending: true };
+      }
+      var localMsg = { id: 'me-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), ts: Date.now(), n: payload.n, c: payload.c, l: payload.l, t: payload.t };
+      pushMsg(localMsg, true);
+      try {
+        fetch(RELAY_URL(), { method: 'POST', headers: { 'Content-Type': 'text/plain; charset=utf-8' }, body: JSON.stringify({ n: payload.n, c: payload.c, l: payload.l, t: payload.t }) })
+          .then(function (r) { if (!r.ok) throw new Error('post http ' + r.status); return r.json(); })
+          .then(function (j) { connected = true; setState('온라인 · 릴레이', 'on'); if (j && j.id && j.id !== localMsg.id) { ids[String(j.id)] = 1; ids[localMsg.id] = 1; } })
+          .catch(function (e) {
+            stats.errors++; stats.lastError = String(e && e.message || e);
+            /* 다음 공개 릴레이로 자동 전환 */
+            if (relayIdx < SERVERS.length - 1) {
+              relayIdx++; mode = ''; connected = false;
+              setState('릴레이 전환 중…', 'warn'); setWarn('다른 릴레이로 자동 전환했어요. 다시 보내 주세요.');
+              startRelay();
+            } else { connected = false; setState('전송 실패 · 재시도 대기', 'warn'); setWarn('전송이 릴레이에 닿지 않았어요.'); }
+          });
+      } catch (e) { stats.errors++; stats.lastError = String(e && e.message || e); }
+      return { ok: true, message: localMsg };
+    }
+
+    function openChat() {
+      open = true; unread = 0;
+      if (panelEl) panelEl.hidden = false;
+      if (btnEl && btnEl.classList) btnEl.classList.add('open');
+      if (miniEl) miniEl.classList.add('hidden');
+      updateWho(); updateBadge(); updateMini();
+      ensureStarted();
+      if (listEl) listEl.scrollTop = listEl.scrollHeight;
+      if (inputEl && inputEl.focus) { try { inputEl.focus(); } catch (e) {} }
+    }
+    function closeChat() {
+      open = false;
+      if (panelEl) panelEl.hidden = true;
+      if (btnEl && btnEl.classList) btnEl.classList.remove('open');
+      if (miniEl) miniEl.classList.remove('hidden');
+      updateBadge(); updateMini();
+    }
+
+    /* ── DOM 구성 (3D UI 레이어 안, 전투 화면 위 콤팩트 오버레이) ── */
+    function buildDom() {
+      /* 3D 가 폴백(2.5D)으로 내려가도 채팅은 계속 보이도록 #stage 에 붙인다 */
+      var host = (typeof document !== 'undefined') ? (document.getElementById('stage') || document.getElementById('w3dUi') || document.body) : null;
+      if (!host || document.getElementById('gzChatBtn')) return false;
+      btnEl = document.createElement('button');
+      btnEl.type = 'button'; btnEl.id = 'gzChatBtn'; btnEl.className = 'gz-chat-btn';
+      btnEl.setAttribute('aria-label', '온라인 채팅 열기');
+      var ic = document.createElement('span'); ic.className = 'gz-chat-ico'; ic.textContent = '💬';
+      var lb = document.createElement('span'); lb.className = 'gz-chat-lb'; lb.textContent = '채팅';
+      var dot = document.createElement('i'); dot.id = 'gzChatDot'; dot.className = 'gz-chat-dot'; dot.hidden = true;
+      btnEl.appendChild(ic); btnEl.appendChild(lb); btnEl.appendChild(dot);
+      btnEl.addEventListener('click', function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); if (open) closeChat(); else openChat(); });
+      host.appendChild(btnEl);
+
+      miniEl = document.createElement('div');
+      miniEl.id = 'gzChatMini'; miniEl.className = 'gz-chat-mini';
+      miniTxtEl = document.createElement('span'); miniTxtEl.id = 'gzChatMiniTxt'; miniTxtEl.textContent = '온라인 채팅에 참여해 보세요';
+      miniEl.appendChild(miniTxtEl);
+      miniEl.addEventListener('click', function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); openChat(); });
+      host.appendChild(miniEl);
+
+      panelEl = document.createElement('div');
+      panelEl.id = 'gzChatPanel'; panelEl.className = 'gz-chat-panel'; panelEl.hidden = true;
+      var head = document.createElement('div'); head.className = 'gz-chat-head';
+      var title = document.createElement('b'); title.textContent = '💬 온라인 채팅';
+      stateEl = document.createElement('span'); stateEl.id = 'gzChatState'; stateEl.className = 'gz-chat-state'; stateEl.textContent = '연결 중…';
+      var x = document.createElement('button'); x.type = 'button'; x.id = 'gzChatClose'; x.className = 'gz-chat-x'; x.setAttribute('aria-label', '채팅 닫기'); x.textContent = '✕';
+      x.addEventListener('click', function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); closeChat(); });
+      head.appendChild(title); head.appendChild(stateEl); head.appendChild(x);
+
+      listEl = document.createElement('div'); listEl.id = 'gzChatList'; listEl.className = 'gz-chat-list';
+
+      var form = document.createElement('div'); form.className = 'gz-chat-form';
+      inputEl = document.createElement('input'); inputEl.id = 'gzChatInput'; inputEl.className = 'gz-chat-input';
+      inputEl.maxLength = MAX_LEN; inputEl.placeholder = '메시지 입력 (최대 120자)'; inputEl.autocomplete = 'off';
+      var sendBtn = document.createElement('button'); sendBtn.type = 'button'; sendBtn.id = 'gzChatSend'; sendBtn.className = 'gz-chat-send'; sendBtn.textContent = '전송';
+      function doSend(ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); send(inputEl.value); }
+      sendBtn.addEventListener('click', doSend);
+      inputEl.addEventListener('keydown', function (ev) { if (ev && (ev.key === 'Enter' || ev.keyCode === 13)) { if (ev.preventDefault) ev.preventDefault(); send(inputEl.value); } });
+      form.appendChild(inputEl); form.appendChild(sendBtn);
+
+      whoEl = document.createElement('div'); whoEl.id = 'gzChatWho'; whoEl.className = 'gz-chat-who';
+      warnEl = document.createElement('div'); warnEl.id = 'gzChatWarn'; warnEl.className = 'gz-chat-warn'; warnEl.hidden = true;
+
+      panelEl.appendChild(head); panelEl.appendChild(listEl); panelEl.appendChild(form); panelEl.appendChild(whoEl); panelEl.appendChild(warnEl);
+      host.appendChild(panelEl);
+      updateWho(); updateMini();
+      return true;
+    }
+
+    function attach() {
+      if (attached) return true;
+      if (typeof document === 'undefined') return false;
+      if (!buildDom()) return false;
+      attached = true;
+      ensureStarted();
+      if (!loopTimer) loopTimer = setInterval(function () {
+        if (warnT && Date.now() > warnT) { setWarn(''); warnT = 0; }
+        try { updateWho(); } catch (e) {}
+      }, 700);
+      setTimeout(function () { try { if (window.GateZero) window.GateZero.chat = GZChat; } catch (e) {} }, 0);
+      return true;
+    }
+
+    function info() {
+      return {
+        attached: attached, open: open, mode: mode, connected: connected, backendRelay: backendRelay,
+        topic: TOPIC, relay: RELAY_URL(), server: SERVERS[relayIdx], messages: msgs.length, unread: unread, sent: stats.sent, received: stats.received,
+        relayed: stats.relayed, polls: stats.polls, errors: stats.errors, lastError: stats.lastError,
+        lastRecvAt: stats.lastRecvAt, lastSendAt: stats.lastSendAt,
+        nickname: nick(), className: clsInfo(clsId()).name, classIcon: clsInfo(clsId()).icon || '', level: lv(),
+        cooldownLeftMs: Math.max(0, COOLDOWN_MS - (Date.now() - lastSentAt)), maxLen: MAX_LEN,
+        panelHidden: panelEl ? !!panelEl.hidden : null, listCount: listEl ? listEl.children.length : 0,
+        state: stateEl ? stateEl.textContent : '', lastMsg: msgs.length ? msgs[msgs.length - 1] : null
+      };
+    }
+
+    return {
+      attach: attach, open: openChat, close: closeChat, isOpen: function () { return open; },
+      send: send, info: info, messages: function () { return msgs.slice(); },
+      refresh: function () { if (mode === 'backend') pollBackend(); else if (mode === 'relay') pollRelay(false); },
+      reloadMode: function () { mode = ''; connected = false; stopTransports(); ensureStarted(); return true; },
+      hasRealName: hasRealName, cleanText: cleanText, cooldownMs: COOLDOWN_MS, maxLen: MAX_LEN,
+      demo: { push: function (m) { return pushMsg(m, false); }, clear: function () { msgs = []; ids = {}; renderList(); updateMini(); return true; } }
+    };
+  })();
+  /* 3D 가 비활성(폴백)이어도 채팅 UI 는 붙는다 (World3D.init 훅 + 지연 재시도) */
+  if (typeof setTimeout === 'function') setTimeout(function () { try { GZChat.attach(); } catch (eChat2) {} }, 900);
+  /* V30-CHATJS:END */
 
   /* ── 동료 일러스트 (동료 패널용) — v2.11 4종 + 종별 SVG 폴백 ── */
   var PET_FALLBACK_SVG = {
