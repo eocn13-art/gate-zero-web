@@ -1,6 +1,6 @@
 /* 게이트 제로 — 오프라인 캐시 (PWA 전용)
    내용을 바꿀 때는 CACHE 이름의 버전을 올리세요. 그러지 않으면 예전 페이지가 계속 보입니다. */
-const CACHE = 'gate-zero-v3.1.1-hero-sculpt';
+const CACHE = 'gate-zero-v3.1.2-perf';
 const ASSETS = [
   './',
   './index.html',
