@@ -1,9 +1,9 @@
 /* 게이트 제로 — 오프라인 캐시 (PWA 전용)
    내용을 바꿀 때는 CACHE 이름의 버전을 올리세요. 그러지 않으면 예전 페이지가 계속 보입니다.
-   v3.1.3 — network-first(cache: 'no-store') 로 전환: 온라인일 때는 항상 새 페이지를 받고,
+   v3.2.0 — network-first(cache: 'no-store') 로 전환: 온라인일 때는 항상 새 페이지를 받고,
    오프라인일 때만 캐시로 폴백한다. 구버전 index.html 이 캐시에 남아 “게임이 멈춘 옛 코드”가
    계속 도는 일을 막는다. */
-const CACHE = 'gate-zero-v3.1.3-pace';
+const CACHE = 'gate-zero-v3.2.0-hd';
 const ASSETS = [
   './',
   './index.html',
