@@ -11494,10 +11494,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         if (fx[i].t >= fx[i].life) fx.splice(i, 1);
       }
       /* v3.2.0 — 20종 스킬 폭주에도 배열이 무한히 커지지 않게 상한(메모리 누수 0·장기 프레임 유지) */
-      if (fx.length > 26) fx.splice(0, fx.length - 26);
-      if (parts.length > 120) parts.splice(0, parts.length - 120);
+      if (fx.length > 28) fx.splice(0, fx.length - 28);
+      if (parts.length > 110) parts.splice(0, parts.length - 110);
       if (texts.length > 16) texts.splice(0, texts.length - 16);
-      if (coins.length > 28) coins.splice(0, coins.length - 28);
+      if (coins.length > 24) coins.splice(0, coins.length - 24);
       for (i = 0; i < amb.length; i++) {
         var am = amb[i];
         am.y -= am.vy * (am.k === 'dust' ? 0.55 : 1) * dt;
