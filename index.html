@@ -2219,6 +2219,12 @@
     .gear .enh .btn{padding:5px 7px;font-size:8.5px}
   }
   /* V321-CSS:END */
+  /* V322-FOOTER: 검은망고 등록 배지 — 하단 1줄 푸터 (전투 화면 비가림) */
+  .gz-footer{display:flex;justify-content:center;align-items:center;padding:2px 0 0}
+  .mango-badge{display:inline-flex;border-radius:10px;opacity:.82;transition:opacity .15s ease}
+  .mango-badge:hover,.mango-badge:focus-visible{opacity:1}
+  .mango-badge:focus-visible{outline:2px solid var(--ch-ink,#3BE1FF);outline-offset:2px}
+  .mango-badge img{display:block;height:28px;width:auto}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2392,6 +2398,11 @@
     <section class="panel" id="panel"></section>
 
     <a class="prompt-link" href="prompt:게이트 제로 RPG에 새 게이트나 스킬을 더하고, 구글 플레이 출시까지 이어서 준비하고 싶어">이 게임을 더 키우거나 구글 플레이 출시까지 준비하기</a>
+    <footer class="gz-footer" aria-label="검은망고 등록 배지">
+      <a class="mango-badge" href="https://www.mangomarket.ai.kr/service/gate-zero?ref=gate-zero&amp;src=badge&amp;utm_source=badge&amp;ref_user=g9co4cbeGfadw2YHKrmx8P1zTN32" target="_blank" rel="noopener noreferrer">
+        <img src="https://www.mangomarket.ai.kr/assets/img/bm/badge-dark.svg" alt="게이트 제로: 방치형 헌터 RPG - 검은망고 등록 서비스" width="230" height="50" loading="lazy" decoding="async">
+      </a>
+    </footer>
   </div>
 </div>
 </div>
