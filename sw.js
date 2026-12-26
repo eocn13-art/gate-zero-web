@@ -3,7 +3,7 @@
    v3.2.0 — network-first(cache: 'no-store') 로 전환: 온라인일 때는 항상 새 페이지를 받고,
    오프라인일 때만 캐시로 폴백한다. 구버전 index.html 이 캐시에 남아 “게임이 멈춘 옛 코드”가
    계속 도는 일을 막는다. */
-const CACHE = 'gate-zero-v3.2.2-hd';
+const CACHE = 'gate-zero-v3.2.3-hd';
 const ASSETS = [
   './',
   './index.html',

@@ -2225,6 +2225,23 @@
   .mango-badge:hover,.mango-badge:focus-visible{opacity:1}
   .mango-badge:focus-visible{outline:2px solid var(--ch-ink,#3BE1FF);outline-offset:2px}
   .mango-badge img{display:block;height:28px;width:auto}
+  /* V323-COUPON: 전용 쿠폰 입력 모달 (v3.2.3) */
+  .coupon-card{position:relative;max-width:352px}
+  .coupon-card .promo-x{position:absolute;top:8px;right:10px}
+  .coupon-reward{display:flex;gap:5px;margin:0 0 11px}
+  .coupon-reward span{flex:1;background:#070C16;border:1px solid var(--line);border-radius:9px;padding:7px 3px;font-size:9.5px;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--ink);white-space:nowrap}
+  .coupon-row{display:flex;gap:6px;align-items:stretch}
+  .coupon-input{flex:1;min-width:0;text-align:center;text-transform:uppercase;font-family:'JetBrains Mono',monospace;font-size:13.5px;font-weight:800;letter-spacing:.08em;padding:11px 8px}
+  .coupon-input::placeholder{letter-spacing:0;font-family:'Pretendard',sans-serif;font-size:11px;font-weight:600;opacity:.55}
+  .coupon-input:disabled{opacity:.65;-webkit-text-fill-color:var(--ink)}
+  .coupon-go{flex:0 0 auto;width:auto;padding:0 17px;font-size:12.5px;white-space:nowrap}
+  .coupon-go:disabled{opacity:.45;cursor:default}
+  .coupon-msg{min-height:32px;margin:9px 0 7px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;line-height:1.45;color:var(--muted)}
+  .coupon-msg.ok{color:#7BE3B0}
+  .coupon-msg.err{color:#FF8F84}
+  .coupon-close{width:100%;padding:10px;font-size:11.5px;border-radius:9px}
+  .coupon-card.coupon-shake{animation:gmShake .28s}
+  @media (max-width:420px){.coupon-card{padding-left:13px;padding-right:13px}.coupon-go{padding:0 14px}}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2522,6 +2539,25 @@
   </div>
 </div>
 
+<!-- v3.2.3 전용 쿠폰 입력 모달 (상점 탭 [🎁 쿠폰 입력]) -->
+<div class="modal" id="couponModal" hidden>
+  <div class="modal-card coupon-card" id="couponCard" role="dialog" aria-modal="true" aria-label="쿠폰 입력">
+    <button type="button" class="promo-x" data-coupon="close" aria-label="닫기">✕</button>
+    <div class="modal-kicker">COUPON · 전용 혜택</div>
+    <h2>🎁 쿠폰 입력</h2>
+    <p class="modal-sub">전용 쿠폰 코드를 입력하면 보상이 바로 지급됩니다. (1회 사용)</p>
+    <div class="coupon-reward" aria-label="쿠폰 보상">
+      <span>💎 1,000</span><span>🎴 10장</span><span>💰 50,000</span>
+    </div>
+    <div class="coupon-row">
+      <input class="input coupon-input" id="couponInput" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="쿠폰 코드 입력" aria-label="쿠폰 코드">
+      <button type="button" class="btn-main coupon-go" id="couponGo" data-coupon="redeem">사용</button>
+    </div>
+    <div class="coupon-msg" id="couponMsg" role="status" aria-live="polite"></div>
+    <button type="button" class="btn ghost coupon-close" data-coupon="close">닫기</button>
+  </div>
+</div>
+
 <script>
 /* 게임 원화(배경 4종 + 스프라이트 12종) — tools/build-art.py 가 base64 로 채운다 */
 /* ART-ASSETS:BEGIN */
@@ -2589,7 +2625,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
      1. 기본 상수
      ══════════════════════════════════════════════════════════ */
   var SAVE_KEY = 'rpg_save_v1';          // 기존 저장 데이터와 호환 유지 (키 변경 금지)
-  var VERSION = '3.2.1';
+  var VERSION = '3.2.3';
 
   /* ── 진동(haptic) — 사용자가 화면을 한 번 만진 뒤에만 울린다.
      만지기 전에 호출하면 브라우저가 콘솔 에러를 남기므로 막아 둔다. */
@@ -3613,6 +3649,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     bless: false,          // 강화 축복 부적 사용 여부
     weekly: { until: 0, days: 0, lastDay: '' },   // 7일 주간 다이아 패스
     promo: {},             // 1회성 특가 팝업 노출 기록 (층 번호 키)
+    redeemedCoupons: [],   // v3.2.3 전용 쿠폰 사용 기록 — 1인(세이브) 1회 한정 (대문자 코드 배열)
     /* ── GM(관리자) 지급 재화 — 일반 저장에는 항상 0으로 병합된다 ── */
     ticket: 0,             // 소환권 (장비 소환 1회=1장 · 10연차=10장)
     charm: 0,              // 강화 축복 부적 수량 (+7강 이상 강화에서 💎30 대신 1개)
@@ -3717,6 +3754,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       var k = NUM_FIELDS[i];
       if (typeof s[k] !== 'number' || !isFinite(s[k]) || s[k] < 0) s[k] = defaultSave[k];
     }
+    s.redeemedCoupons = normalizeCouponList(s.redeemedCoupons);   // v3.2.3 쿠폰 사용 기록 정규화
     if (s.lv < 1) s.lv = 1;
     if (s.stage < 1) s.stage = 1;
     s.ver = defaultSave.ver;          // 저장 형식 버전은 항상 최신으로 기록
@@ -19404,12 +19442,112 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     return h;
   }
 
+  /* ══════════════════════════════════════════════════════════
+     v3.2.3 — 전용 쿠폰 코드 (검은망고 전용 스타터 쿠폰)
+       · 코드: MANGO2026 (대소문자 무관 · 공백 자동 제거)
+       · 혜택: 다이아 1,000 + 소환권 10장 + 골드 50,000
+       · 1인(세이브) 1회 한정 — g.redeemedCoupons 배열에 기록해 중복 수령 차단
+     ══════════════════════════════════════════════════════════ */
+  var COUPONS = {
+    MANGO2026: { code: 'MANGO2026', name: '검은망고 전용 스타터 패키지', gem: 1000, ticket: 10, gold: 50000 }
+  };
+  function normalizeCouponCode(raw) { return String(raw == null ? '' : raw).toUpperCase().replace(/\s+/g, ''); }
+  function normalizeCouponList(raw) {
+    var out = [];
+    if (!Array.isArray(raw)) return out;
+    for (var i = 0; i < raw.length; i++) {
+      var c = normalizeCouponCode(raw[i]);
+      if (c && out.indexOf(c) < 0) out.push(c);
+    }
+    return out;
+  }
+  function couponRedeemedList() {
+    if (!Array.isArray(g.redeemedCoupons)) g.redeemedCoupons = [];
+    return g.redeemedCoupons;
+  }
+  function couponRedeemed(code) { return couponRedeemedList().indexOf(normalizeCouponCode(code)) >= 0; }
+  function redeemCoupon(raw) {
+    var code = normalizeCouponCode(raw);
+    if (!code) return { ok: false, reason: 'empty', message: '쿠폰 코드를 입력해 주세요.' };
+    var c = Object.prototype.hasOwnProperty.call(COUPONS, code) ? COUPONS[code] : null;
+    if (!c) return { ok: false, reason: 'invalid', message: '존재하지 않는 쿠폰 코드입니다. 코드를 다시 확인해 주세요.' };
+    if (couponRedeemed(code)) return { ok: false, reason: 'used', message: '이미 사용한 쿠폰입니다.' };
+    couponRedeemedList().push(code);
+    g.gem += c.gem;
+    g.ticket = (g.ticket || 0) + c.ticket;
+    g.gold += c.gold;
+    save();
+    renderHud();
+    if (tab === 'shop') renderPanel();
+    renderDots();
+    log('🎁 <b>' + c.name + '</b> 쿠폰 사용 완료 · 💎' + fmt(c.gem) + ' + 🎴' + c.ticket + '장 + 💰' + fmt(c.gold));
+    banner('🎁 쿠폰 사용 완료', '💎' + fmt(c.gem) + ' · 🎴' + c.ticket + '장 · 💰' + fmt(c.gold));
+    haptic([12, 24, 14]);
+    return { ok: true, code: code, reward: { gem: c.gem, ticket: c.ticket, gold: c.gold },
+      message: '🎉 쿠폰 사용 완료! 💎 다이아 ' + fmt(c.gem) + ' + 🎴 소환권 ' + c.ticket + '장 + 💰 골드 ' + fmt(c.gold) + ' 지급!' };
+  }
+  function couponMsg(text, cls) {
+    var el = document.getElementById('couponMsg');
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'coupon-msg' + (cls ? ' ' + cls : '');
+  }
+  function openCouponModal() {
+    var m = document.getElementById('couponModal');
+    if (!m) return;
+    m.hidden = false;
+    var inp = document.getElementById('couponInput');
+    var btn = document.getElementById('couponGo');
+    if (inp) { inp.value = ''; inp.disabled = false; try { inp.focus(); } catch (e) {} }
+    if (btn) { btn.disabled = false; btn.textContent = '사용'; }
+    couponMsg('쿠폰 코드를 입력하고 [사용]을 눌러 주세요.', '');
+  }
+  function closeCouponModal() {
+    var m = document.getElementById('couponModal');
+    if (m) m.hidden = true;
+    couponMsg('', '');
+  }
+  function submitCouponInput() {
+    var inp = document.getElementById('couponInput');
+    var btn = document.getElementById('couponGo');
+    var res = redeemCoupon(inp ? inp.value : '');
+    if (res.ok) {
+      couponMsg(res.message, 'ok');
+      if (inp) { inp.value = res.code; inp.disabled = true; }
+      if (btn) { btn.disabled = true; btn.textContent = '사용 완료 ✓'; }
+    } else {
+      couponMsg(res.message, 'err');
+      var card = document.getElementById('couponCard');
+      if (card && card.classList) {
+        card.classList.remove('coupon-shake');
+        if (card.offsetWidth !== undefined) card.offsetWidth;
+        card.classList.add('coupon-shake');
+      }
+      if (res.reason === 'invalid' && inp) { try { inp.focus(); inp.select(); } catch (e) {} }
+    }
+    return res;
+  }
+  function couponClick(act) {
+    if (act === 'open') { openCouponModal(); return; }
+    if (act === 'close') { closeCouponModal(); return; }
+    if (act === 'redeem') { submitCouponInput(); return; }
+  }
+
   function panelShop() {
     var left = Math.max(0, AD_PER_DAY - (g.adDay === todayStr() ? g.adUsedToday : 0));
     var adFree = hasAdFree(), hpass = hasHunterPass();
     var gemDone = g.passDay === todayStr();
     var h = '<div class="panel-head"><span class="panel-title">상점</span>' +
       '<span class="panel-sub">' + (adFree ? '광고 제거 패스 적용 중' : '수익화 테스트 모드') + '</span></div>';
+
+    /* ── v3.2.3 전용 쿠폰 — 상점 탭 맨 위 [🎁 쿠폰 입력] ── */
+    var couponDone = couponRedeemed('MANGO2026');
+    h += '<div class="sect">전용 쿠폰</div>';
+    h += '<div class="item rec best-item coupon-entry"><div class="ic" style="background:rgba(255,170,60,.16);border-color:rgba(255,170,60,.35)">🎁</div>' +
+      '<div class="tx"><div class="t">쿠폰 코드 등록<span class="badge pick">1회</span></div>' +
+      '<div class="s">' + (couponDone ? '전용 쿠폰 사용 완료 · 💎1,000 + 🎴10장 + 💰50,000 지급됨' : '쿠폰을 입력하면 💎1,000 + 🎴10장 + 💰50,000 즉시 지급') + '</div></div>' +
+      (couponDone ? '<span class="owned">사용 완료</span>' : '<button type="button" class="btn gold" data-coupon="open">🎁 쿠폰 입력</button>') +
+      '</div>';
 
     /* ── v2.3 부담 없는 소과금 ── */
     h += '<div class="sect">부담 없는 소과금 · ₩1,100 ~ ₩2,200</div>';
@@ -21202,7 +21340,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     if (gm.authOpen || gm.uiOpen) return true;
     var gdm = document.getElementById('gearDetailModal');
     var bmm = document.getElementById('bulkMeltModal');
-    return (gdm && !gdm.hidden) || (bmm && !bmm.hidden) || !document.getElementById('offModal').hidden || !document.getElementById('adOverlay').hidden ||
+    var cmm = document.getElementById('couponModal');
+    return (gdm && !gdm.hidden) || (bmm && !bmm.hidden) || (cmm && !cmm.hidden) || !document.getElementById('offModal').hidden || !document.getElementById('adOverlay').hidden ||
       !document.getElementById('promoModal').hidden || !document.getElementById('raidModal').hidden ||
       !document.getElementById('raidResultModal').hidden;
   }
@@ -21268,6 +21407,26 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   /* v2.10.1 장비 일괄 분해 모달 — 프리셋 · 보호 토글 · 확인 */
   var bulkMeltEl = document.getElementById('bulkMeltModal');
   if (bulkMeltEl) bulkMeltEl.addEventListener('click', bulkMeltClick);
+  /* v3.2.3 전용 쿠폰 모달 — 바깥 탭 닫기 · [사용] · [닫기] · Enter 제출 · Esc 닫기 */
+  var couponModalEl = document.getElementById('couponModal');
+  if (couponModalEl) couponModalEl.addEventListener('click', function (e) {
+    if (e.target === couponModalEl) { closeCouponModal(); return; }
+    var cp = closestAttr(e.target, 'data-coupon');
+    if (cp) couponClick(cp.getAttribute('data-coupon'));
+  });
+  var couponInputEl = document.getElementById('couponInput');
+  if (couponInputEl) couponInputEl.addEventListener('keydown', function (ev) {
+    if (ev && (ev.key === 'Enter' || ev.keyCode === 13)) {
+      if (ev.preventDefault) ev.preventDefault();
+      if (!couponInputEl.disabled) submitCouponInput();
+    } else if (ev && (ev.key === 'Escape' || ev.keyCode === 27)) { closeCouponModal(); }
+  });
+  window.addEventListener('keydown', function (ev) {
+    if (ev && (ev.key === 'Escape' || ev.keyCode === 27)) {
+      var cm = document.getElementById('couponModal');
+      if (cm && !cm.hidden) closeCouponModal();
+    }
+  });
   document.getElementById('buffBtn').addEventListener('click', activateBuff);
 
   /* v2.3 — 상단 첫 충전 특가 배지 · 첫 보스 기념 팝업 */
@@ -21391,6 +21550,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   }
 
   document.getElementById('panel').addEventListener('click', function (e) {
+    /* v3.2.3 전용 쿠폰 — 상점 [🎁 쿠폰 입력] 열기 */
+    var cpEl = closestAttr(e.target, 'data-coupon');
+    if (cpEl) { couponClick(cpEl.getAttribute('data-coupon')); return; }
+
     /* v2.9 직업 전환 카드 */
     var clsBtn = closestAttr(e.target, 'data-class');
     if (clsBtn) { setClass(clsBtn.getAttribute('data-class')); return; }
@@ -21839,6 +22002,18 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     world3d: World3D,        // v3.0 — Three.js 3D 맵 사냥 엔진 (info() · isActive() · demo)
     save: save,
     reset: resetGame,
+    /* v3.2.3 전용 쿠폰 (검은망고 MANGO2026) */
+    coupon: {
+      list: function () { return COUPONS; },
+      normalize: normalizeCouponCode,
+      redeemed: function () { return couponRedeemedList().slice(); },
+      isRedeemed: couponRedeemed,
+      redeem: redeemCoupon,
+      open: openCouponModal,
+      close: closeCouponModal,
+      submit: submitCouponInput,
+      click: couponClick
+    },
     /* 검증용 — 아래 함수는 화면 없이도 게임 로직을 돌려볼 수 있게 열어둔 것이다 */
     debug: {
       onKill: onKill,
