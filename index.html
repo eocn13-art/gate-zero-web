@@ -19544,9 +19544,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     var couponDone = couponRedeemed('MANGO2026');
     h += '<div class="sect">전용 쿠폰</div>';
     h += '<div class="item rec best-item coupon-entry"><div class="ic" style="background:rgba(255,170,60,.16);border-color:rgba(255,170,60,.35)">🎁</div>' +
-      '<div class="tx"><div class="t">쿠폰 코드 등록<span class="badge pick">1회</span></div>' +
+      '<div class="tx"><div class="t">쿠폰 코드 등록<span class="badge ' + (couponDone ? 'limit' : 'pick') + '">' + (couponDone ? '사용 완료' : '1회') + '</span></div>' +
       '<div class="s">' + (couponDone ? '전용 쿠폰 사용 완료 · 💎1,000 + 🎴10장 + 💰50,000 지급됨' : '쿠폰을 입력하면 💎1,000 + 🎴10장 + 💰50,000 즉시 지급') + '</div></div>' +
-      (couponDone ? '<span class="owned">사용 완료</span>' : '<button type="button" class="btn gold" data-coupon="open">🎁 쿠폰 입력</button>') +
+      '<button type="button" class="btn ' + (couponDone ? 'ghost' : 'gold') + '" data-coupon="open">🎁 쿠폰 입력</button>' +
       '</div>';
 
     /* ── v2.3 부담 없는 소과금 ── */
