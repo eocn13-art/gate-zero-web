@@ -2220,11 +2220,14 @@
   }
   /* V321-CSS:END */
   /* V322-FOOTER: 검은망고 등록 배지 — 하단 1줄 푸터 (전투 화면 비가림) */
-  .gz-footer{display:flex;justify-content:center;align-items:center;padding:2px 0 0}
+  .gz-footer{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:2px 0 0}
   .mango-badge{display:inline-flex;border-radius:10px;opacity:.82;transition:opacity .15s ease}
   .mango-badge:hover,.mango-badge:focus-visible{opacity:1}
   .mango-badge:focus-visible{outline:2px solid var(--ch-ink,#3BE1FF);outline-offset:2px}
   .mango-badge img{display:block;height:28px;width:auto}
+  /* V324-MANGO-PROMO: 검은망고 전용 혜택 배지 (v3.2.4 · 메일 원문 HTML 그대로) */
+  .mango-promo{display:flex;justify-content:center;align-items:center;margin:2px 0 0}
+  .coupon-promo{display:flex;justify-content:center;align-items:center;margin:0 0 9px}
   /* V323-COUPON: 전용 쿠폰 입력 모달 (v3.2.3) */
   .coupon-card{position:relative;max-width:352px}
   .coupon-card .promo-x{position:absolute;top:8px;right:10px}
@@ -2416,6 +2419,7 @@
 
     <a class="prompt-link" href="prompt:게이트 제로 RPG에 새 게이트나 스킬을 더하고, 구글 플레이 출시까지 이어서 준비하고 싶어">이 게임을 더 키우거나 구글 플레이 출시까지 준비하기</a>
     <footer class="gz-footer" aria-label="검은망고 등록 배지">
+      <a href="https://www.mangomarket.ai.kr/benefits?item=gate-zero-promo&amp;ref=gate-zero&amp;src=badge&amp;utm_source=maker-kit" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#0E1420;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:12px;font-weight:700;letter-spacing:-0.02em;text-decoration:none;line-height:1;"><img src="https://www.mangomarket.ai.kr/assets/img/bm/logo-mark-256.png" width="14" height="14" alt="검은망고" style="display:block;width:14px;height:14px;">검은망고 전용 혜택</a>
       <a class="mango-badge" href="https://www.mangomarket.ai.kr/service/gate-zero?ref=gate-zero&amp;src=badge&amp;utm_source=badge&amp;ref_user=g9co4cbeGfadw2YHKrmx8P1zTN32" target="_blank" rel="noopener noreferrer">
         <img src="https://www.mangomarket.ai.kr/assets/img/bm/badge-dark.svg" alt="게이트 제로: 방치형 헌터 RPG - 검은망고 등록 서비스" width="230" height="50" loading="lazy" decoding="async">
       </a>
@@ -2554,6 +2558,7 @@
       <button type="button" class="btn-main coupon-go" id="couponGo" data-coupon="redeem">사용</button>
     </div>
     <div class="coupon-msg" id="couponMsg" role="status" aria-live="polite"></div>
+    <div class="coupon-promo"><a href="https://www.mangomarket.ai.kr/benefits?item=gate-zero-promo&amp;ref=gate-zero&amp;src=badge&amp;utm_source=maker-kit" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#0E1420;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:12px;font-weight:700;letter-spacing:-0.02em;text-decoration:none;line-height:1;"><img src="https://www.mangomarket.ai.kr/assets/img/bm/logo-mark-256.png" width="14" height="14" alt="검은망고" style="display:block;width:14px;height:14px;">검은망고 전용 혜택</a></div>
     <button type="button" class="btn ghost coupon-close" data-coupon="close">닫기</button>
   </div>
 </div>
@@ -2625,7 +2630,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
      1. 기본 상수
      ══════════════════════════════════════════════════════════ */
   var SAVE_KEY = 'rpg_save_v1';          // 기존 저장 데이터와 호환 유지 (키 변경 금지)
-  var VERSION = '3.2.3';
+  var VERSION = '3.2.4';
 
   /* ── 진동(haptic) — 사용자가 화면을 한 번 만진 뒤에만 울린다.
      만지기 전에 호출하면 브라우저가 콘솔 에러를 남기므로 막아 둔다. */
@@ -19548,6 +19553,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       '<div class="s">' + (couponDone ? '전용 쿠폰 사용 완료 · 💎1,000 + 🎴10장 + 💰50,000 지급됨' : '쿠폰을 입력하면 💎1,000 + 🎴10장 + 💰50,000 즉시 지급') + '</div></div>' +
       '<button type="button" class="btn ' + (couponDone ? 'ghost' : 'gold') + '" data-coupon="open">🎁 쿠폰 입력</button>' +
       '</div>';
+    /* ── v3.2.4 검은망고 전용 혜택 배지 (메일 원문 HTML 그대로 · 전용 혜택 링크) ── */
+    h += '<div class="mango-promo"><a href="https://www.mangomarket.ai.kr/benefits?item=gate-zero-promo&amp;ref=gate-zero&amp;src=badge&amp;utm_source=maker-kit" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#0E1420;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,\'Apple SD Gothic Neo\',\'Malgun Gothic\',sans-serif;font-size:12px;font-weight:700;letter-spacing:-0.02em;text-decoration:none;line-height:1;"><img src="https://www.mangomarket.ai.kr/assets/img/bm/logo-mark-256.png" width="14" height="14" alt="검은망고" style="display:block;width:14px;height:14px;">검은망고 전용 혜택</a></div>';
 
     /* ── v2.3 부담 없는 소과금 ── */
     h += '<div class="sect">부담 없는 소과금 · ₩1,100 ~ ₩2,200</div>';
